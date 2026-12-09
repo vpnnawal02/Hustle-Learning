@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import RouteSkeleton from "@/app/components/RouteSkeleton";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/app/components/layout/Breadcrumbs";
 import { PageTitle } from "@/app/components/typography";
@@ -74,7 +76,19 @@ export async function generateMetadata({
   });
 }
 
-export default async function SubjectPage({
+export default function SubjectPage({
+  params,
+}: {
+  params: Promise<{ classSlug: string; subject: string }>;
+}) {
+  return (
+    <Suspense fallback={<RouteSkeleton />}>
+      <SubjectPageContent params={params} />
+    </Suspense>
+  );
+}
+
+async function SubjectPageContent({
   params,
 }: {
   params: Promise<{ classSlug: string; subject: string }>;

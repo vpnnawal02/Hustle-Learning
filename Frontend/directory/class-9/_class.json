@@ -10,210 +10,414 @@
     {
       "slug": "science",
       "name": "Science",
-      "tagline": "Matter, motion, force and living systems.",
-      "description": "Class 9 Science resources covering matter, atoms, cells, motion, gravitation, work and energy, sound and food resources.",
+      "tagline": "Cells, motion, force and living systems.",
+      "description": "Class 9 Science resources covering cells, tissues, motion, mixtures, forces, work and energy, atoms, sound, reproduction, diversity and Earth systems.",
       "status": "published",
       "chapters": [
         {
-          "slug": "matter-in-our-surroundings",
-          "title": "Matter in Our Surroundings",
+          "slug": "exploration-entering-secondary-science",
+          "title": "Exploration: Entering the World of Secondary Science",
           "number": 1,
-          "status": "draft"
+          "status": "published"
         },
         {
-          "slug": "is-matter-around-us-pure",
-          "title": "Is Matter Around Us Pure?",
+          "slug": "cell-the-building-block-of-life",
+          "title": "Cell: The Building Block of Life",
           "number": 2,
-          "status": "draft"
+          "status": "published"
         },
         {
-          "slug": "atoms-and-molecules",
-          "title": "Atoms and Molecules",
+          "slug": "tissues-in-action",
+          "title": "Tissues in Action",
           "number": 3,
-          "status": "draft"
+          "status": "published"
         },
         {
-          "slug": "structure-of-the-atom",
-          "title": "Structure of the Atom",
+          "slug": "describing-motion-around-us",
+          "title": "Describing Motion Around Us",
           "number": 4,
-          "status": "draft"
+          "status": "published"
         },
         {
-          "slug": "fundamental-unit-of-life",
-          "title": "The Fundamental Unit of Life",
+          "slug": "exploring-mixtures-and-separation",
+          "title": "Exploring Mixtures and Their Separation",
           "number": 5,
-          "status": "draft"
+          "status": "published"
         },
         {
-          "slug": "tissues",
-          "title": "Tissues",
+          "slug": "how-forces-affect-motion",
+          "title": "How Forces Affect Motion",
           "number": 6,
-          "status": "draft"
+          "status": "published"
         },
         {
-          "slug": "motion",
-          "title": "Motion",
+          "slug": "work-energy-and-simple-machines",
+          "title": "Work, Energy and Simple Machines",
           "number": 7,
-          "status": "draft"
+          "status": "published"
         },
         {
-          "slug": "force-and-laws-of-motion",
-          "title": "Force and Laws of Motion",
+          "slug": "journey-inside-the-atom",
+          "title": "Journey Inside the Atom",
           "number": 8,
-          "status": "draft"
+          "status": "published"
         },
         {
-          "slug": "gravitation",
-          "title": "Gravitation",
+          "slug": "atomic-foundations-of-matter",
+          "title": "Atomic Foundations of Matter",
           "number": 9,
-          "status": "draft"
+          "status": "published"
         },
         {
-          "slug": "work-and-energy",
-          "title": "Work and Energy",
+          "slug": "sound-waves-characteristics-and-applications",
+          "title": "Sound Waves: Characteristics and Applications",
           "number": 10,
-          "status": "draft"
+          "status": "published"
         },
         {
-          "slug": "sound",
-          "title": "Sound",
+          "slug": "reproduction-how-life-continues",
+          "title": "Reproduction: How Life Continues",
           "number": 11,
-          "status": "draft"
+          "status": "published"
         },
         {
-          "slug": "improvement-in-food-resources",
-          "title": "Improvement in Food Resources",
+          "slug": "patterns-in-life-diversity-and-classification",
+          "title": "Patterns in Life: Diversity and Classification",
           "number": 12,
-          "status": "draft"
+          "status": "published"
+        },
+        {
+          "slug": "earth-as-a-system-energy-matter-and-life",
+          "title": "Earth as a System: Energy, Matter and Life",
+          "number": 13,
+          "status": "published"
         }
       ]
     },
     {
       "slug": "mathematics",
       "name": "Mathematics",
-      "tagline": "Number systems, algebra and geometry.",
-      "description": "Class 9 Mathematics resources — number systems, polynomials, coordinate geometry, triangles, mensuration and statistics.",
+      "tagline": "Coordinates, algebra, data and geometry.",
+      "description": "Class 9 Mathematics resources — coordinates, polynomials, numbers, identities, circles, perimeter and area, probability, sequences, logic, data, algorithms, quadrilaterals, linear equations and surface volume.",
       "status": "published",
       "chapters": [
         {
-          "slug": "number-systems",
-          "title": "Number Systems",
+          "slug": "orienting-yourself-the-use-of-coordinates",
+          "title": "Orienting Yourself: The Use of Coordinates",
           "number": 1,
-          "status": "draft"
+          "status": "published"
         },
         {
-          "slug": "polynomials",
-          "title": "Polynomials",
+          "slug": "introduction-to-linear-polynomials",
+          "title": "Introduction to Linear Polynomials",
           "number": 2,
-          "status": "draft"
+          "status": "published"
         },
         {
-          "slug": "coordinate-geometry",
-          "title": "Coordinate Geometry",
+          "slug": "the-world-of-numbers",
+          "title": "The World of Numbers",
           "number": 3,
-          "status": "draft"
+          "status": "published"
         },
         {
-          "slug": "linear-equations-in-two-variables",
-          "title": "Linear Equations in Two Variables",
+          "slug": "exploring-algebraic-identities",
+          "title": "Exploring Algebraic Identities",
           "number": 4,
-          "status": "draft"
+          "status": "published"
         },
         {
-          "slug": "euclids-geometry",
-          "title": "Introduction to Euclid's Geometry",
+          "slug": "up-and-down-round-and-round",
+          "title": "Up and Down, Round and Round",
           "number": 5,
-          "status": "draft"
+          "status": "published"
         },
         {
-          "slug": "lines-and-angles",
-          "title": "Lines and Angles",
+          "slug": "measuring-space-perimeter-and-area",
+          "title": "Measuring Space: Perimeter and Area",
           "number": 6,
-          "status": "draft"
+          "status": "published"
         },
         {
-          "slug": "triangles",
-          "title": "Triangles",
+          "slug": "mathematics-of-maybe-introduction-to-probability",
+          "title": "The Mathematics of Maybe: Introduction to Probability",
           "number": 7,
-          "status": "draft"
+          "status": "published"
+        },
+        {
+          "slug": "predicting-what-comes-next",
+          "title": "Predicting What Comes Next: Sequences and Progressions",
+          "number": 8,
+          "status": "published"
+        },
+        {
+          "slug": "propositions-and-their-converses",
+          "title": "Propositions and Their Converses",
+          "number": 9,
+          "status": "published"
+        },
+        {
+          "slug": "how-quantities-combine-understanding-data",
+          "title": "How Quantities Combine: Understanding Data",
+          "number": 10,
+          "status": "published"
+        },
+        {
+          "slug": "the-world-of-algorithms",
+          "title": "The World of Algorithms",
+          "number": 11,
+          "status": "published"
         },
         {
           "slug": "quadrilaterals",
           "title": "Quadrilaterals",
-          "number": 8,
-          "status": "draft"
-        },
-        {
-          "slug": "circles",
-          "title": "Circles",
-          "number": 9,
-          "status": "draft"
-        },
-        {
-          "slug": "herons-formula",
-          "title": "Heron's Formula",
-          "number": 10,
-          "status": "draft"
-        },
-        {
-          "slug": "surface-areas-and-volumes",
-          "title": "Surface Areas and Volumes",
-          "number": 11,
-          "status": "draft"
-        },
-        {
-          "slug": "statistics",
-          "title": "Statistics",
           "number": 12,
-          "status": "draft"
+          "status": "published"
+        },
+        {
+          "slug": "two-variables-one-line",
+          "title": "Two Variables, One Line",
+          "number": 13,
+          "status": "published"
+        },
+        {
+          "slug": "math-of-space-surface-area-and-volume",
+          "title": "Math of Space: Surface Area and Volume",
+          "number": 14,
+          "status": "published"
         }
       ]
     },
     {
       "slug": "english",
       "name": "English",
-      "tagline": "Beehive, Moments and grammar.",
-      "description": "Class 9 English resources — Beehive prose and poetry, Moments supplementary chapters and writing skills.",
-      "status": "draft",
+      "tagline": "Prose, poetry and language skills.",
+      "description": "Class 9 English resources — prose summaries, stanza-by-stanza poem explanations and exam-pattern question banks.",
+      "status": "published",
       "chapters": [
         {
-          "slug": "the-fun-they-had",
-          "title": "The Fun They Had",
+          "slug": "how-i-taught-my-grandmother-to-read",
+          "title": "How I Taught My Grandmother to Read",
           "number": 1,
-          "status": "draft"
+          "status": "published"
         },
         {
-          "slug": "the-road-not-taken",
-          "title": "The Road Not Taken",
+          "slug": "the-pot-maker",
+          "title": "The Pot Maker",
           "number": 2,
-          "status": "draft"
+          "status": "published"
+        },
+        {
+          "slug": "the-winds-of-change",
+          "title": "The Winds of Change",
+          "number": 3,
+          "status": "published"
+        },
+        {
+          "slug": "vitamin-m",
+          "title": "Vitamin M",
+          "number": 4,
+          "status": "published"
+        },
+        {
+          "slug": "the-world-of-limitless-possibilities",
+          "title": "The World of Limitless Possibilities",
+          "number": 5,
+          "status": "published"
+        },
+        {
+          "slug": "twin-melodies",
+          "title": "Twin Melodies",
+          "number": 6,
+          "status": "published"
+        },
+        {
+          "slug": "carrier-of-words",
+          "title": "Carrier of Words",
+          "number": 7,
+          "status": "published"
+        },
+        {
+          "slug": "follow-that-dream",
+          "title": "Follow That Dream",
+          "number": 8,
+          "status": "published"
+        },
+        {
+          "slug": "a-sea-of-foliage-girds-our-garden-round",
+          "title": "A Sea of Foliage Girds Our Garden Round",
+          "number": 9,
+          "status": "published"
+        },
+        {
+          "slug": "always-believe-in-yourself",
+          "title": "Always Believe in Yourself",
+          "number": 10,
+          "status": "published"
+        },
+        {
+          "slug": "bharat-our-land",
+          "title": "Bharat Our Land",
+          "number": 11,
+          "status": "published"
+        },
+        {
+          "slug": "i-remember-i-remember",
+          "title": "I Remember, I Remember",
+          "number": 12,
+          "status": "published"
+        },
+        {
+          "slug": "music",
+          "title": "Music",
+          "number": 13,
+          "status": "published"
+        },
+        {
+          "slug": "nine-gold-medals",
+          "title": "Nine Gold Medals",
+          "number": 14,
+          "status": "published"
+        },
+        {
+          "slug": "the-lamplighter",
+          "title": "The Lamplighter",
+          "number": 15,
+          "status": "published"
+        },
+        {
+          "slug": "weigh-your-words",
+          "title": "Weigh Your Words",
+          "number": 16,
+          "status": "published"
+        },
+        {
+          "slug": "canvas-of-soil",
+          "title": "Canvas of Soil",
+          "number": 17,
+          "status": "published"
+        },
+        {
+          "slug": "gifts-of-grace-honouring-our-vocations",
+          "title": "Gifts of Grace: Honouring Our Vocations",
+          "number": 18,
+          "status": "published"
+        },
+        {
+          "slug": "i-cannot-remember-my-mother",
+          "title": "I Cannot Remember My Mother",
+          "number": 19,
+          "status": "published"
+        },
+        {
+          "slug": "words",
+          "title": "Words",
+          "number": 20,
+          "status": "published"
+        },
+        {
+          "slug": "a-friend-found-in-music",
+          "title": "A Friend Found in Music",
+          "number": 21,
+          "status": "published"
         }
       ]
     },
     {
       "slug": "social-science",
       "name": "Social Science",
-      "tagline": "History, Geography, Civics and Economics.",
-      "description": "Class 9 Social Science resources — French Revolution, physical features of India, democracy and people as resource.",
-      "status": "draft",
+      "tagline": "Geography, history, civics and economics.",
+      "description": "Class 9 Social Science resources — Earth and oceans, atmosphere and climate, early humans, democracy, elections and everyday economics.",
+      "status": "published",
       "chapters": [
         {
-          "slug": "french-revolution",
-          "title": "The French Revolution",
+          "slug": "understanding-social-science",
+          "title": "Understanding Social Science",
           "number": 1,
-          "status": "draft"
+          "status": "published"
         },
         {
-          "slug": "physical-features-of-india",
-          "title": "Physical Features of India",
+          "slug": "oceans-and-life",
+          "title": "Oceans and Life",
           "number": 2,
-          "status": "draft"
+          "status": "published"
         },
         {
-          "slug": "what-is-democracy",
-          "title": "What is Democracy? Why Democracy?",
+          "slug": "shaping-of-earths-surface",
+          "title": "Shaping of the Earth's Surface",
           "number": 3,
-          "status": "draft"
+          "status": "published"
+        },
+        {
+          "slug": "life-on-earth",
+          "title": "Life on Earth",
+          "number": 4,
+          "status": "published"
+        },
+        {
+          "slug": "atmosphere-and-climate",
+          "title": "Atmosphere and Climate",
+          "number": 5,
+          "status": "published"
+        },
+        {
+          "slug": "resistance-and-resilience",
+          "title": "Resistance and Resilience",
+          "number": 6,
+          "status": "published"
+        },
+        {
+          "slug": "early-humans-and-beginning-of-civilisation",
+          "title": "Early Humans and Beginning of Civilisation",
+          "number": 7,
+          "status": "published"
+        },
+        {
+          "slug": "governance-and-public-policy",
+          "title": "Governance and Public Policy",
+          "number": 8,
+          "status": "published"
+        },
+        {
+          "slug": "state-and-society-up-to-1000-ce",
+          "title": "State and Society up to 1000 CE",
+          "number": 9,
+          "status": "published"
+        },
+        {
+          "slug": "managing-personal-finances",
+          "title": "Managing Personal Finances",
+          "number": 10,
+          "status": "published"
+        },
+        {
+          "slug": "democracy",
+          "title": "Democracy",
+          "number": 11,
+          "status": "published"
+        },
+        {
+          "slug": "from-ideas-to-startups",
+          "title": "From Ideas to Startups",
+          "number": 12,
+          "status": "published"
+        },
+        {
+          "slug": "elections",
+          "title": "Elections",
+          "number": 13,
+          "status": "published"
+        },
+        {
+          "slug": "building-blocks-in-economics",
+          "title": "Building Blocks in Economics: The Problem of Choice",
+          "number": 14,
+          "status": "published"
+        },
+        {
+          "slug": "the-price-puzzle-what-drives-the-market",
+          "title": "The Price Puzzle: What Drives the Market",
+          "number": 15,
+          "status": "published"
         }
       ]
     },
@@ -222,11 +426,84 @@
       "name": "Hindi",
       "tagline": "Hindi language, grammar and literature practice.",
       "description": "Class 9 Hindi resources — Kshitij and Kritika support with vyakaran and lekhan practice, publishing progressively.",
-      "status": "draft",
-      "chapters": []
+      "status": "published",
+      "chapters": [
+        {
+          "slug": "do-bailon-ki-katha",
+          "title": "दो बैलों की कथा",
+          "number": 1,
+          "status": "draft"
+        },
+        {
+          "slug": "kya-likhun",
+          "title": "क्या लिखूँ?",
+          "number": 2,
+          "status": "draft"
+        },
+        {
+          "slug": "samvadheen",
+          "title": "संवादहीन",
+          "number": 3,
+          "status": "draft"
+        },
+        {
+          "slug": "aisi-bhi-baatein-hoti-hain",
+          "title": "ऐसी भी बातें होती हैं",
+          "number": 4,
+          "status": "draft"
+        },
+        {
+          "slug": "aakhiri-chattan-tak",
+          "title": "आखिरी चट्टान तक",
+          "number": 5,
+          "status": "draft"
+        },
+        {
+          "slug": "reedh-ki-haddi",
+          "title": "रीढ़ की हड्डी",
+          "number": 6,
+          "status": "draft"
+        },
+        {
+          "slug": "main-aur-mera-desh",
+          "title": "मैं और मेरा देश",
+          "number": 7,
+          "status": "draft"
+        },
+        {
+          "slug": "pad-sant-raidas",
+          "title": "पद – संत रैदास",
+          "number": 8,
+          "status": "draft"
+        },
+        {
+          "slug": "ram-lakshman-parshuram-samvad",
+          "title": "राम-लक्ष्मण-परशुराम संवाद",
+          "number": 9,
+          "status": "draft"
+        },
+        {
+          "slug": "bharat-jai-vijay-kare",
+          "title": "भारत, जय विजय करे!",
+          "number": 10,
+          "status": "draft"
+        },
+        {
+          "slug": "jhansi-ki-rani",
+          "title": "झाँसी की रानी",
+          "number": 11,
+          "status": "draft"
+        },
+        {
+          "slug": "ghar-ki-yaad",
+          "title": "घर की याद",
+          "number": 12,
+          "status": "draft"
+        }
+      ]
     }
   ],
-  "focus": "Class 9 is the foundation year for the boards: abstraction jumps sharply with atoms and molecules, Euclid's geometry, polynomials and the French Revolution. Students who build clean notes, learn derivations properly and practise proof-style answers in Class 9 find Class 10 dramatically easier — this is the year study habits are formed.",
+  "focus": "Class 9 is the foundation year for the boards: abstraction jumps sharply with cells and atoms, linear polynomials, quadrilaterals and democratic institutions. Students who build clean notes, learn derivations properly and practise structured answers in Class 9 find Class 10 dramatically easier — this is the year study habits are formed.",
   "faqs": [
     {
       "question": "Why is Class 9 considered tough?",

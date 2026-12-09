@@ -182,7 +182,7 @@ export function parseMdx(raw: string): ParsedMdx {
     }
 
     // Q&A: Q: ... [{demo}] followed by optional (a)/(b)/... option lines,
-    // then A: ... (continuation lines joined).
+    // then A: ... (continuation-line breaks preserved as "\n").
     if (line.startsWith("Q: ")) {
       let question = line.slice(3).trim();
       let demo = false;
@@ -217,13 +217,15 @@ export function parseMdx(raw: string): ParsedMdx {
       const qa: ContentBlock = {
         type: "qa",
         question,
-        answer: answerLines.join(" "),
+        // Answer continuation lines keep their line breaks so structured
+        // answers (intro, point list, conclusion) render as written.
+        answer: answerLines.join("\n"),
       };
       if (demo) (qa as { demo?: boolean }).demo = true;
       if (options.length > 0)
         (qa as { options?: string[] }).options = options;
       if (inFaqSection) {
-        faqs.push({ question, answer: answerLines.join(" ") });
+        faqs.push({ question, answer: answerLines.join("\n") });
       } else {
         blocks.push(qa);
       }

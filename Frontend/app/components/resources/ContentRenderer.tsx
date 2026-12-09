@@ -1,4 +1,5 @@
 import type { ContentBlock, ListItem } from "@/types/content";
+import type { ReactNode } from "react";
 import { tocEntries } from "@/lib/content/toc";
 import { isWorksheetHeading, splitMarks } from "@/lib/content/worksheets";
 import RichText from "./RichText";
@@ -35,6 +36,53 @@ function headingIds(blocks: ContentBlock[]): Map<number, string> {
     }
   });
   return ids;
+}
+
+/** Answer body with preserved line breaks: consecutive "• "/"- " lines render
+ *  as a real bullet list (PDF-style pointers), other lines as text blocks. */
+function AnswerBody({ text }: { text: string }) {
+  const lines = text
+    .split("\n")
+    .map((l) => l.trim())
+    .filter((l) => l.length > 0);
+  if (lines.length <= 1) {
+    return <RichText text={text} />;
+  }
+  const nodes: ReactNode[] = [];
+  let bullets: string[] = [];
+  let key = 0;
+  const flushBullets = () => {
+    if (bullets.length === 0) return;
+    const items = bullets;
+    bullets = [];
+    nodes.push(
+      <ul
+        key={`ans-ul-${key++}`}
+        className="flex list-disc flex-col gap-1.5 pl-5"
+      >
+        {items.map((it, j) => (
+          <li key={j}>
+            <RichText text={it} />
+          </li>
+        ))}
+      </ul>,
+    );
+  };
+  for (const ln of lines) {
+    const m = ln.match(/^[•\-]\s+(.*)$/);
+    if (m && m[1].trim().length > 0) {
+      bullets.push(m[1].trim());
+    } else {
+      flushBullets();
+      nodes.push(
+        <span key={`ans-t-${key++}`} className="block">
+          <RichText text={ln} />
+        </span>,
+      );
+    }
+  }
+  flushBullets();
+  return <>{nodes}</>;
 }
 
 export default function ContentRenderer({ blocks }: { blocks: ContentBlock[] }) {
@@ -286,12 +334,21 @@ export default function ContentRenderer({ blocks }: { blocks: ContentBlock[] }) 
                 <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-in-out group-open:grid-rows-[1fr] motion-reduce:transition-none">
                   <div className="overflow-hidden opacity-0 transition-opacity delay-75 duration-300 group-open:opacity-100 motion-reduce:transition-none">
                     <div className="mt-3 ml-10 border-l-2 border-accent pl-4">
-                      <p className="text-[15px] leading-[1.6] text-text-secondary">
-                        <strong className="font-semibold text-text-primary">
-                          A.{" "}
-                        </strong>
-                        <RichText text={block.answer} />
-                      </p>
+                      {block.answer.includes("\n") ? (
+                        <div className="flex flex-col gap-2 text-[15px] leading-[1.6] text-text-secondary">
+                          <strong className="font-semibold text-text-primary">
+                            A.
+                          </strong>
+                          <AnswerBody text={block.answer} />
+                        </div>
+                      ) : (
+                        <p className="text-[15px] leading-[1.6] text-text-secondary">
+                          <strong className="font-semibold text-text-primary">
+                            A.{" "}
+                          </strong>
+                          <RichText text={block.answer} />
+                        </p>
+                      )}
                       {block.demo && (
                         <p className="mt-2 text-[13px] text-text-muted">
                           Demonstration example — illustrates the answer format.

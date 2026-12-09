@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import RouteSkeleton from "@/app/components/RouteSkeleton";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -570,7 +572,19 @@ function RichClassPage({
   );
 }
 
-export default async function ClassCoursesRoute({
+export default function ClassCoursesRoute({
+  params,
+}: {
+  params: Promise<{ courseClass: string }>;
+}) {
+  return (
+    <Suspense fallback={<RouteSkeleton />}>
+      <ClassCoursesRouteContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ClassCoursesRouteContent({
   params,
 }: {
   params: Promise<{ courseClass: string }>;

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import RouteSkeleton from "@/app/components/RouteSkeleton";
 import { notFound } from "next/navigation";
 import { ExamResourcePage } from "@/app/components/exams/ExamTemplates";
 import { getExam, getExamResourceFile } from "@/lib/data/exams";
@@ -40,7 +42,19 @@ export async function generateMetadata({
   });
 }
 
-export default async function NeetResourcePage({
+export default function NeetResourcePage({
+  params,
+}: {
+  params: Promise<{ subject: string; resource: string }>;
+}) {
+  return (
+    <Suspense fallback={<RouteSkeleton />}>
+      <NeetResourcePageContent params={params} />
+    </Suspense>
+  );
+}
+
+async function NeetResourcePageContent({
   params,
 }: {
   params: Promise<{ subject: string; resource: string }>;

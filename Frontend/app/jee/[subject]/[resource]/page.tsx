@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import RouteSkeleton from "@/app/components/RouteSkeleton";
 import { notFound } from "next/navigation";
 import { ExamResourcePage } from "@/app/components/exams/ExamTemplates";
 import { getExam, getExamResourceFile } from "@/lib/data/exams";
@@ -40,7 +42,19 @@ export async function generateMetadata({
   });
 }
 
-export default async function JeeResourcePage({
+export default function JeeResourcePage({
+  params,
+}: {
+  params: Promise<{ subject: string; resource: string }>;
+}) {
+  return (
+    <Suspense fallback={<RouteSkeleton />}>
+      <JeeResourcePageContent params={params} />
+    </Suspense>
+  );
+}
+
+async function JeeResourcePageContent({
   params,
 }: {
   params: Promise<{ subject: string; resource: string }>;
