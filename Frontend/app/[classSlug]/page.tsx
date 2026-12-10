@@ -121,6 +121,13 @@ async function ClassPageContent({
                   slug: c.slug,
                   label: c.label,
                   shortLabel: c.shortLabel,
+                  subjects: c.subjects
+                    .filter((s) => s.status !== "archived")
+                    .map((s) => ({
+                      slug: s.slug,
+                      name: s.name,
+                      href: urls.subjectPage(c.slug, s.slug),
+                    })),
                 }))}
                 currentSlug={cls.slug}
               />

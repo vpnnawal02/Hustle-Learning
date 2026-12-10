@@ -14,7 +14,7 @@ export default function WorksheetHero({
   description: string;
 }) {
   return (
-    <div className="rounded-xl border border-border bg-surface px-5 py-6 sm:px-8 sm:py-8">
+    <div>
       <span className="inline-flex h-8 items-center rounded-md bg-accent px-3 text-sm font-bold text-on-accent">
         Worksheet {worksheetDisplayNumber(worksheetLabel)}
       </span>

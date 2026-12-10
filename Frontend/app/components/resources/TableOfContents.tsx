@@ -34,26 +34,23 @@ export default function TableOfContents({ blocks }: { blocks: ContentBlock[] }) 
   if (entries.length < 2) return null;
 
   return (
-    <nav
-      aria-label="On this page"
-      className="rounded-md border border-rule bg-surface p-5"
-    >
-      <p className="text-[13px] font-semibold text-navy-500">On this page</p>
-      <ol className="mt-2 flex flex-col gap-1.5">
-        {entries.map((h, i) => {
+    <nav aria-label="On this page">
+      <p className="text-[15px] font-bold text-text-primary">On this page</p>
+      <ol className="mt-2 border-l border-rule">
+        {entries.map((h) => {
           const isActive = h.id === active;
           return (
             <li key={h.id}>
               <a
                 href={`#${h.id}`}
                 aria-current={isActive ? "true" : undefined}
-                className={`block py-1 text-sm transition-colors ${
+                className={`block border-l-2 py-1.5 pr-2 pl-4 text-sm transition-colors ${
                   isActive
-                    ? "font-semibold text-navy-900 underline decoration-accent-500 decoration-2 underline-offset-4"
-                    : "font-medium text-navy-500 hover:text-navy-900 hover:underline hover:underline-offset-4"
+                    ? "-ml-px border-accent font-semibold text-text-primary"
+                    : "-ml-px border-transparent text-text-secondary hover:border-border-strong hover:text-text-primary"
                 }`}
               >
-                {i + 1}. {h.text}
+                {h.text}
               </a>
             </li>
           );

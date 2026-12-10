@@ -91,6 +91,8 @@ export type ContentBlock =
   | { type: "list"; ordered: boolean; items: ListItem[] }
   | { type: "table"; head: string[]; rows: string[][] }
   | { type: "formula"; label: string; expression: string }
+  | { type: "figure"; src: string; alt: string; caption?: string }
+  | { type: "pre"; text: string }
   | { type: "callout"; tone: "tip" | "note" | "warning"; text: string }
   | { type: "qa"; question: string; answer: string; demo?: boolean; options?: string[] }
   | { type: "stanza"; label: string; lines: string[] }

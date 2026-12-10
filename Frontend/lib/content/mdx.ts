@@ -76,6 +76,7 @@ export function parseMdx(raw: string): ParsedMdx {
       t.startsWith("## ") ||
       t.startsWith("### ") ||
       t.startsWith("```") ||
+      t.startsWith("![") ||
       t.startsWith("|") ||
       t.startsWith("> [!") ||
       t.startsWith("Q: ") ||
@@ -125,8 +126,31 @@ export function parseMdx(raw: string): ParsedMdx {
             .map((l) => l.replace(/^[-*]\s+/, "").trim())
             .filter(Boolean),
         });
+      } else if (info.toLowerCase() === "pre") {
+        // Preformatted text (column arithmetic): interior whitespace is
+        // significant, so lines are kept exactly as written.
+        const text = inner.join("\n").replace(/^\n+/, "").replace(/\n+$/, "");
+        if (text.length > 0) blocks.push({ type: "pre", text });
       }
       continue;
+    }
+
+    // Figures: standalone `![alt](src)` or `![alt](src "caption")` lines.
+    // Diagrams extracted from source PDFs live under `public/resources/`.
+    if (line.trimStart().startsWith("![")) {
+      const m = line
+        .trim()
+        .match(/^!\[(.*?)\]\((\S+?)(?:\s+"(.*?)")?\)$/);
+      if (m) {
+        blocks.push({
+          type: "figure",
+          alt: m[1].trim(),
+          src: m[2].trim(),
+          ...(m[3] ? { caption: m[3].trim() } : {}),
+        });
+        i += 1;
+        continue;
+      }
     }
 
     // Tables.

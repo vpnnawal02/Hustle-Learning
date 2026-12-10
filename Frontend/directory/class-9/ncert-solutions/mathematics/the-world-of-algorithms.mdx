@@ -7,157 +7,539 @@ status: published
 updatedAt: 2026-12-09
 ---
 
-Step-by-step NCERT solutions for The World of Algorithms. Attempt each question yourself first, then compare methods.
-
 ## Exercise 11.1
 
-Class 9 Mathematics - Adding Numbers Digit by Digit
-
-Q: Add two 4-digit numbers using the steps we have written down. Make sure you follow the steps precisely, do not perform any action that is not explicitly mentioned. Are you able to obtain the correct result?
-
-A: Let us add 4567 and 3218 using the given algorithm. Step 1: Write the numbers one below the other, aligning the digits from right to left. 4567 + 3218 ------- Step 2: Add the rightmost digits. 7 + 8 = 15 Write 5 below the digits and set carry = 1. Step 3: Move to the next column on the left. 6 + 1 + 1 (carry) = 8 Write 8 below the digits and set carry = 0. Step 4: Repeat Step 3 for the remaining columns. Hundreds column: 5 + 2 + 0 = 7 Write 7 below the digits and set carry = 0. Thousands column: 4 + 3 + 0 = 7 Write 7 below the digits and set carry = 0. Step 5: Check the final carry. Since the carry is 0, no additional digit needs to be written. Therefore, 4567 + 3218 ------- 7785 Yes, the algorithm gives the correct result, which is 7785.
-
-Q: What happens if you add a 5-digit number to a 3-digit number? Do our steps handle this situation correctly?
-
-A: Yes, the algorithm can handle the addition of numbers having different numbers of digits, provided the digits are aligned from right to left. For example, let us add 12345 and 678. Step 1: Arrange the numbers from right to left. 12345 + 678 ------- Step 2: Add the digits column by column. Units column: 5 + 8 = 13 Write 3 and carry 1. Tens column: 4 + 7 + 1 = 12 Write 2 and carry 1. Hundreds column: 3 + 6 + 1 = 10 Write 0 and carry 1. Thousands column: 2 + 0 + 1 = 3 Write 3 and carry 0. Ten-thousands column: 1 + 0 = 1 Write 1. Therefore, 12345 + 678 ------- 13023 Yes, the algorithm handles numbers with different numbers of digits correctly, provided the missing digits of the shorter number are treated as zero.
-
-Q: Why is it important to align the columns from right to left?
-
-A: It is important to align the columns from right to left because each column represents a specific place value in the Indian base-ten number system. For example: - The rightmost column represents ones. - The next column represents tens. - The third column represents hundreds. - The fourth column represents thousands. When numbers are aligned from right to left, digits having the same place value come under the same column. This ensures that ones are added to ones, tens to tens, hundreds to hundreds, and so on. If the numbers are not aligned properly, digits with different place values may be added together, resulting in an incorrect answer. Aligning the numbers from right to left ensures that digits with the same place value are added together, giving the correct result.
-
-Q: In Step 3, why cannot the value of carry be more than 1?
-
-A: In Step 3, we add two digits along with the current carry. The maximum possible value of a digit is 9, and the maximum value of carry is 1. Therefore, the maximum possible sum is: 9 + 9 + 1 = 19 Since 19 is less than 20, the units digit can be written below the column and the remaining value can only be 1. Therefore, the carry can only be 0 or 1. The carry cannot be more than 1 because the maximum possible sum of two digits and a carry is 19. Hence, the carry can only be 0 or 1.
-
-Q: What happens if we do not include the fifth step in the algorithm above? Give examples where the algorithm will work correctly and where it will fail to work.
-
-A: Step 5 states that if the value of carry is 1 after completing all the columns, we must write 1 to the left of the bottom row. If we do not include this step, the final carry may be ignored, resulting in an incorrect answer. Case 1: Example where the algorithm fails Consider the addition of 4567 and 3218. After adding all the columns, we get: 4567 + 3218 ------- 7785 In this example, the final carry is 0, so the algorithm works correctly even without Step 5. However, consider another example: 5678 + 4567 ------- Adding the columns: Units: 8 + 7 = 15, write 5 and carry 1. Tens: 7 + 6 + 1 = 14, write 4 and carry 1. Hundreds: 6 + 5 + 1 = 12, write 2 and carry 1. Thousands: 5 + 4 + 1 = 10, write 0 and carry 1. The bottom row becomes: 5678 + 4567 ------- 0245 The final carry of 1 is left out. The correct answer is: 5678 + 4567 ------- 10245 Therefore, without Step 5, the algorithm gives an incorrect answer when the final carry is 1. Case 2: Example where the algorithm works correctly Consider the addition of 2345 and 1234. 2345 + 1234 ------- 3579 Here, the final carry is 0. Therefore, even without Step 5, the algorithm gives the correct answer. Without Step 5, the algorithm works correctly when the final carry is 0 but fails when the final carry is 1. Step 5 is necessary to ensure that the final carry is included in the answer. Mathematical note: The textbook's algorithm uses the conditions "less than 10" and "more than 10". It does not explicitly cover a column sum equal to 10. In that case, we must write 0 and carry 1. This is an omission in the written algorithm that should be clarified.
-
-## Exercise Set 11.2 - Solutions
-
-Q: Suppose List 1 and List 2 are two lists of numbers in increasing order.
-
-(i) Write an algorithm to find elements in List 1 that are not present in List 2.
-
-A: We can use the following algorithm: Algorithm: - Take the first element of List 1 and the first element of List 2. - Compare the two elements. - If both elements are equal, move to the next element in both lists. - If the element in List 1 is smaller than the element in List 2, write the element of List 1 as an answer and move to the next element in List 1. - If the element in List 1 is greater than the element in List 2, move to the next element in List 2. - Repeat Steps 2-5 until all elements of List 1 have been examined. - If any elements of List 1 remain after List 2 is exhausted, write them as answers. Example: Let, List 1 = 2, 4, 6, 8, 10, 12 List 2 = 2, 6, 10, 14 Comparing the elements: - 2 is present in both lists. - 4 is not present in List 2. - 6 is present in both lists. - 8 is not present in List 2. - 10 is present in both lists. - 12 is not present in List 2. The elements in List 1 that are not present in List 2 are: 4, 8, 12. (ii) Write an algorithm to find elements in List 2 that are not present in List 1. We can use the following algorithm: Algorithm: - Take the first element of List 1 and the first element of List 2. - Compare the two elements. - If both elements are equal, move to the next element in both lists. - If the element in List 2 is smaller than the element in List 1, write the element of List 2 as an answer and move to the next element in List 2. - If the element in List 2 is greater than the element in List 1, move to the next element in List 1. - Repeat Steps 2-5 until all elements of List 2 have been examined. - If any elements of List 2 remain after List 1 is exhausted, write them as answers. Example: Let, List 1 = 2, 4, 6, 8, 10, 12 List 2 = 2, 6, 10, 14 Comparing the elements: - 2 is present in both lists. - 6 is present in both lists. - 10 is present in both lists. - 14 is not present in List 1. The element in List 2 that is not present in List 1 is: 14.
-
-Q: Describe an algorithm to compute the least common multiple (LCM) of two numbers.
-
-A: The least common multiple (LCM) of two numbers is the smallest positive number that is divisible by both numbers. Algorithm to find the LCM of two numbers:
-
-- Write down the two given positive numbers.
-- Identify the greater of the two numbers.
-
-Q: Take the greater number as the first candidate for the LCM.
-
-A: 
-
-Q: Check whether the candidate number is divisible by both given numbers.
-
-A: 
-
-Q: If it is divisible by both numbers, declare it as the LCM.
-
-A: 
-
-Q: If it is not divisible by both numbers, add the greater of the two given numbers to the candidate.
-
-A: 
-
-Q: Repeat Steps 4-6 until a number divisible by both given numbers is obtained.
-
-A: Example: Find the LCM of 12 and 18. Step 1: Write the given numbers. First number = 12 Second number = 18 Step 2: Identify the greater number. Greater number = 18 Step 3: Check successive multiples of 18. 18 ÷ 12 is not an integer. 36 ÷ 12 = 3 36 ÷ 18 = 2 Since 36 is divisible by both 12 and 18, it is their least common multiple. LCM (12, 18) = 36.
-
-Q: Divisors occur in pairs. For instance, the divisors of 18 are (1, 18), (2, 9) and (3, 6).
-
-(i) If we write out divisors in pairs, how many numbers do we have to examine between 1 and n to
-
-A: find all the divisors of n? We know that the divisors of a number occur in pairs. For example, the divisors of 36 are: (1, 36), (2, 18), (3, 12), (4, 9), (6, 6). In each pair, one divisor is smaller than or equal to the square root of the number, while the other divisor is greater than or equal to the square root of the number. Therefore, to find all the divisors of n, we only need to examine numbers from 1 up to √n. If n is a perfect square, √n is also a divisor, which forms a pair with itself. We need to examine only the numbers from 1 to √n (including √n if it is an integer) to find all the divisors of n. (ii) If we list out the divisors in pairs, will our GCD algorithm still work in the manner we have described? Yes, the GCD algorithm will still work if we list all the divisors in pairs. The greatest common divisor (GCD) of two numbers is the greatest number that divides both numbers exactly. When we list divisors in pairs, we obtain all the divisors of the given number, even though we examine only the numbers up to its square root. We can compare the complete divisor lists of both numbers and identify their common divisors. The greatest among these common divisors will be their GCD. Example: Find the GCD of 18 and 24. Divisors of 18 in pairs: (1, 18), (2, 9), (3, 6) Divisors of 24 in pairs: (1, 24), (2, 12), (3, 8), (4, 6) Common divisors = 1, 2, 3, 6 Greatest common divisor = 6 Yes, the GCD algorithm will still work because listing divisors in pairs does not change the set of divisors. It only reduces the number of numbers we need to examine.
-
-## Exercise Set 11.3 - Solutions
-
-Q: How would our original algorithm change if we computed the divisors of n by examining the numbers from 1 to n in reverse order, from n down to 1?
-
-A: In the original algorithm, we examine the numbers from 1 to n and check whether each number divides n exactly. If we examine the numbers in reverse order, we start from n and move backwards to 1. Modified Algorithm to Find the Divisors of n:
-
-- Write the given positive integer n.
-
-Start with the number n.
-
-Q: Check whether the current number divides n exactly.
-
-A: 
-
-Q: If it divides n exactly, write it as a divisor of n.
-
-A: 
-
-Q: Decrease the current number by 1.
-
-A: 
-
-Q: Repeat Steps 3-5 until the current number becomes 1.
-
-A: Example: Find the divisors of 18 using the modified algorithm. Starting from 18 and moving backwards: 18 ÷ 18 = 1, so 18 is a divisor. 18 ÷ 17 is not an integer. 18 ÷ 16 is not an integer. Similarly, continue checking until 1. The divisors obtained are: 18, 9, 6, 3, 2, 1 The algorithm remains the same, except that we examine the numbers in descending order, from n to 1. The divisors are obtained in decreasing order instead of increasing order.
-
-Q: What about the last algorithm described above? What happens when we look at common divisors starting from min(m, n) and work backwards to 1?
-
-A: In the original GCD algorithm, we find the common divisors of two numbers m and n and identify the greatest among them. If we start checking from min(m, n) and move backwards to 1, we can find the GCD more quickly. Modified Algorithm to Find the GCD of Two Numbers:
-
-- Write the two given positive integers m and n.
-- Find the smaller of the two numbers, that is, min(m, n).
-
-Q: Start checking from min(m, n).
-
-A: 
-
-Q: Check whether the current number divides both m and n exactly.
-
-A: 
-
-Q: If it divides both numbers exactly, declare it as the GCD and stop.
-
-A: 
-
-Q: If it does not divide both numbers, decrease the current number by 1.
-
-A: 
-
-Q: Repeat Steps 4-6 until a common divisor is found.
-
-A: Example: Find the GCD of 24 and 36 using the modified algorithm. Step 1: Find the smaller number. min(24, 36) = 24 Step 2: Start checking from 24 and move backwards. 24 does not divide 36 exactly. 23 does not divide both numbers. 22 does not divide both numbers. Continue checking until we reach 12. 12 divides both 24 and 36 exactly. Therefore, GCD (24, 36) = 12 By checking common divisors in descending order, the first common divisor found is the greatest common divisor (GCD). Therefore, we can stop the algorithm as soon as we find the first common divisor. End-of-Chapter Exercises - Solutions
-
-Q: Compute the following using the improved version of Euclid's algorithm.
-
-(i) gcd (375, 825)
-
-A: Using Euclid's division algorithm, 825 = 375 × 2 + 75 375 = 75 × 5 + 0 Since the remainder is 0, the last non-zero remainder is 75. gcd (375, 825) = 75 (ii) gcd (51000, 81000) Using Euclid's division algorithm, 81000 = 51000 × 1 + 30000 51000 = 30000 × 1 + 21000 30000 = 21000 × 1 + 9000 21000 = 9000 × 2 + 3000 9000 = 3000 × 3 + 0 Since the remainder is 0, the last non-zero remainder is 3000. gcd (51000, 81000) = 3000 (iii) gcd (1789287, 237656) Using Euclid's division algorithm, 1789287 = 237656 × 7 + 125695 237656 = 125695 × 1 + 111961 125695 = 111961 × 1 + 13734 111961 = 13734 × 8 + 2089 13734 = 2089 × 6 + 1200 2089 = 1200 × 1 + 889 1200 = 889 × 1 + 311 889 = 311 × 2 + 267 311 = 267 × 1 + 44 267 = 44 × 6 + 3 44 = 3 × 14 + 2 3 = 2 × 1 + 1 2 = 1 × 2 + 0 Since the remainder is 0, the last non-zero remainder is 1. gcd (1789287, 237656) = 1 (iv) gcd (2587392, 157656) Using Euclid's division algorithm, 2587392 = 157656 × 16 + 64896 157656 = 64896 × 2 + 27864 64896 = 27864 × 2 + 9168 27864 = 9168 × 3 + 360 9168 = 360 × 25 + 168 360 = 168 × 2 + 24 168 = 24 × 7 + 0 Since the remainder is 0, the last non-zero remainder is 24. gcd (2587392, 157656) = 24
-
-Q: Assume that m ≥ n. Verify that d divides m and n if and only if d divides both n and m - n.
-
-A: We have to prove that: d divides m and n if and only if d divides both n and m - n. We will prove both directions. (i) First direction: Suppose d divides both m and n. Then, m = da, where a is an integer. n = db, where b is an integer. Subtracting the second equation from the first, m - n = da - db m - n = d(a - b) Since (a - b) is an integer, d divides (m - n). Also, d divides n by the given condition. Therefore, d divides both n and m - n. (ii) Converse direction: Suppose d divides both n and m - n. Then, n = da, where a is an integer. m - n = db, where b is an integer. Adding the two equations, n + (m - n) = da + db m = d(a + b) Since (a + b) is an integer, d divides m. Also, d divides n by the given condition. Therefore, d divides both m and n. We have proved both directions. Hence, d divides m and n if and only if d divides both n and m - n.
-
-Q: Write an algorithm prime(n) to check if n is prime. Hint: A prime number p has exactly two distinct factors, 1 and p. Can you make use of divisors(n) to write out prime(n)?
-
-A: We know that a prime number has exactly two distinct positive divisors, 1 and the number itself. Therefore, we can use the divisors(n) algorithm to check whether a number is prime. Algorithm: prime(n) - Take a positive integer n. - If n is less than 2, declare that n is not prime and stop. - Find all the divisors of n using the divisors(n) algorithm. - Count the number of distinct divisors obtained. - If the number of divisors is exactly 2, declare n as prime. - Otherwise, declare n as not prime. Example 1: Check whether 7 is a prime number. Divisors of 7 = 1, 7 Number of divisors = 2 Therefore, 7 is a prime number. Example 2: Check whether 12 is a prime number. Divisors of 12 = 1, 2, 3, 4, 6, 12 Number of divisors = 6 Therefore, 12 is not a prime number. A number n is prime if it has exactly two distinct positive divisors, 1 and n.
-
-Q: Write an algorithm primedivisors(n) to compute the list of divisors of n that are prime numbers. Hint: Compute divisors(n) and then filter out the primes in this list.
-
-A: We know that prime divisors are those divisors of a number which are also prime numbers. Therefore, we can first find all the divisors of n and then check which of them are prime. Algorithm: primedivisors(n) - Take a positive integer n. - Find all the divisors of n using the divisors(n) algorithm. - Create an empty list called primedivisors. - Take each divisor from the list of divisors. - Check whether the divisor is a prime number using the prime(n) algorithm. - If the divisor is prime, add it to the primedivisors list. - Repeat Steps 4-6 until all divisors have been checked. - Display the primedivisors list. Example: Find the prime divisors of 60. Step 1: Find all the divisors of 60. Divisors of 60 = 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60 Step 2: Identify the prime numbers among these divisors. - 1 is not a prime number. - 2 is a prime number. - 3 is a prime number. - 4 is not a prime number. - 5 is a prime number. - 6, 10, 12, 15, 20, 30 and 60 are not prime numbers. The prime divisors of 60 are 2, 3 and 5.
-
-Q: We can also find the GCD of two numbers by computing prime factorisation of both the numbers. Try to write an algorithm to compute the prime factorisation of a number.
-
-(i) The prime factorisation of 180 is 2² × 3² × 5¹. How would you represent this?
-
-A: The prime factorisation of 180 is: 180 = 2² × 3² × 5¹ This means: - The prime factor 2 occurs 2 times. - The prime factor 3 occurs 2 times. - The prime factor 5 occurs 1 time. Therefore, we can represent the prime factorisation using a list of prime factors and their corresponding powers. Representation: (2, 2), (3, 2), (5, 1) Alternatively, it can be represented as: [(2, 2), (3, 2), (5, 1)] Here, the first number in each pair represents the prime factor and the second number represents its exponent. The prime factorisation of 180 can be represented as [(2, 2), (3, 2), (5, 1)]. Algorithm to find the prime factorisation of a number: - Take a positive integer n greater than 1. - Start with the smallest prime number, 2. - Check whether n is divisible by the current prime number. - If n is divisible, divide n by that prime number and write the prime factor in the factorisation list. - Repeat Step 4 until n is no longer divisible by the current prime number. - Move to the next prime number and repeat Steps 3-5. - Continue until n becomes 1. - The list of prime factors obtained gives the prime factorisation of the original number. Example: Find the prime factorisation of 180. 180 ÷ 2 = 90 90 ÷ 2 = 45 45 ÷ 3 = 15 15 ÷ 3 = 5 5 ÷ 5 = 1 Therefore, 180 = 2 × 2 × 3 × 3 × 5 = 2² × 3² × 5¹ The prime factorisation of 180 is 2² × 3² × 5¹. (ii) How would you compare the prime factorisations of two numbers? To compare the prime factorisations of two numbers, we can follow these steps:
-
-- Find the prime factorisation of both numbers.
-- Write the prime factors in increasing order.
-- Compare the powers of the common prime factors.
-- Identify the prime factors that are common to both numbers.
-
-Example: Compare the prime factorisations of 180 and 240. Step 1: Find the prime factorisation of 180. 180 = 2² × 3² × 5¹ Step 2: Find the prime factorisation of 240. 240 = 2⁴ × 3¹ × 5¹ Step 3: Compare the prime factors and their powers. Prime factor Power in 180 Power in 240 We observe that both numbers have the same prime factors, but their powers are different. Answer: The prime factorisations can be compared by matching the common prime factors and comparing their corresponding powers. Additional observation: The prime factorisation method can also be used to find the GCD of two numbers by taking the common prime factors with the smallest powers. For example,
-
-## Gcd (180, 240)
-
-= 2² × 3¹ × 5¹ = 4 × 3 × 5 = 60 Hence, GCD (180, 240) = 60.
+Q: Question 1. Add two 4-digit numbers using the steps we have written down. Make sure you follow the steps precisely, do not perform any action that is not explicitly mentioned. Are you able to obtain the correct result?
+
+A: **Solution:**
+Let us add 4567 and 3218 using the given algorithm.
+Step 1: Write the numbers one below the other, aligning the digits from right to left.
+
+```pre
+    4567
+  + 3218
+  -------
+```
+
+Step 2: Add the rightmost digits.
+7 + 8 = 15
+Write 5 below the digits and set carry = 1.
+Step 3: Move to the next column on the left.
+6 + 1 + 1 (carry) = 8
+Write 8 below the digits and set carry = 0.
+Step 4: Repeat Step 3 for the remaining columns.
+Hundreds column:
+5 + 2 + 0 = 7
+Write 7 below the digits and set carry = 0.
+Thousands column:
+4 + 3 + 0 = 7
+Write 7 below the digits and set carry = 0.
+Step 5: Check the final carry.
+Since the carry is 0, no additional digit needs to be written.
+Therefore,
+
+```pre
+    4567
+  + 3218
+  -------
+    7785
+```
+
+**Answer: Yes, the algorithm gives the correct result, which is 7785.**
+
+Q: Question 2. What happens if you add a 5-digit number to a 3-digit number? Do our steps handle this situation correctly?
+
+A: **Solution:**
+Yes, the algorithm can handle the addition of numbers having different numbers of digits, provided the digits are aligned from right to left.
+For example, let us add 12345 and 678.
+Step 1: Arrange the numbers from right to left.
+
+```pre
+   12345
+  +  678
+  -------
+```
+
+Step 2: Add the digits column by column.
+Units column:
+5 + 8 = 13
+Write 3 and carry 1.
+Tens column:
+4 + 7 + 1 = 12
+Write 2 and carry 1.
+Hundreds column:
+3 + 6 + 1 = 10
+Write 0 and carry 1.
+Thousands column:
+2 + 0 + 1 = 3
+Write 3 and carry 0.
+Ten-thousands column:
+1 + 0 = 1
+Write 1.
+Therefore,
+
+```pre
+   12345
+  +  678
+  -------
+   13023
+```
+
+**Answer: Yes, the algorithm handles numbers with different numbers of digits correctly, provided the missing digits of the shorter number are treated as zero.**
+
+Q: Question 3. Why is it important to align the columns from right to left?
+
+A: **Solution:**
+It is important to align the columns from right to left because each column represents a specific place value in the Indian base-ten number system.
+For example:
+• The rightmost column represents ones.
+• The next column represents tens.
+• The third column represents hundreds.
+• The fourth column represents thousands.
+When numbers are aligned from right to left, digits having the same place value come under the same column.
+This ensures that ones are added to ones, tens to tens, hundreds to hundreds, and so on.
+If the numbers are not aligned properly, digits with different place values may be added together, resulting in an incorrect answer.
+**Answer: Aligning the numbers from right to left ensures that digits with the same place value are added together, giving the correct result.**
+
+Q: Question 4. In Step 3, why cannot the value of carry be more than 1?
+
+A: **Solution:**
+In Step 3, we add two digits along with the current carry.
+The maximum possible value of a digit is 9, and the maximum value of carry is 1.
+Therefore, the maximum possible sum is:
+9 + 9 + 1 = 19
+Since 19 is less than 20, the units digit can be written below the column and the remaining value can only be 1.
+Therefore, the carry can only be 0 or 1.
+**Answer: The carry cannot be more than 1 because the maximum possible sum of two digits and a carry is 19. Hence, the carry can only be 0 or 1.**
+
+Q: Question 5. What happens if we do not include the fifth step in the algorithm above? Give examples where the algorithm will work correctly and where it will fail to work.
+
+A: **Solution:**
+Step 5 states that if the value of carry is 1 after completing all the columns, we must write 1 to the left of the bottom row.
+If we do not include this step, the final carry may be ignored, resulting in an incorrect answer.
+Case 1: Example where the algorithm fails
+Consider the addition of 4567 and 3218.
+After adding all the columns, we get:
+
+```pre
+    4567
+  + 3218
+  -------
+    7785
+```
+
+In this example, the final carry is 0, so the algorithm works correctly even without Step 5.
+However, consider another example:
+
+```pre
+    5678
+  + 4567
+  -------
+```
+
+Adding the columns:
+Units: 8 + 7 = 15, write 5 and carry 1.
+Tens: 7 + 6 + 1 = 14, write 4 and carry 1.
+Hundreds: 6 + 5 + 1 = 12, write 2 and carry 1.
+Thousands: 5 + 4 + 1 = 10, write 0 and carry 1.
+The bottom row becomes:
+
+```pre
+    5678
+  + 4567
+  -------
+    0245
+```
+
+The final carry of 1 is left out.
+The correct answer is:
+
+```pre
+    5678
+  + 4567
+  -------
+   10245
+```
+
+Therefore, without Step 5, the algorithm gives an incorrect answer when the final carry is 1.
+Case 2: Example where the algorithm works correctly
+Consider the addition of 2345 and 1234.
+
+```pre
+    2345
+  + 1234
+  -------
+    3579
+```
+
+Here, the final carry is 0.
+Therefore, even without Step 5, the algorithm gives the correct answer.
+**Answer: Without Step 5, the algorithm works correctly when the final carry is 0 but fails when the final carry is 1. Step 5 is necessary to ensure that the final carry is included in the answer.**
+**Mathematical note:** The textbook's algorithm uses the conditions "less than 10" and "more than 10". It does not explicitly cover a column sum equal to 10. In that case, we must write 0 and carry 1. This is an omission in the written algorithm that should be clarified.
+
+## Exercise Set 11.2
+
+Q: Question 1. Suppose List 1 and List 2 are two lists of numbers in increasing order. (i) Write an algorithm to find elements in List 1 that are not present in List 2.
+
+A: **Solution:**
+We can use the following algorithm:
+**Algorithm:**
+1. Take the first element of List 1 and the first element of List 2.
+2. Compare the two elements.
+3. If both elements are equal, move to the next element in both lists.
+4. If the element in List 1 is smaller than the element in List 2, write the element of List 1 as an answer and move to the next element in List 1.
+5. If the element in List 1 is greater than the element in List 2, move to the next element in List 2.
+6. Repeat Steps 2–5 until all elements of List 1 have been examined.
+7. If any elements of List 1 remain after List 2 is exhausted, write them as answers.
+Example:
+Let,
+List 1 = 2, 4, 6, 8, 10, 12
+List 2 = 2, 6, 10, 14
+Comparing the elements:
+• 2 is present in both lists.
+• 4 is not present in List 2.
+• 6 is present in both lists.
+• 8 is not present in List 2.
+• 10 is present in both lists.
+• 12 is not present in List 2.
+**Answer: The elements in List 1 that are not present in List 2 are:**
+4, 8, 12.
+
+Q: Question 1. (ii) Write an algorithm to find elements in List 2 that are not present in List 1.
+
+A: **Solution:**
+We can use the following algorithm:
+**Algorithm:**
+1. Take the first element of List 1 and the first element of List 2.
+2. Compare the two elements.
+3. If both elements are equal, move to the next element in both lists.
+4. If the element in List 2 is smaller than the element in List 1, write the element of List 2 as an answer and move to the next element in List 2.
+5. If the element in List 2 is greater than the element in List 1, move to the next element in List 1.
+6. Repeat Steps 2–5 until all elements of List 2 have been examined.
+7. If any elements of List 2 remain after List 1 is exhausted, write them as answers.
+Example:
+Let,
+List 1 = 2, 4, 6, 8, 10, 12
+List 2 = 2, 6, 10, 14
+Comparing the elements:
+• 2 is present in both lists.
+• 6 is present in both lists.
+• 10 is present in both lists.
+• 14 is not present in List 1.
+**Answer: The element in List 2 that is not present in List 1 is:**
+14.
+
+Q: Question 2. Describe an algorithm to compute the least common multiple (LCM) of two numbers.
+
+A: **Solution:**
+The least common multiple (LCM) of two numbers is the smallest positive number that is divisible by both numbers.
+**Algorithm to find the LCM of two numbers:**
+1. Write down the two given positive numbers.
+2. Identify the greater of the two numbers.
+3. Take the greater number as the first candidate for the LCM.
+4. Check whether the candidate number is divisible by both given numbers.
+5. If it is divisible by both numbers, declare it as the LCM.
+6. If it is not divisible by both numbers, add the greater of the two given numbers to the candidate.
+7. Repeat Steps 4–6 until a number divisible by both given numbers is obtained.
+Example:
+Find the LCM of 12 and 18.
+Step 1: Write the given numbers.
+First number = 12
+Second number = 18
+Step 2: Identify the greater number.
+Greater number = 18
+Step 3: Check successive multiples of 18.
+18 ÷ 12 is not an integer.
+36 ÷ 12 = 3
+36 ÷ 18 = 2
+Since 36 is divisible by both 12 and 18, it is their least common multiple.
+**Answer: LCM (12, 18) = 36.**
+
+Q: Question 3. Divisors occur in pairs. For instance, the divisors of 18 are (1, 18), (2, 9) and (3, 6). (i) If we write out divisors in pairs, how many numbers do we have to examine between 1 and n to find all the divisors of n?
+
+A: **Solution:**
+We know that the divisors of a number occur in pairs.
+For example, the divisors of 36 are:
+(1, 36), (2, 18), (3, 12), (4, 9), (6, 6).
+In each pair, one divisor is smaller than or equal to the square root of the number, while the other divisor is greater than or equal to the square root of the number.
+Therefore, to find all the divisors of n, we only need to examine numbers from 1 up to √n.
+If n is a perfect square, √n is also a divisor, which forms a pair with itself.
+**Answer: We need to examine only the numbers from 1 to √n (including √n if it is an integer) to find all the divisors of n.**
+
+Q: Question 3. (ii) If we list out the divisors in pairs, will our GCD algorithm still work in the manner we have described?
+
+A: **Solution:**
+Yes, the GCD algorithm will still work if we list all the divisors in pairs.
+The greatest common divisor (GCD) of two numbers is the greatest number that divides both numbers exactly.
+When we list divisors in pairs, we obtain all the divisors of the given number, even though we examine only the numbers up to its square root.
+We can compare the complete divisor lists of both numbers and identify their common divisors.
+The greatest among these common divisors will be their GCD.
+Example:
+Find the GCD of 18 and 24.
+Divisors of 18 in pairs:
+(1, 18), (2, 9), (3, 6)
+Divisors of 24 in pairs:
+(1, 24), (2, 12), (3, 8), (4, 6)
+Common divisors = 1, 2, 3, 6
+Greatest common divisor = 6
+**Answer: Yes, the GCD algorithm will still work because listing divisors in pairs does not change the set of divisors. It only reduces the number of numbers we need to examine.**
+
+## Exercise Set 11.3
+
+Q: Question 1. How would our original algorithm change if we computed the divisors of n by examining the numbers from 1 to n in reverse order, from n down to 1?
+
+A: **Solution:**
+In the original algorithm, we examine the numbers from 1 to n and check whether each number divides n exactly.
+If we examine the numbers in reverse order, we start from n and move backwards to 1.
+**Modified Algorithm to Find the Divisors of n:**
+1. Write the given positive integer n.
+2. Start with the number n.
+3. Check whether the current number divides n exactly.
+4. If it divides n exactly, write it as a divisor of n.
+5. Decrease the current number by 1.
+6. Repeat Steps 3–5 until the current number becomes 1.
+Example:
+Find the divisors of 18 using the modified algorithm.
+Starting from 18 and moving backwards:
+18 ÷ 18 = 1, so 18 is a divisor.
+18 ÷ 17 is not an integer.
+18 ÷ 16 is not an integer.
+Similarly, continue checking until 1.
+The divisors obtained are:
+18, 9, 6, 3, 2, 1
+**Answer: The algorithm remains the same, except that we examine the numbers in descending order, from n to 1. The divisors are obtained in decreasing order instead of increasing order.**
+
+Q: Question 2. What about the last algorithm described above? What happens when we look at common divisors starting from min(m, n) and work backwards to 1?
+
+A: **Solution:**
+In the original GCD algorithm, we find the common divisors of two numbers m and n and identify the greatest among them.
+If we start checking from min(m, n) and move backwards to 1, we can find the GCD more quickly.
+**Modified Algorithm to Find the GCD of Two Numbers:**
+1. Write the two given positive integers m and n.
+2. Find the smaller of the two numbers, that is, min(m, n).
+3. Start checking from min(m, n).
+4. Check whether the current number divides both m and n exactly.
+5. If it divides both numbers exactly, declare it as the GCD and stop.
+6. If it does not divide both numbers, decrease the current number by 1.
+7. Repeat Steps 4–6 until a common divisor is found.
+Example:
+Find the GCD of 24 and 36 using the modified algorithm.
+Step 1: Find the smaller number.
+min(24, 36) = 24
+Step 2: Start checking from 24 and move backwards.
+24 does not divide 36 exactly.
+23 does not divide both numbers.
+22 does not divide both numbers.
+Continue checking until we reach 12.
+12 divides both 24 and 36 exactly.
+Therefore,
+GCD (24, 36) = 12
+**Answer: By checking common divisors in descending order, the first common divisor found is the greatest common divisor (GCD). Therefore, we can stop the algorithm as soon as we find the first common divisor.**
+
+## End-of-Chapter Exercises
+
+Q: Question 1. Compute the following using the improved version of Euclid's algorithm. (i) gcd (375, 825)
+
+A: **Solution:**
+Using Euclid's division algorithm,
+825 = 375 × 2 + 75
+375 = 75 × 5 + 0
+Since the remainder is 0, the last non-zero remainder is 75.
+**Answer: gcd (375, 825) = 75**
+
+Q: Question 1. (ii) gcd (51000, 81000)
+
+A: **Solution:**
+Using Euclid's division algorithm,
+81000 = 51000 × 1 + 30000
+51000 = 30000 × 1 + 21000
+30000 = 21000 × 1 + 9000
+21000 = 9000 × 2 + 3000
+9000 = 3000 × 3 + 0
+Since the remainder is 0, the last non-zero remainder is 3000.
+**Answer: gcd (51000, 81000) = 3000**
+
+Q: Question 1. (iii) gcd (1789287, 237656)
+
+A: **Solution:**
+Using Euclid's division algorithm,
+1789287 = 237656 × 7 + 125695
+237656 = 125695 × 1 + 111961
+125695 = 111961 × 1 + 13734
+111961 = 13734 × 8 + 2089
+13734 = 2089 × 6 + 1200
+2089 = 1200 × 1 + 889
+1200 = 889 × 1 + 311
+889 = 311 × 2 + 267
+311 = 267 × 1 + 44
+267 = 44 × 6 + 3
+44 = 3 × 14 + 2
+3 = 2 × 1 + 1
+2 = 1 × 2 + 0
+Since the remainder is 0, the last non-zero remainder is 1.
+**Answer: gcd (1789287, 237656) = 1**
+
+Q: Question 1. (iv) gcd (2587392, 157656)
+
+A: **Solution:**
+Using Euclid's division algorithm,
+2587392 = 157656 × 16 + 64896
+157656 = 64896 × 2 + 27864
+64896 = 27864 × 2 + 9168
+27864 = 9168 × 3 + 360
+9168 = 360 × 25 + 168
+360 = 168 × 2 + 24
+168 = 24 × 7 + 0
+Since the remainder is 0, the last non-zero remainder is 24.
+**Answer: gcd (2587392, 157656) = 24**
+
+Q: Question 2. Assume that m ≥ n. Verify that d divides m and n if and only if d divides both n and m − n.
+
+A: **Solution:**
+We have to prove that:
+d divides m and n if and only if d divides both n and m − n.
+We will prove both directions.
+(i) First direction:
+Suppose d divides both m and n.
+Then,
+m = da, where a is an integer.
+n = db, where b is an integer.
+Subtracting the second equation from the first,
+m − n = da − db
+m − n = d(a − b)
+Since (a − b) is an integer, d divides (m − n).
+Also, d divides n by the given condition.
+Therefore, d divides both n and m − n.
+(ii) Converse direction:
+Suppose d divides both n and m − n.
+Then,
+n = da, where a is an integer.
+m − n = db, where b is an integer.
+Adding the two equations,
+n + (m − n) = da + db
+m = d(a + b)
+Since (a + b) is an integer, d divides m.
+Also, d divides n by the given condition.
+Therefore, d divides both m and n.
+**Answer: We have proved both directions. Hence, d divides m and n if and only if d divides both n and m − n.**
+
+Q: Question 3. Write an algorithm prime(n) to check if n is prime. Hint: A prime number p has exactly two distinct factors, 1 and p. Can you make use of divisors(n) to write out prime(n)?
+
+A: **Solution:**
+We know that a prime number has exactly two distinct positive divisors, 1 and the number itself.
+Therefore, we can use the divisors(n) algorithm to check whether a number is prime.
+**Algorithm: prime(n)**
+1. Take a positive integer n.
+2. If n is less than 2, declare that n is not prime and stop.
+3. Find all the divisors of n using the divisors(n) algorithm.
+4. Count the number of distinct divisors obtained.
+5. If the number of divisors is exactly 2, declare n as prime.
+6. Otherwise, declare n as not prime.
+Example 1:
+Check whether 7 is a prime number.
+Divisors of 7 = 1, 7
+Number of divisors = 2
+Therefore, 7 is a prime number.
+Example 2:
+Check whether 12 is a prime number.
+Divisors of 12 = 1, 2, 3, 4, 6, 12
+Number of divisors = 6
+Therefore, 12 is not a prime number.
+**Answer: A number n is prime if it has exactly two distinct positive divisors, 1 and n.**
+
+Q: Question 4. Write an algorithm primedivisors(n) to compute the list of divisors of n that are prime numbers. Hint: Compute divisors(n) and then filter out the primes in this list.
+
+A: **Solution:**
+We know that prime divisors are those divisors of a number which are also prime numbers.
+Therefore, we can first find all the divisors of n and then check which of them are prime.
+**Algorithm: primedivisors(n)**
+1. Take a positive integer n.
+2. Find all the divisors of n using the divisors(n) algorithm.
+3. Create an empty list called primedivisors.
+4. Take each divisor from the list of divisors.
+5. Check whether the divisor is a prime number using the prime(n) algorithm.
+6. If the divisor is prime, add it to the primedivisors list.
+7. Repeat Steps 4–6 until all divisors have been checked.
+8. Display the primedivisors list.
+Example:
+Find the prime divisors of 60.
+Step 1: Find all the divisors of 60.
+Divisors of 60 = 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60
+Step 2: Identify the prime numbers among these divisors.
+• 1 is not a prime number.
+• 2 is a prime number.
+• 3 is a prime number.
+• 4 is not a prime number.
+• 5 is a prime number.
+• 6, 10, 12, 15, 20, 30 and 60 are not prime numbers.
+**Answer: The prime divisors of 60 are 2, 3 and 5.**
+
+Q: Question 5. We can also find the GCD of two numbers by computing prime factorisation of both the numbers. Try to write an algorithm to compute the prime factorisation of a number. (i) The prime factorisation of 180 is 2² × 3² × 5¹. How would you represent this?
+
+A: **Solution:**
+The prime factorisation of 180 is:
+180 = 2² × 3² × 5¹
+This means:
+• The prime factor 2 occurs 2 times.
+• The prime factor 3 occurs 2 times.
+• The prime factor 5 occurs 1 time.
+Therefore, we can represent the prime factorisation using a list of prime factors and their corresponding powers.
+Representation:
+(2, 2), (3, 2), (5, 1)
+Alternatively, it can be represented as:
+[(2, 2), (3, 2), (5, 1)]
+Here, the first number in each pair represents the prime factor and the second number represents its exponent.
+**Answer: The prime factorisation of 180 can be represented as [(2, 2), (3, 2), (5, 1)].**
+**Algorithm to find the prime factorisation of a number:**
+1. Take a positive integer n greater than 1.
+2. Start with the smallest prime number, 2.
+3. Check whether n is divisible by the current prime number.
+4. If n is divisible, divide n by that prime number and write the prime factor in the factorisation list.
+5. Repeat Step 4 until n is no longer divisible by the current prime number.
+6. Move to the next prime number and repeat Steps 3–5.
+7. Continue until n becomes 1.
+8. The list of prime factors obtained gives the prime factorisation of the original number.
+Example:
+Find the prime factorisation of 180.
+180 ÷ 2 = 90
+90 ÷ 2 = 45
+45 ÷ 3 = 15
+15 ÷ 3 = 5
+5 ÷ 5 = 1
+Therefore,
+180 = 2 × 2 × 3 × 3 × 5
+= 2² × 3² × 5¹
+**Answer: The prime factorisation of 180 is 2² × 3² × 5¹.**
+
+Q: Question 5. (ii) How would you compare the prime factorisations of two numbers?
+
+A: **Solution:**
+To compare the prime factorisations of two numbers, we can follow these steps:
+1. Find the prime factorisation of both numbers.
+2. Write the prime factors in increasing order.
+3. Compare the powers of the common prime factors.
+4. Identify the prime factors that are common to both numbers.
+Example:
+Compare the prime factorisations of 180 and 240.
+Step 1: Find the prime factorisation of 180.
+180 = 2² × 3² × 5¹
+Step 2: Find the prime factorisation of 240.
+240 = 2⁴ × 3¹ × 5¹
+Step 3: Compare the prime factors and their powers.
+
+| Prime factor | Power in 180 | Power in 240 |
+| ------------ | ------------ | ------------ |
+| 2 | 2 | 4 |
+| 3 | 2 | 1 |
+| 5 | 1 | 1 |
+
+We observe that both numbers have the same prime factors, but their powers are different.
+**Answer: The prime factorisations can be compared by matching the common prime factors and comparing their corresponding powers.**
+Additional observation:
+The prime factorisation method can also be used to find the GCD of two numbers by taking the common prime factors with the smallest powers.
+For example,
+GCD (180, 240)
+= 2² × 3¹ × 5¹
+= 4 × 3 × 5
+= 60
+Hence, GCD (180, 240) = 60.

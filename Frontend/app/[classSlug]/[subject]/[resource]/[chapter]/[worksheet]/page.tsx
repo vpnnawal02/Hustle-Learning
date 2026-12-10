@@ -6,6 +6,10 @@ import { notFound } from "next/navigation";
 import Breadcrumbs from "@/app/components/layout/Breadcrumbs";
 import WorksheetHero from "@/app/components/resources/WorksheetHero";
 import WorksheetPaper from "@/app/components/resources/WorksheetPaper";
+import { PrevNextNav } from "@/app/components/resources/Navigation";
+import StudyCourseNav from "@/app/components/resources/StudyCourseNav";
+import StudyRailNav from "@/app/components/resources/StudyRailNav";
+import StudyShell from "@/app/components/resources/StudyShell";
 import JsonLd from "@/app/components/seo/JsonLd";
 import {
   CLASS_SLUGS,
@@ -16,6 +20,7 @@ import {
   getResourceFile,
   getSubject,
 } from "@/lib/data/school";
+import { displayCategory } from "@/lib/data/display-names";
 import { isSchoolResourceSlug } from "@/lib/data/helpers";
 import { splitWorksheets } from "@/lib/content/worksheets";
 import { urls } from "@/lib/urls";
@@ -123,7 +128,7 @@ export async function generateMetadata({
   );
   return buildMetadata({
     title: `${ws.title} | ${item.title} | Hustle Learning`,
-    description: `${ws.title} of ${item.title}: ${ws.questionCount} practice questions worth ${ws.totalMarks} marks with tap-to-reveal answers.`,
+    description: `${ws.title} of ${item.title}: ${ws.questionCount} practice questions worth ${ws.totalMarks} marks with fully worked answers.`,
     canonical: canonical(path),
     noindex: false,
   });
@@ -204,19 +209,69 @@ async function WorksheetPageContent({
   // Question blocks only — the section heading becomes the page header.
   const questionBlocks = ws.blocks.slice(1);
 
+  // Left course rail: chapters in this class/subject/resource.
+  const file = await getResourceFile(
+    p.classSlug,
+    effSubjectSlug,
+    effResourceSlug,
+  );
+  const displayCat = displayCategory(effSubjectSlug, cat);
+  const sidebar = (
+    <StudyCourseNav
+      backHref={urls.resourcePage(
+        p.classSlug,
+        effSubjectSlug,
+        effResourceSlug,
+      )}
+      backLabel={displayCat.title}
+      courseTitle={`${cls.label} ${subject.name}`}
+      courseMeta={`${displayCat.title} · ${file?.items.length ?? 0} chapters`}
+      items={(file?.items ?? []).map((i) => {
+        const meta = subject.chapters.find((c) => c.slug === i.chapterSlug);
+        return {
+          href: urls.chapterPage(
+            p.classSlug,
+            effSubjectSlug,
+            effResourceSlug,
+            i.chapterSlug,
+          ),
+          number: meta?.number,
+          title: meta?.title ?? i.title,
+          active: i.chapterSlug === item.chapterSlug,
+          published: i.status === "published",
+        };
+      })}
+    />
+  );
+  // Right rail: sibling worksheets in this chapter.
+  const rail = (
+    <StudyRailNav
+      title="Worksheets in this chapter"
+      items={worksheets.map((w) => ({
+        label: w.title,
+        sub: `${w.questionCount} questions · ${w.totalMarks} marks`,
+        href: wsPath(w.slug),
+        active: w.slug === ws.slug,
+      }))}
+    />
+  );
+  const prevWs = wsIndex > 0 ? worksheets[wsIndex - 1] : undefined;
+  const nextWs =
+    wsIndex < worksheets.length - 1 ? worksheets[wsIndex + 1] : undefined;
+
   return (
-    <div className="mx-auto w-full max-w-[var(--container-wide)] flex-1 px-4 py-10 md:px-6 md:py-14">
+    <div className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-10 md:px-6 md:py-14">
       <JsonLd
         data={articleJsonLd({
           headline: `${ws.title} | ${item.title}`,
-          description: `${ws.questionCount} practice questions worth ${ws.totalMarks} marks with tap-to-reveal answers.`,
+          description: `${ws.questionCount} practice questions worth ${ws.totalMarks} marks with fully worked answers.`,
           url: wsPath(ws.slug),
           updatedAt: item.updatedAt,
         })}
       />
       <Breadcrumbs items={crumbs} />
 
-      <div className="mt-6 max-w-[860px]">
+      <StudyShell sidebar={sidebar} toc={rail} tocSummary="Worksheets in this chapter">
         <article className="flex min-w-0 flex-col gap-6">
           <WorksheetHero
             worksheetLabel={ws.title}
@@ -224,6 +279,18 @@ async function WorksheetPageContent({
             description={item.description}
           />
           <WorksheetPaper blocks={questionBlocks} />
+          <PrevNextNav
+            prev={
+              prevWs
+                ? { title: prevWs.title, href: wsPath(prevWs.slug) }
+                : undefined
+            }
+            next={
+              nextWs
+                ? { title: nextWs.title, href: wsPath(nextWs.slug) }
+                : undefined
+            }
+          />
           <div>
             <p className="text-sm text-text-secondary">
               <Link
@@ -235,7 +302,7 @@ async function WorksheetPageContent({
             </p>
           </div>
         </article>
-      </div>
+      </StudyShell>
     </div>
   );
 }

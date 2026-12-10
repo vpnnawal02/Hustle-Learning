@@ -272,8 +272,14 @@ def fix_text(s: str) -> str:
     return s.strip()
 
 
+def plain(t: str) -> str:
+    """Decision text: strip **bold** markers (font-aware extraction adds
+    them; all structural checks run on the plain form)."""
+    return t.replace("**", "").strip()
+
+
 def is_skip(line: str) -> bool:
-    t = line.strip()
+    t = plain(line.strip())
     if not t:
         return True
     return any(r.match(t) for r in SKIP_RES)
@@ -307,7 +313,6 @@ NUMBERED_RE = re.compile(r"^(\d+)\.\s+(.+?)\s*$")
 SUBPART_RE = re.compile(r"^\((i{1,3}|iv|vi{0,3}|vii|viii|ix|x|[a-z])\)\s*(.*)$", re.I)
 ANSWER_RE = re.compile(r"^(?:Answer|Solution)\s*:\s*(.*)$", re.I)
 OPTION_RE = re.compile(r"^\([a-eA-E]\)\s+\S.*$")
-LEAD_RE = re.compile(r"^([•-] )?([A-Z][^:.!?]{1,40}):(\s)")
 TERM_RE = re.compile(r'[.?!:]\s*["\'”’)\]]?$')
 FRAG_END_RE = re.compile(
     r"\b(and|or|the|a|an|of|to|in|on|for|with|as|that|which|who|whom|whose|"
@@ -327,10 +332,62 @@ def _next_content(lines: list[str], i: int, n: int):
 
 
 def _is_struct(u: str) -> bool:
+    u = plain(u)
     return bool(
         ANSWER_RE.match(u) or QA_START_RE.match(u) or NUMBERED_RE.match(u)
         or looks_heading(u) or OPTION_RE.match(u) or SUBPART_RE.match(u)
     )
+
+
+def _join_runs(a: str, b: str) -> str:
+    """Join two strings, merging a bold boundary ('**A**' + '**B**' becomes
+    '**A B**') so separately-closed visual lines re-form one run."""
+    if a.rstrip().endswith("**") and b.lstrip().startswith("**"):
+        return (a.rstrip()[:-2] + " " + b.lstrip()[2:]).strip()
+    return f"{a} {b}".strip()
+
+
+def _join_many(parts: list[str]) -> str:
+    out = ""
+    for p in parts:
+        out = _join_runs(out, p) if out else p.strip()
+    return out.strip()
+
+
+def _balance_line(s: str) -> str:
+    """Drop a dangling ** marker so bold runs never leak across lines."""
+    if s.count("**") % 2 == 0:
+        return s
+    k = s.rfind("**")
+    return (s[:k] + s[k + 2:]).strip()
+
+
+def _balance_markers(head: str, tail: str) -> tuple[str, str]:
+    """Split rich text at a '?' without stranding **bold** markers: if the
+    head ends up with an unmatched opener, close it and strip the dangling
+    opener from the tail."""
+    if head.count("**") % 2 == 1:
+        head += "**"
+        tail = re.sub(r"^\*\*\s*", "", tail)
+    return (head, tail)
+
+
+def _split_rich_at(rich: str, plain_len: int) -> tuple[str, str]:
+    """Split rich text so the head's plain-text length is plain_len."""
+    out: list[str] = []
+    pcount = 0
+    idx = 0
+    while idx < len(rich) and pcount < plain_len:
+        if rich.startswith("**", idx):
+            out.append("**")
+            idx += 2
+        else:
+            out.append(rich[idx])
+            pcount += 1
+            idx += 1
+    head = "".join(out).strip()
+    tail = rich[idx:].strip()
+    return _balance_markers(head, tail)
 
 
 def finish_question(lines: list[str], i: int, n: int, question: str):
@@ -341,7 +398,7 @@ def finish_question(lines: list[str], i: int, n: int, question: str):
     merges = 0
     carry = ""
     while merges < 5:
-        if not carry and TERM_RE.search(question.strip()):
+        if not carry and TERM_RE.search(plain(question).strip()):
             break
         j = _next_content(lines, i, n)
         if j >= n:
@@ -352,49 +409,44 @@ def finish_question(lines: list[str], i: int, n: int, question: str):
         if carry:
             u = f"{carry} {u}".strip()
             carry = ""
-        qm = re.search(r"\?", u)
+        pu = plain(u)
+        qm = re.search(r"\?", pu)
         if qm:
-            add = u[:qm.start() + 1].strip()
-            rem = u[qm.start() + 1:].strip()
+            add = pu[:qm.start() + 1].strip()
+            rem = pu[qm.start() + 1:].strip()
             if not add:
                 break
-            question = f"{question} {add}".strip()
+            # re-slice the rich line at the same plain-text boundary
+            add_r, rem_r = _split_rich_at(u, len(add))
+            question = _join_runs(question, add_r)
             i = j + 1
             merges += 1
             if rem and not TERM_RE.search(rem):
-                carry = rem  # short non-terminal tail: likely more question
+                carry = rem_r if rem_r else rem
                 continue
             if rem:
-                lines.insert(j + 1, rem)
+                lines.insert(j + 1, rem_r if rem_r else rem)
                 n += 1
             continue
         if (
-            len(u) < 100
-            and "=" not in u
+            len(pu) < 120
+            and "=" not in pu
             and (
-                FRAG_END_RE.search(question.strip())
-                or (len(u) < 60 and re.match(r"^\(.*\)[. .]?$", u))
-                or (len(u) < 60 and u[0].islower())
+                FRAG_END_RE.search(plain(question).strip())
+                or (len(pu) < 60 and re.match(r"^\(.*\)[. .]?$", pu))
+                or (len(pu) < 60 and pu[:1].islower())
+                or (len(pu) < 120 and re.match(r"^[0-9]", pu))
             )
         ):
-            question = f"{question} {u}".strip()
+            question = _join_runs(question, u)
             i = j + 1
             merges += 1
             continue
         break
     if carry:
         # dangling fragment: keep it with the question, not the answer.
-        question = f"{question} {carry}".strip()
+        question = _join_runs(question, carry)
     return (question, i, n)
-
-
-def bold_lead(line: str) -> str:
-    """Bold a PDF-style lead term ("Mitosis: ...", "Osmosis: ...")."""
-    return LEAD_RE.sub(
-        lambda m: f"{m.group(1) or ''}**{m.group(2)}:**{m.group(3)}",
-        line,
-        count=1,
-    )
 
 
 def ans_item(t: str) -> tuple[str, bool]:
@@ -411,11 +463,24 @@ def ans_item(t: str) -> tuple[str, bool]:
 def _continues(prev: str, nxt: str) -> bool:
     """Does a wrapped PDF line continue the previous line? (lowercase or
     digit start, previous line unterminated, no formulas involved.)"""
+    prev, nxt = plain(prev), plain(nxt)
     if not prev or not nxt:
         return False
     if prev[-1] in ".!?:;," or "=" in prev or "=" in nxt:
         return False
     return nxt[0].islower() or nxt[0].isdigit()
+
+
+def _stands_alone(text: str) -> bool:
+    """Answer lines that own their visual line in the PDF: real bullets,
+    label lines (Given:/Step N:/Final Answer:/Answer:/Note:) and standalone
+    equations — never fused into flowing prose."""
+    p = plain(text).strip()
+    if re.match(r"^[•\-]\s+\S", p):
+        return True
+    if re.match(r"^(Given|Final Answer|Answer|Step \d+|Note):", p):
+        return True
+    return "=" in p and not p.rstrip().endswith((".", "?", "!"))
 
 
 class AnswerAcc:
@@ -439,25 +504,26 @@ class AnswerAcc:
     def structured(self) -> str:
         lines: list[str] = []
         cur = ""
-        prev_item = False
+        prev_stands = False
         for text, is_item in self.toks:
-            if is_item:
+            stands = is_item or _stands_alone(text)
+            if stands:
                 if cur:
                     lines.append(cur)
                 cur = text
-            elif prev_item and _continues(cur, text):
-                # wrapped PDF line continuing the item line: fuse.
-                cur = f"{cur} {text}".strip()
-            elif prev_item:
+            elif prev_stands and _continues(cur, text):
+                # wrapped PDF line continuing the previous line: fuse.
+                cur = _join_runs(cur, text)
+            elif prev_stands:
                 lines.append(cur)
                 cur = text
             else:
                 # flowing prose (intro/conclusion): join, like the PDF paragraph.
-                cur = f"{cur} {text}".strip() if cur else text
-            prev_item = is_item
+                cur = _join_runs(cur, text) if cur else text
+            prev_stands = stands
         if cur:
             lines.append(cur)
-        return "\n".join(bold_lead(ln) for ln in lines)
+        return "\n".join(_balance_line(ln) for ln in lines)
 SMALL_WORDS = {
     "and", "or", "of", "the", "in", "on", "for", "with", "to", "a", "an",
     "as", "at", "by", "vs", "from", "into", "around", "up",
@@ -485,7 +551,7 @@ def is_title_case_heading(t: str) -> bool:
 
 
 def looks_heading(line: str) -> bool:
-    t = line.strip()
+    t = plain(line.strip())
     if len(t) < 3 or len(t) > 110:
         return False
     if any(r.match(t) for r in HEADING_RES):
@@ -507,16 +573,46 @@ def title_case_heading(t: str) -> str:
 
 # ---------------------------------------------------------------- extract
 
-def pdf_blocks(path: pathlib.Path) -> list[str]:
+def pdf_blocks(path: pathlib.Path, rich: bool = False) -> list[str]:
     doc = pymupdf.open(str(path))
     out: list[str] = []
+    if not rich:
+        for page in doc:
+            for b in page.get_text("blocks"):
+                if b[6] != 0:
+                    continue
+                txt = fix_text(b[4])
+                if txt:
+                    out.append(txt)
+        return out
+    # Font-aware extraction: **bold** spans (flags & 16) keep their markers so
+    # pages reproduce the PDF's own emphasis instead of guessed bolds.
     for page in doc:
-        for b in page.get_text("blocks"):
-            if b[6] != 0:
-                continue
-            txt = fix_text(b[4])
-            if txt:
-                out.append(txt)
+        for b in page.get_text("dict")["blocks"]:
+            for ln in b.get("lines", []):
+                segs: list[list] = []
+                for s in ln.get("spans", []):
+                    t = s["text"].replace("\n", " ")
+                    if not t.strip():
+                        if segs and not segs[-1][0].endswith(" "):
+                            segs[-1][0] += " "
+                        continue
+                    bold = bool(s["flags"] & 16)
+                    if segs and segs[-1][1] == bold:
+                        segs[-1][0] += t
+                    else:
+                        segs.append([t, bold])
+                parts: list[str] = []
+                for tx, is_b in segs:
+                    if is_b:
+                        tx = tx.strip()
+                        if tx:
+                            parts.append("**" + tx + "**")
+                    else:
+                        parts.append(tx)
+                txt = fix_text("".join(parts))
+                if txt:
+                    out.append(txt)
     return out
 
 
@@ -606,11 +702,12 @@ def build_body(lines: list[str], poem_mode: bool, qa_mode: bool = False, sci: bo
     }
 
     def note_qnum(t: str) -> None:
-        mmm = re.match(r"^(?:Question\s*|Q\s*)(\d+)", t.strip(), re.I)
+        t = plain(t.strip())
+        mmm = re.match(r"^(?:Question\s*|Q\s*)(\d+)", t, re.I)
         if mmm:
             last_qnum[0] = int(mmm.group(1))
         else:
-            m2 = NUMBERED_RE.match(t.strip())
+            m2 = NUMBERED_RE.match(t)
             if m2:
                 last_qnum[0] = int(m2.group(1))
         last_sub[0] = None
@@ -622,7 +719,7 @@ def build_body(lines: list[str], poem_mode: bool, qa_mode: bool = False, sci: bo
         seen = 0
         j = idx + 1
         while j < n and seen < 2:
-            t = lines[j].strip()
+            t = plain(lines[j].strip())
             if not t or is_skip(t):
                 j += 1
                 continue
@@ -643,7 +740,7 @@ def build_body(lines: list[str], poem_mode: bool, qa_mode: bool = False, sci: bo
         seen = 0
         j = idx + 1
         while j < n and seen < 4:
-            t = lines[j].strip()
+            t = plain(lines[j].strip())
             if not t or is_skip(t):
                 j += 1
                 continue
@@ -661,19 +758,20 @@ def build_body(lines: list[str], poem_mode: bool, qa_mode: bool = False, sci: bo
         """A lone '(i)'/'(a)' marker line fuses with its following prose line
         ('(i)' + 'If blood behaved...' -> one item). Returns (text, next_idx)
         or None when the next line is structural or missing."""
-        m0 = SUBPART_RE.match(lines[idx].strip())
+        m0 = SUBPART_RE.match(plain(lines[idx].strip()))
         if not m0 or len(m0.group(2).strip()) >= 8:
             return None
         j = idx + 1
-        while j < n and (not lines[j].strip() or is_skip(lines[j].strip())):
+        while j < n and (not plain(lines[j].strip()) or is_skip(lines[j].strip())):
             j += 1
         if j >= n:
             return None
         u = lines[j].strip()
-        if (SUBPART_RE.match(u) or QA_START_RE.match(u) or NUMBERED_RE.match(u)
-                or looks_heading(u) or ANSWER_RE.match(u) or OPTION_RE.match(u)):
+        pu = plain(u)
+        if (SUBPART_RE.match(pu) or QA_START_RE.match(pu) or NUMBERED_RE.match(pu)
+                or looks_heading(pu) or ANSWER_RE.match(pu) or OPTION_RE.match(pu)):
             return None
-        return (f"{lines[idx].strip()} {u}", j + 1)
+        return (_join_runs(lines[idx].strip(), u), j + 1)
 
     def sub_point_or_break(t: str, idx: int, in_answer: bool) -> str:
         """Classify a bare 'N.' line: 'new' (question) or 'sub' (sub-point).
@@ -682,6 +780,7 @@ def build_body(lines: list[str], poem_mode: bool, qa_mode: bool = False, sci: bo
         like 'Take ...' must stay sub-points); only a following Answer: label
         or a '?' ending promotes to a question.
         """
+        t = plain(t)
         if _has_answer_ahead(idx):
             return "new"
         m4 = NUMBERED_RE.match(t.strip())
@@ -719,7 +818,7 @@ def build_body(lines: list[str], poem_mode: bool, qa_mode: bool = False, sci: bo
         nonlocal intro_done
         if not para:
             return
-        text = " ".join(para).strip()
+        text = _join_many(para)
         para.clear()
         if not text or is_skip(text):
             return
@@ -739,43 +838,47 @@ def build_body(lines: list[str], poem_mode: bool, qa_mode: bool = False, sci: bo
         stats["lists"] += len(lst)
         lst.clear()
 
-    def push_qa(question: str, options: list[str], acc: AnswerAcc) -> None:
-        question = question.strip()
+    def push_qa(question: str, options: list[str], acc: AnswerAcc, top: bool = True) -> None:
+        if sci and top:
+            # PDF bolds top-level questions in full: normalize to one run.
+            question = "**" + plain(question).strip() + "**"
+        else:
+            question = question.strip()
         # Page-split question whose second half landed at the answer's start:
         # if the answer opens with a short run of prose ending in "?" (and the
         # question itself has none), that run belongs to the question.
-        if "?" not in question:
+        if "?" not in plain(question):
             run: list[str] = []
             for t, is_item in acc.toks:
                 if is_item:
                     break
                 run.append(t)
-                if t.rstrip().endswith("?"):
+                if plain(t).rstrip().endswith("?"):
                     break
-            run_chars = sum(len(t) for t in run)
+            run_chars = sum(len(plain(t)) for t in run)
             if (
                 run
-                and run[-1].rstrip().endswith("?")
+                and plain(run[-1]).rstrip().endswith("?")
                 and len(run) <= 3
                 and run_chars > 30
                 and len(acc.toks) > len(run)
             ):
-                question = f"{question} {' '.join(run)}".strip()
+                question = _join_runs(question, _join_many(run))
                 acc.toks = acc.toks[len(run):]
         answer = acc.structured() if sci else acc.flat()
         answer = answer.strip()
         if not answer and not options and len(question) < 30:
             # figure label / activity fragment with no answer in source:
             # plain text instead of an empty accordion.
-            md.append(question)
+            md.append(_balance_line(question))
             md.append("")
             stats["paras"] += 1
             return
-        md.append(f"Q: {question}")
+        md.append(f"Q: {_balance_line(question)}")
         md.append("")
         if options:
             for o in options:
-                md.append(o)
+                md.append(_balance_line(o))
             md.append("")
         md.append(f"A: {answer}")
         md.append("")
@@ -785,33 +888,43 @@ def build_body(lines: list[str], poem_mode: bool, qa_mode: bool = False, sci: bo
     n = len(lines)
     in_word_meanings = False
 
-    def emit_subparts() -> None:
-        """Emit consecutive '(i)/(a)' sub-part lines as their own Q&As.
-        Caller must have positioned i at (or before) the first sub-part.
-        Science-only guard: answer-less fill/table items stay pointers."""
+    def emit_subparts(parent_acc=None) -> None:
+        """Emit consecutive '(i)/(a)' sub-part lines.
+
+        Legacy mode (parent_acc None, e.g. maths): each sub-part becomes its
+        own Q&A accordion. Grouped mode (science mid-answer sub-parts):
+        each sub-part is inlined into the parent answer as a bold header
+        with its answer lines, so one question stays one box.
+        Caller must have positioned i at (or before) the first sub-part."""
         nonlocal i, n
         while i < n:
             while i < n and (not lines[i].strip() or is_skip(lines[i].strip())):
                 i += 1
             if i >= n:
                 break
-            sm = SUBPART_RE.match(lines[i].strip())
+            sm = SUBPART_RE.match(plain(lines[i].strip()))
             if not sm:
                 break
             if sci and len(sm.group(2).strip()) < 8:
                 fused0 = _fuse_lone_marker(i)
                 if fused0:
-                    flush_para()
-                    md.append(f"- {fused0[0]}")
-                    md.append("")
-                    stats["lists"] += 1
+                    if parent_acc is not None:
+                        parent_acc.add(fused0[0], True)
+                    else:
+                        flush_para()
+                        md.append(f"- {fused0[0]}")
+                        md.append("")
+                        stats["lists"] += 1
                     i = fused0[1]
                     continue
             if sci and not _subpart_has_answer(i):
-                flush_para()
-                md.append(f"- {lines[i].strip()}")
-                md.append("")
-                stats["lists"] += 1
+                if parent_acc is not None:
+                    parent_acc.add(lines[i].strip(), True)
+                else:
+                    flush_para()
+                    md.append(f"- {lines[i].strip()}")
+                    md.append("")
+                    stats["lists"] += 1
                 i += 1
                 continue
             sq = lines[i].strip()
@@ -821,43 +934,48 @@ def build_body(lines: list[str], poem_mode: bool, qa_mode: bool = False, sci: bo
                 i += 1
             sans = AnswerAcc()
             if i < n:
-                am0 = ANSWER_RE.match(lines[i].strip())
+                am0 = ANSWER_RE.match(plain(lines[i].strip()))
                 if am0:
-                    sans.add(am0.group(1))
+                    sans.add(lines[i].strip() if sci else am0.group(1))
                     i += 1
             while i < n:
                 t3 = lines[i].strip()
                 if not t3 or is_skip(t3):
                     i += 1
                     continue
-                nm4 = NUMBERED_RE.match(t3)
+                pt3 = plain(t3)
+                nm4 = NUMBERED_RE.match(pt3)
                 if nm4:
                     if sub_point_or_break(t3, i, True) == "new":
                         break
                     last_sub[0] = int(nm4.group(1))
-                    itext4 = nm4.group(2).strip()
-                    sans.add(f"• {itext4}" if sci else f"- {itext4}", True)
+                    sans.add(t3 if sci else f"- {nm4.group(2).strip()}", True)
                     i += 1
                     continue
-                sm4 = SUBPART_RE.match(t3)
+                sm4 = SUBPART_RE.match(pt3)
                 if sm4 and len(sm4.group(2).strip()) < 8:
                     fused4 = _fuse_lone_marker(i)
                     if fused4:
-                        sans.add(f"• {fused4[0]}" if sci else f"- {fused4[0]}", True)
+                        sans.add(fused4[0] if sci else f"- {fused4[0]}", True)
                         i = fused4[1]
                         continue
-                sm5 = SUBPART_RE.match(t3)
+                sm5 = SUBPART_RE.match(pt3)
                 if sm5 and sci and not _subpart_has_answer(i):
                     # answer-internal sub-label without its own answer:
-                    # keep inline as a pointer, don't split.
-                    sans.add(f"• {t3.strip()}", True)
+                    # keep as its own line, don't split.
+                    sans.add(t3, True)
                     i += 1
                     continue
-                if SUBPART_RE.match(t3) or QA_START_RE.match(t3) or NUMBERED_RE.match(t3) or looks_heading(t3) or ANSWER_RE.match(t3):
+                if SUBPART_RE.match(pt3) or QA_START_RE.match(pt3) or NUMBERED_RE.match(pt3) or looks_heading(t3) or ANSWER_RE.match(pt3):
                     break
                 sans.add(*ans_item(t3)) if sci else sans.add(t3)
                 i += 1
-            push_qa(sq, [], sans)
+            if parent_acc is not None and sci:
+                parent_acc.add(sq, True)
+                for t, it in sans.toks:
+                    parent_acc.add(t, it)
+            else:
+                push_qa(sq, [], sans, top=False)
     while i < n:
         line = lines[i].strip()
         if not line or is_skip(line):
@@ -957,12 +1075,12 @@ def build_body(lines: list[str], poem_mode: bool, qa_mode: bool = False, sci: bo
                 continue
 
         if looks_heading(line) and not (
-            qa_mode and (NUMBERED_RE.match(line) or QA_START_RE.match(line))
+            qa_mode and (NUMBERED_RE.match(plain(line)) or QA_START_RE.match(plain(line)))
         ):
             flush_para()
             flush_list()
             in_lbl = bool(poem_mode and LBL_RE.match(line.strip()))
-            md.append(f"## {title_case_heading(line)}")
+            md.append(f"## {title_case_heading(plain(line))}")
             md.append("")
             stats["headings"] += 1
             in_word_meanings = False
@@ -971,89 +1089,90 @@ def build_body(lines: list[str], poem_mode: bool, qa_mode: bool = False, sci: bo
             continue
 
         if qa_mode and not poem_mode:
-            nm = NUMBERED_RE.match(line)
+            nm = NUMBERED_RE.match(plain(line))
             if nm and len(nm.group(2)) > 3:
                 if sub_point_or_break(line, i, False) == "sub":
                     # stray answer sub-point (its parent broke early on a
-                    # heading): keep as a bullet, not a fake question.
+                    # heading): keep its number, not a fake question.
                     flush_para()
-                    lst.append(nm.group(2).strip())
+                    if sci:
+                        md.append(line.strip())
+                        md.append("")
+                        stats["paras"] += 1
+                    else:
+                        lst.append(nm.group(2).strip())
                     i += 1
                     continue
                 flush_para()
                 flush_list()
-                question = nm.group(2).strip()
+                question = line.strip() if sci else nm.group(2).strip()
                 note_qnum(line)
                 acc = AnswerAcc()
                 i += 1
                 # page-split question continued on following lines: merge the
                 # question through '?' splits and short fragment tails.
                 question, i, n = finish_question(lines, i, n, question)
-                parent_done = False
                 while i < n:
                     nxt = lines[i].strip()
                     if not nxt or is_skip(nxt):
                         i += 1
                         continue
-                    nm2 = NUMBERED_RE.match(nxt)
+                    pn = plain(nxt)
+                    nm2 = NUMBERED_RE.match(pn)
                     if nm2:
                         if sub_point_or_break(nxt, i, True) == "new":
                             break
                         last_sub[0] = int(nm2.group(1))
-                        itext = nm2.group(2).strip()
-                        acc.add(f"• {itext}" if sci else f"- {itext}", True)
+                        acc.add(nxt if sci else f"- {nm2.group(2).strip()}", True)
                         i += 1
                         continue
-                    if SUBPART_RE.match(nxt):
-                        # genuine sub-questions (own Answer: ahead) get their
-                        # own Q&As; options/steps stay inline as pointers.
+                    if SUBPART_RE.match(pn):
+                        # genuine sub-questions (own Answer: ahead) inline into
+                        # this answer under one box; options/steps stay as-is.
                         if _subpart_has_answer(i):
-                            push_qa(question, [], acc)
-                            emit_subparts()
-                            parent_done = True
+                            emit_subparts(acc)
                             break
                         if sci:
                             fused = _fuse_lone_marker(i)
                             if fused:
-                                acc.add(f"• {fused[0]}", True)
+                                acc.add(fused[0], True)
                                 i = fused[1]
                                 continue
-                            acc.add(f"• {nxt.strip()}", True)
+                            acc.add(nxt, True)
                             i += 1
                             continue
-                    if QA_START_RE.match(nxt) or looks_heading(nxt):
+                    if QA_START_RE.match(pn) or looks_heading(nxt):
                         break
-                    am2 = ANSWER_RE.match(nxt)
+                    am2 = ANSWER_RE.match(pn)
                     if am2:
-                        acc.add(am2.group(1))
+                        acc.add(nxt if sci else am2.group(1))
                         i += 1
                         continue
-                    if OPTION_RE.match(nxt):
+                    if OPTION_RE.match(pn):
                         acc.add(nxt)
                         i += 1
                         continue
                     acc.add(*ans_item(nxt)) if sci else acc.add(nxt)
                     i += 1
-                if not parent_done:
-                    push_qa(question, [], acc)
+                push_qa(question, [], acc)
                 in_word_meanings = False
                 continue
 
         if not qa_mode and is_title_case_heading(line):
             flush_para()
             flush_list()
-            md.append(f"## {line}")
+            md.append(f"## {title_case_heading(plain(line))}")
             md.append("")
             stats["headings"] += 1
             in_word_meanings = False
             i += 1
             continue
 
-        m = QA_START_RE.match(line)
+        m = QA_START_RE.match(plain(line))
         if m and (m.group(1).strip() or True):
             flush_para()
             flush_list()
-            question = m.group(1).strip()
+            question = line.strip() if sci else m.group(1).strip()
             note_qnum(line)
             options: list[str] = []
             acc = AnswerAcc()
@@ -1071,82 +1190,81 @@ def build_body(lines: list[str], poem_mode: bool, qa_mode: bool = False, sci: bo
                     emit_subparts()
                     in_word_meanings = False
                     continue
-                # otherwise the question text follows on next lines
+                # otherwise the question text follows on next lines.
+                # keep the bare marker ("Question 8.") as the question prefix.
+                marker = line.strip()
                 qbuf: list[str] = []
                 while i < n:
                     nxt = lines[i].strip()
                     if not nxt or is_skip(nxt):
                         i += 1
                         continue
-                    if ANSWER_RE.match(nxt) or QA_START_RE.match(nxt) or looks_heading(nxt) or OPTION_RE.match(nxt):
+                    pn = plain(nxt)
+                    if ANSWER_RE.match(pn) or QA_START_RE.match(pn) or looks_heading(nxt) or OPTION_RE.match(pn):
                         break
-                    if NUMBERED_RE.match(nxt):
+                    if NUMBERED_RE.match(pn):
                         break
                     qbuf.append(nxt)
                     i += 1
-                    if nxt.endswith("?") or len(" ".join(qbuf)) > 300:
+                    if pn.endswith("?") or len(_join_many(qbuf)) > 300:
                         break
-                question = " ".join(qbuf).strip()
+                question = _join_runs(marker, _join_many(qbuf)) if sci else " ".join(qbuf).strip()
             question, i, n = finish_question(lines, i, n, question)
             while i < n and (not lines[i].strip() or is_skip(lines[i].strip())):
                 i += 1
-            while i < n and OPTION_RE.match(lines[i].strip()):
+            while i < n and OPTION_RE.match(plain(lines[i].strip())):
                 options.append(lines[i].strip())
                 i += 1
             while i < n and (not lines[i].strip() or is_skip(lines[i].strip())):
                 i += 1
-            parent_done = False
             if i < n:
-                am = ANSWER_RE.match(lines[i].strip())
+                am = ANSWER_RE.match(plain(lines[i].strip()))
                 if am:
-                    acc.add(am.group(1))
+                    acc.add(lines[i].strip() if sci else am.group(1))
                     i += 1
                 while i < n:
                     nxt = lines[i].strip()
                     if not nxt or is_skip(nxt):
                         i += 1
                         continue
-                    nm3 = NUMBERED_RE.match(nxt)
+                    pn = plain(nxt)
+                    nm3 = NUMBERED_RE.match(pn)
                     if nm3:
                         if sub_point_or_break(nxt, i, True) == "new":
                             break
                         last_sub[0] = int(nm3.group(1))
-                        itext3 = nm3.group(2).strip()
-                        acc.add(f"• {itext3}" if sci else f"- {itext3}", True)
+                        acc.add(nxt if sci else f"- {nm3.group(2).strip()}", True)
                         i += 1
                         continue
-                    if SUBPART_RE.match(nxt):
-                        # genuine sub-questions (own Answer: ahead) get their
-                        # own Q&As; options/steps stay inline as pointers.
+                    if SUBPART_RE.match(pn):
+                        # genuine sub-questions (own Answer: ahead) inline into
+                        # this answer under one box; options/steps stay as-is.
                         if _subpart_has_answer(i):
-                            push_qa(question, options, acc)
-                            emit_subparts()
-                            parent_done = True
+                            emit_subparts(acc)
                             break
                         if sci:
                             fused = _fuse_lone_marker(i)
                             if fused:
-                                acc.add(f"• {fused[0]}", True)
+                                acc.add(fused[0], True)
                                 i = fused[1]
                                 continue
-                            acc.add(f"• {nxt.strip()}", True)
+                            acc.add(nxt, True)
                             i += 1
                             continue
-                    if QA_START_RE.match(nxt) or looks_heading(nxt):
+                    if QA_START_RE.match(pn) or looks_heading(nxt):
                         break
-                    am3 = ANSWER_RE.match(nxt)
+                    am3 = ANSWER_RE.match(pn)
                     if am3:
-                        acc.add(am3.group(1))
+                        acc.add(nxt if sci else am3.group(1))
                         i += 1
                         continue
                     acc.add(*ans_item(nxt)) if sci else acc.add(nxt)
                     i += 1
-            if not parent_done:
-                push_qa(question, options, acc)
+            push_qa(question, options, acc)
             in_word_meanings = False
             continue
 
-        am = ANSWER_RE.match(line)
+        am = ANSWER_RE.match(plain(line))
         if am:
             # orphan answer without question marker: keep as paragraph
             flush_list()
@@ -1320,14 +1438,15 @@ def main() -> int:
             _, ctitle, num = FILE_MAP[(subject, resource)][first]
         poem_mode = resource == "poem-explanations"
         qa_mode = resource in ("important-questions", "ncert-solutions")
+        sci_doc = subject == "science" and resource == "ncert-solutions"
         merged_lines: list[str] = []
         for pdf in pdfs:
-            blocks = pdf_blocks(pdf)
+            blocks = pdf_blocks(pdf, rich=sci_doc)
             lines = blocks_to_lines(blocks, join_wraps=(not qa_mode and not poem_mode))
             # drop leading header residue: page numbers, bylines, chapter banners
             cleaned: list[str] = []
             for ln in lines:
-                if not cleaned and (is_skip(ln) or any(r.match(ln.strip()) for r in TITLE_SKIP_RES)):
+                if not cleaned and (is_skip(ln) or any(r.match(plain(ln.strip())) for r in TITLE_SKIP_RES)):
                     continue
                 cleaned.append(ln)
             if pdfs.index(pdf) > 0:
@@ -1335,7 +1454,7 @@ def main() -> int:
             merged_lines.extend(cleaned)
         body, stats = build_body(
             merged_lines, poem_mode, qa_mode,
-            sci=(subject == "science" and resource == "ncert-solutions"),
+            sci=sci_doc,
         )
         if stats["qa"] == 0 and resource in ("important-questions", "ncert-solutions"):
             warnings.append(f"{subject}/{resource}/{slug}: no Q&A detected ({len(pdfs)} pdfs)")

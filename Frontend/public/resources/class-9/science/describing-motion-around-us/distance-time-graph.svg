@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1120" viewBox="0 0 1400 1120">
+  <rect width="1400" height="1120" fill="white"/>
+  <style>
+    .title{font:700 38px Arial,sans-serif;fill:#111}.subtitle{font:400 23px Arial,sans-serif;fill:#333}.head{font:700 25px Arial,sans-serif;fill:#111}.cell{font:400 24px Arial,sans-serif;fill:#111}.axis{font:400 24px Arial,sans-serif;fill:#111}.tick{font:400 20px Arial,sans-serif;fill:#111}.note{font:400 20px Arial,sans-serif;fill:#333}
+  </style>
+  <text x="700" y="65" text-anchor="middle" class="title">Position–Time Data and Graph</text>
+  <text x="700" y="102" text-anchor="middle" class="subtitle">Object moving in a straight line in one direction</text>
+  <rect x="105" y="150" width="1190" height="120" fill="white" stroke="#111" stroke-width="3"/>
+  <line x1="255" y1="150" x2="255" y2="270" stroke="#111" stroke-width="2"/>
+  <line x1="105" y1="210" x2="1295" y2="210" stroke="#111" stroke-width="2"/>
+  <g stroke="#111" stroke-width="2">
+    <line x1="403.5" y1="150" x2="403.5" y2="270"/><line x1="552" y1="150" x2="552" y2="270"/><line x1="700.5" y1="150" x2="700.5" y2="270"/><line x1="849" y1="150" x2="849" y2="270"/><line x1="997.5" y1="150" x2="997.5" y2="270"/><line x1="1146" y1="150" x2="1146" y2="270"/>
+  </g>
+  <g text-anchor="middle" class="cell"><text x="329" y="188">0 s</text><text x="477" y="188">1 s</text><text x="626" y="188">2 s</text><text x="774" y="188">3 s</text><text x="923" y="188">4 s</text><text x="1071" y="188">5 s</text><text x="1220" y="188">6 s</text><text x="329" y="248">0 m</text><text x="477" y="248">20 m</text><text x="626" y="248">40 m</text><text x="774" y="248">60 m</text><text x="923" y="248">80 m</text><text x="1071" y="248">100 m</text><text x="1220" y="248">120 m</text></g>
+  <text x="180" y="188" text-anchor="middle" class="head">Time</text><text x="180" y="248" text-anchor="middle" class="head">Position</text>
+  <text x="700" y="340" text-anchor="middle" class="head">Position–Time Graph</text>
+  <rect x="210" y="390" width="900" height="600" fill="#fff" stroke="#111" stroke-width="3"/>
+  <g stroke="#c9c9c9" stroke-width="1"><line x1="210" y1="890" x2="1110" y2="890"/><line x1="210" y1="790" x2="1110" y2="790"/><line x1="210" y1="690" x2="1110" y2="690"/><line x1="210" y1="590" x2="1110" y2="590"/><line x1="210" y1="490" x2="1110" y2="490"/><line x1="210" y1="390" x2="1110" y2="390"/><line x1="210" y1="390" x2="210" y2="990"/><line x1="360" y1="390" x2="360" y2="990"/><line x1="510" y1="390" x2="510" y2="990"/><line x1="660" y1="390" x2="660" y2="990"/><line x1="810" y1="390" x2="810" y2="990"/><line x1="960" y1="390" x2="960" y2="990"/><line x1="1110" y1="390" x2="1110" y2="990"/></g>
+  <g stroke="#111" stroke-width="3"><line x1="210" y1="990" x2="1140" y2="990"/><line x1="210" y1="1020" x2="210" y2="370"/></g>
+  <polyline points="210,990 360,890 510,790 660,690 810,590 960,490 1110,390" fill="none" stroke="#222" stroke-width="5"/>
+  <g fill="#111"><circle cx="210" cy="990" r="7"/><circle cx="360" cy="890" r="7"/><circle cx="510" cy="790" r="7"/><circle cx="660" cy="690" r="7"/><circle cx="810" cy="590" r="7"/><circle cx="960" cy="490" r="7"/><circle cx="1110" cy="390" r="7"/></g>
+  <g class="tick" text-anchor="middle"><text x="210" y="1025">0</text><text x="360" y="1025">1</text><text x="510" y="1025">2</text><text x="660" y="1025">3</text><text x="810" y="1025">4</text><text x="960" y="1025">5</text><text x="1110" y="1025">6</text></g>
+  <g class="tick" text-anchor="end"><text x="195" y="996">0</text><text x="195" y="896">20</text><text x="195" y="796">40</text><text x="195" y="696">60</text><text x="195" y="596">80</text><text x="195" y="496">100</text><text x="195" y="396">120</text></g>
+  <text x="660" y="1085" text-anchor="middle" class="axis">Time (s)</text><text x="55" y="700" transform="rotate(-90 55,700)" text-anchor="middle" class="axis">Position (m)</text>
+  <text x="1180" y="445" class="note">Constant slope</text><text x="1180" y="472" class="note">= uniform motion</text>
+</svg>

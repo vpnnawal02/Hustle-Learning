@@ -85,18 +85,20 @@ function AnswerBody({ text }: { text: string }) {
   return <>{nodes}</>;
 }
 
-export default function ContentRenderer({ blocks }: { blocks: ContentBlock[] }) {
+export default function ContentRenderer({
+  blocks,
+  wide = false,
+}: {
+  blocks: ContentBlock[];
+  /** Wider reading measure for lesson pages (80ch instead of 68ch). */
+  wide?: boolean;
+}) {
+  const measure = wide ? "max-w-[80ch]" : "max-w-[68ch]";
   const ids = headingIds(blocks);
-  // Block indices of Q&A items and h2 sections in article order.
-  const qaOrder = blocks.flatMap((b, bi) => (b.type === "qa" ? [bi] : []));
+  // Block indices of h2 sections in article order (for per-section stats).
   const h2Order = blocks.flatMap((b, bi) =>
     b.type === "heading" && b.level === 2 ? [bi] : [],
   );
-  // Question number restarts after every h2 (each worksheet runs Q1…).
-  const qaNumberAt = (i: number): number => {
-    const prevH2 = h2Order.filter((h) => h < i).pop() ?? -1;
-    return qaOrder.filter((bi) => bi > prevH2 && bi <= i).length;
-  };
   // Questions + total marks in the section an h2 heading opens.
   const sectionStats = (bi: number): { count: number; marks: number } => {
     const nextH2 = h2Order.find((h) => h > bi) ?? blocks.length;
@@ -119,7 +121,7 @@ export default function ContentRenderer({ blocks }: { blocks: ContentBlock[] }) 
             return (
               <p
                 key={i}
-                className="max-w-[68ch] text-base leading-[1.6] text-text-secondary sm:text-lg"
+                className={`${measure} text-base leading-[1.6] text-text-secondary sm:text-lg`}
               >
                 <RichText text={block.text} />
               </p>
@@ -148,25 +150,21 @@ export default function ContentRenderer({ blocks }: { blocks: ContentBlock[] }) 
               );
             }
             const stats = sectionStats(i);
+            // Worksheet section header as plain document heading with its
+            // question/marks stats — no boxed card, no reveal hint.
             return (
-              <div
-                key={i}
-                className="overflow-hidden rounded-md border border-border"
-              >
-                <div className="border-b border-border bg-surface-muted/60 px-5 py-4">
-                  <h2
-                    id={id}
-                    className="scroll-mt-24 text-xl text-balance text-text-primary"
-                  >
-                    {block.text}
-                  </h2>
-                  <p className="mt-1 text-sm text-text-secondary">
-                    {stats.count} question{stats.count === 1 ? "" : "s"}
-                    {stats.marks > 0 &&
-                      ` · ${stats.marks} mark${stats.marks === 1 ? "" : "s"}`}
-                    {" · tap a question to reveal its answer"}
-                  </p>
-                </div>
+              <div key={i}>
+                <h2
+                  id={id}
+                  className="scroll-mt-24 text-2xl text-balance text-text-primary"
+                >
+                  {block.text}
+                </h2>
+                <p className="mt-1 text-sm text-text-secondary">
+                  {stats.count} question{stats.count === 1 ? "" : "s"}
+                  {stats.marks > 0 &&
+                    ` · ${stats.marks} mark${stats.marks === 1 ? "" : "s"}`}
+                </p>
               </div>
             );
           }
@@ -174,7 +172,7 @@ export default function ContentRenderer({ blocks }: { blocks: ContentBlock[] }) 
             return (
               <p
                 key={i}
-                className="max-w-[68ch] text-base leading-[1.6] text-text-secondary"
+                className={`${measure} text-base leading-[1.6] text-text-secondary`}
               >
                 <RichText text={block.text} />
               </p>
@@ -183,12 +181,12 @@ export default function ContentRenderer({ blocks }: { blocks: ContentBlock[] }) 
             return block.ordered ? (
               <ol
                 key={i}
-                className="flex max-w-[68ch] list-decimal flex-col gap-2 pl-6 text-base leading-[1.6] text-text-secondary"
+                className={`flex ${measure} list-decimal flex-col gap-2 pl-6 text-base leading-[1.6] text-text-secondary`}
               >
                 {listNodes(block.items)}
               </ol>
             ) : (
-              <ul className="flex max-w-[68ch] list-disc flex-col gap-2 pl-6 text-base leading-[1.6] text-text-secondary" key={i}>
+              <ul className={`flex ${measure} list-disc flex-col gap-2 pl-6 text-base leading-[1.6] text-text-secondary`} key={i}>
                 {listNodes(block.items)}
               </ul>
             );
@@ -240,6 +238,39 @@ export default function ContentRenderer({ blocks }: { blocks: ContentBlock[] }) 
                 </code>
               </figure>
             );
+          case "pre":
+            return (
+              <pre
+                key={i}
+                className="max-w-full overflow-x-auto rounded-md border border-border bg-surface-muted/60 px-5 py-4 font-mono text-[15px] leading-[1.7] text-text-primary"
+              >
+                {block.text}
+              </pre>
+            );
+          case "figure":
+            return (
+              <figure
+                key={i}
+                className={`mx-auto w-full ${measure} overflow-hidden rounded-md border border-border bg-surface`}
+              >
+                {/* Plain img keeps arbitrary source aspect ratios faithful;
+                    source diagrams must not be cropped or re-proportioned.
+                    next/image offers no optimisation for SVGs and would
+                    require dimensions the MDX author cannot know. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={block.src}
+                  alt={block.alt}
+                  loading="lazy"
+                  className="h-auto w-full"
+                />
+                {block.caption && (
+                  <figcaption className="border-t border-border px-4 py-2.5 text-[13px] leading-[1.5] text-text-muted">
+                    {block.caption}
+                  </figcaption>
+                )}
+              </figure>
+            );
           case "callout":
             return (
               <aside
@@ -263,101 +294,41 @@ export default function ContentRenderer({ blocks }: { blocks: ContentBlock[] }) 
               </aside>
             );
           case "qa": {
-            // Independent <details> accordion per question: only the question
-            // is visible until tapped; the answer expands with a smooth
-            // height + fade animation. Native <details> needs no client JS,
-            // so the answer stays in the HTML (SEO-friendly). Questions
-            // render verbatim (including source marks); answer-less
-            // questions render as static text with no accordion.
-            // Numbering restarts after every h2.
-            const num = qaNumberAt(i);
-            if (block.answer.trim().length === 0) {
-              return (
-                <div
-                  key={i}
-                  className="rounded-md border border-border bg-surface px-5 py-4"
-                >
-                  <p className="font-semibold text-text-primary">
-                    <span
-                      aria-hidden="true"
-                      className="mr-2 inline-flex h-7 w-7 items-center justify-center rounded-sm bg-brand-navy text-sm font-bold text-brand-white"
-                    >
-                      {num}
-                    </span>
-                    <RichText text={block.question} />
-                    {block.options && block.options.length > 0 && (
-                      <span className="mt-2 grid gap-1 font-normal text-text-secondary sm:grid-cols-2">
-                        {block.options.map((opt, oi) => (
-                          <span key={oi}>
-                            <RichText text={opt} />
-                          </span>
-                        ))}
-                      </span>
-                    )}
-                  </p>
-                </div>
-              );
-            }
+            // Document flow for every resource: the question in semibold
+            // with the solution directly beneath it — no boxed cards, no
+            // tap-to-reveal accordions, no number badges. Source numbering
+            // (e.g. "Q1 (i)", "Question 1.") is authoritative.
+            const hasAnswer = block.answer.trim().length > 0;
             return (
-              <details
-                key={i}
-                className="group rounded-md border border-border bg-surface px-5 py-4 transition-colors duration-300 ease-in-out open:border-accent/60 open:bg-surface-muted open:shadow-sm motion-reduce:transition-none"
-              >
-                <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                  <span className="flex min-h-[28px] items-center gap-3">
-                    <span
-                      aria-hidden="true"
-                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-sm bg-brand-navy text-sm font-bold text-brand-white transition-colors duration-300 group-open:bg-accent group-open:text-on-accent motion-reduce:transition-none"
-                    >
-                      {num}
-                    </span>
-                    <span className="flex-1 font-semibold text-text-primary">
-                      <RichText text={block.question} />
-                      {block.options && block.options.length > 0 && (
-                        <span className="mt-2 grid gap-1 font-normal text-text-secondary sm:grid-cols-2">
-                          {block.options.map((opt, oi) => (
-                            <span key={oi}>
-                              <RichText text={opt} />
-                            </span>
-                          ))}
+              <div key={i} className={measure}>
+                <p className="font-semibold text-text-primary">
+                  <RichText text={block.question} />
+                  {block.options && block.options.length > 0 && (
+                    <span className="mt-2 grid gap-1 font-normal text-text-secondary sm:grid-cols-2">
+                      {block.options.map((opt, oi) => (
+                        <span key={oi}>
+                          <RichText text={opt} />
                         </span>
-                      )}
+                      ))}
                     </span>
-                    <span
-                      aria-hidden="true"
-                      className="shrink-0 text-xl leading-none font-light text-accent transition-transform duration-300 ease-in-out group-open:rotate-45 motion-reduce:transition-none"
-                    >
-                      +
-                    </span>
-                  </span>
-                </summary>
-                <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-in-out group-open:grid-rows-[1fr] motion-reduce:transition-none">
-                  <div className="overflow-hidden opacity-0 transition-opacity delay-75 duration-300 group-open:opacity-100 motion-reduce:transition-none">
-                    <div className="mt-3 ml-10 border-l-2 border-accent pl-4">
-                      {block.answer.includes("\n") ? (
-                        <div className="flex flex-col gap-2 text-[15px] leading-[1.6] text-text-secondary">
-                          <strong className="font-semibold text-text-primary">
-                            A.
-                          </strong>
-                          <AnswerBody text={block.answer} />
-                        </div>
-                      ) : (
-                        <p className="text-[15px] leading-[1.6] text-text-secondary">
-                          <strong className="font-semibold text-text-primary">
-                            A.{" "}
-                          </strong>
-                          <RichText text={block.answer} />
-                        </p>
-                      )}
-                      {block.demo && (
-                        <p className="mt-2 text-[13px] text-text-muted">
-                          Demonstration example — illustrates the answer format.
-                        </p>
-                      )}
+                  )}
+                </p>
+                {hasAnswer &&
+                  (block.answer.includes("\n") ? (
+                    <div className="mt-2 flex flex-col gap-2 text-[15px] leading-[1.6] text-text-secondary">
+                      <AnswerBody text={block.answer} />
                     </div>
-                  </div>
-                </div>
-              </details>
+                  ) : (
+                    <p className="mt-2 text-[15px] leading-[1.6] text-text-secondary">
+                      <RichText text={block.answer} />
+                    </p>
+                  ))}
+                {block.demo && (
+                  <p className="mt-2 text-[13px] text-text-muted">
+                    Demonstration example — illustrates the answer format.
+                  </p>
+                )}
+              </div>
             );
           }
           case "stanza":

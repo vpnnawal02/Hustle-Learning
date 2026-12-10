@@ -7,6 +7,9 @@ import Breadcrumbs from "@/app/components/layout/Breadcrumbs";
 import { PageTitle } from "@/app/components/typography";
 import ContentRenderer from "@/app/components/resources/ContentRenderer";
 import Faq from "@/app/components/resources/Faq";
+import { PrevNextNav } from "@/app/components/resources/Navigation";
+import StudyCourseNav from "@/app/components/resources/StudyCourseNav";
+import StudyShell from "@/app/components/resources/StudyShell";
 import TableOfContents from "@/app/components/resources/TableOfContents";
 import { ComingSoon } from "@/app/components/resources/Navigation";
 import JsonLd from "@/app/components/seo/JsonLd";
@@ -28,6 +31,7 @@ import {
   worksheetDisplayNumber,
 } from "@/lib/content/worksheets";
 import { articleJsonLd, buildMetadata, canonical } from "@/lib/seo";
+import { tocEntries } from "@/lib/content/toc";
 import { chapterCrumbs, classMaterialSubjectCrumbs } from "@/lib/breadcrumbs";
 
 export async function generateStaticParams() {
@@ -167,19 +171,48 @@ async function ChapterPageContent({
       chapterTitle,
     );
 
+  // Left course rail: every chapter in this class/subject/resource,
+  // in registry order, with the current chapter highlighted. Draft
+  // chapters link to their coming-soon pages, like locked lessons.
+  const chapterHref = (slug: string) =>
+    urls.chapterPage(classSlug, effSubjectSlug, effResourceSlug, slug);
+  const sidebarItems = entry.file.items.map((i) => {
+    const meta = subject.chapters.find((c) => c.slug === i.chapterSlug);
+    return {
+      href: chapterHref(i.chapterSlug),
+      number: meta?.number,
+      title: meta?.title ?? i.title,
+      active: i.chapterSlug === chapter,
+      published: i.status === "published",
+    };
+  });
+  const sidebar = (
+    <StudyCourseNav
+      backHref={urls.resourcePage(
+        classSlug,
+        effSubjectSlug,
+        effResourceSlug,
+      )}
+      backLabel={displayCat.title}
+      courseTitle={`${cls.label} ${subject.name}`}
+      courseMeta={`${displayCat.title} · ${sidebarItems.length} chapters`}
+      items={sidebarItems}
+    />
+  );
+
   // Draft items render a friendly coming-soon state (noindex via metadata).
   if (item.status !== "published" || item.blocks.length === 0) {
     return (
       <div className="mx-auto w-full max-w-[var(--container-wide)] flex-1 px-4 py-10 md:px-6 md:py-14">
         <Breadcrumbs items={crumbs} />
-        <div className="mt-8">
+        <StudyShell sidebar={sidebar}>
           <ComingSoon
             title={`${chapterTitle} — ${displayCat.title} coming soon`}
             description={`Our academic team is verifying this material. Published ${displayCat.shortTitle.toLowerCase()} for ${cls.label} ${subject.name} will appear here automatically.`}
             backHref={urls.resourcePage(classSlug, effSubjectSlug, effResourceSlug)}
             backLabel={`Back to ${displayCat.title}`}
           />
-        </div>
+        </StudyShell>
       </div>
     );
   }
@@ -209,8 +242,33 @@ async function ChapterPageContent({
     }
   }
 
+  // Previous / next chapter within the same class/subject/resource
+  // (published chapters only, in registry order).
+  const publishedHere = publishedItems(entry.file);
+  const hereIndex = publishedHere.findIndex(
+    (i) => i.chapterSlug === chapter,
+  );
+  const neighbor = (idx: number) => {
+    const n = publishedHere[idx];
+    if (!n) return undefined;
+    const meta = subject.chapters.find((c) => c.slug === n.chapterSlug);
+    return {
+      title: meta?.title ?? n.title,
+      href: chapterHref(n.chapterSlug),
+    };
+  };
+  const prevChapter = hereIndex > 0 ? neighbor(hereIndex - 1) : undefined;
+  const nextChapter =
+    hereIndex >= 0 && hereIndex < publishedHere.length - 1
+      ? neighbor(hereIndex + 1)
+      : undefined;
+  const toc =
+    !isWorksheetHub && tocEntries(item.blocks).length >= 2 ? (
+      <TableOfContents blocks={item.blocks} />
+    ) : undefined;
+
   return (
-    <div className="mx-auto w-full max-w-[var(--container-wide)] flex-1 px-4 py-10 md:px-6 md:py-14">
+    <div className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-10 md:px-6 md:py-14">
       <JsonLd
         data={articleJsonLd({
           headline: item.title,
@@ -221,8 +279,8 @@ async function ChapterPageContent({
       />
       <Breadcrumbs items={crumbs} />
 
-      <div className="mt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_260px] lg:items-start lg:gap-10">
-        <article className="min-w-0 max-w-[860px]">
+      <StudyShell sidebar={sidebar} toc={toc}>
+        <article className="min-w-0 max-w-[1080px]">
           <p className="text-sm leading-[1.6] text-text-secondary">
             {cls.label} · {subject.name} · {cat.title}
             {chapterMeta ? ` · Chapter ${chapterMeta.number}` : ""}
@@ -299,20 +357,16 @@ async function ChapterPageContent({
             </div>
           ) : (
             <div className="mt-6">
-              <ContentRenderer blocks={item.blocks} />
+              <ContentRenderer blocks={item.blocks} wide />
             </div>
           )}
 
           {!isWorksheetHub && (
-            <Faq faqs={item.faqs ?? []} structured={(item.faqs ?? []).length > 0} />
+            <Faq faqs={item.faqs ?? []} structured={(item.faqs ?? []).length > 0} plain wide />
           )}
+          <PrevNextNav prev={prevChapter} next={nextChapter} />
         </article>
-        {!isWorksheetHub && (
-          <aside className="hidden min-w-0 self-start lg:sticky lg:top-24 lg:block lg:max-h-[calc(100svh-7rem)] lg:overflow-y-auto">
-            <TableOfContents blocks={item.blocks} />
-          </aside>
-        )}
-      </div>
+      </StudyShell>
     </div>
   );
 }

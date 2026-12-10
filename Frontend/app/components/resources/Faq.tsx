@@ -11,13 +11,39 @@ export default function Faq({
   structured = false,
   heading = "Frequently asked questions",
   openFirst = false,
+  plain = false,
+  wide = false,
 }: {
   faqs?: { question: string; answer: string }[];
   structured?: boolean;
   heading?: string;
   openFirst?: boolean;
+  /** Document flow: bold questions with always-visible answers, no cards. */
+  plain?: boolean;
+  /** Wider reading measure for lesson pages (80ch instead of 68ch). */
+  wide?: boolean;
 }) {
   if (!faqs || faqs.length === 0) return null;
+  if (plain) {
+    return (
+      <section aria-labelledby="faq-heading" className="mt-10">
+        {structured && <JsonLd data={faqJsonLd(faqs)} />}
+        <h2 id="faq-heading" className="text-2xl text-text-primary">
+          {heading}
+        </h2>
+        <div className={`mt-5 flex ${wide ? "max-w-[80ch]" : "max-w-[68ch]"} flex-col gap-6`}>
+          {faqs.map((faq, i) => (
+            <div key={i}>
+              <p className="font-semibold text-text-primary">{faq.question}</p>
+              <p className="mt-2 text-[15px] leading-[1.6] text-text-secondary">
+                {faq.answer}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+    );
+  }
   return (
     <section aria-labelledby="faq-heading" className="mt-10">
       {structured && <JsonLd data={faqJsonLd(faqs)} />}

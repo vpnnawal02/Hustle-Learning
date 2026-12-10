@@ -330,7 +330,7 @@ export async function ExamResourcePage({
             <div className="mt-4">
               <ContentRenderer blocks={item.blocks} />
             </div>
-            <Faq faqs={item.faqs ?? []} structured={(item.faqs ?? []).length > 0} />
+            <Faq faqs={item.faqs ?? []} structured={(item.faqs ?? []).length > 0} plain />
           </article>
         ))}
       </div>
