@@ -57,11 +57,22 @@ export default function ResourceExplorer({
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const requested =
+    classes.find((c) => c.slug === selectedSlug) ?? classes[0];
+  // Only classes with published chapters are listed — anything else
+  // stays hidden until content is published.
+  const visibleClasses = classes.filter((c) => c.totalChapters > 0);
+  const selected =
+    visibleClasses.find((c) => c.slug === requested.slug) ??
+    visibleClasses[0] ??
+    requested;
+
   // Adopt deep links (#class-9) after mount; keeps SSR deterministic.
+  // Only switches to classes that actually have content.
   useEffect(() => {
     const applyHash = () => {
       const slug = slugFromHash(window.location.hash);
-      if (slug && classes.some((c) => c.slug === slug)) {
+      if (slug && visibleClasses.some((c) => c.slug === slug)) {
         setSelectedSlug(slug);
         setQuery("");
       }
@@ -69,11 +80,7 @@ export default function ResourceExplorer({
     applyHash();
     window.addEventListener("hashchange", applyHash);
     return () => window.removeEventListener("hashchange", applyHash);
-  }, [classes]);
-
-  const selected =
-    classes.find((c) => c.slug === selectedSlug) ?? classes[0];
-  const classesWithContent = classes.filter((c) => c.totalChapters > 0);
+  }, [classes, visibleClasses]);
 
   const selectClass = (slug: string) => {
     setSelectedSlug(slug);
@@ -102,16 +109,15 @@ export default function ResourceExplorer({
     <div>
       <div role="group" aria-label="Select a class" className="mt-6">
         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-          {classes.map((cls) => {
+          {visibleClasses.map((cls) => {
             const active = cls.slug === selected.slug;
-            const hasContent = cls.totalChapters > 0;
             return (
               <li key={cls.slug} className="min-w-0">
                 <button
                   type="button"
                   onClick={() => selectClass(cls.slug)}
                   aria-pressed={active}
-                  aria-label={`${cls.label}: ${hasContent ? `${cls.totalChapters} chapters available` : "coming soon"}`}
+                  aria-label={cls.label}
                   className={`flex min-h-[56px] w-full flex-col items-start justify-center gap-0.5 rounded-sm border px-4 py-2 text-left transition-colors ${
                     active
                       ? "border-accent bg-surface font-bold text-text-primary"
@@ -119,11 +125,6 @@ export default function ResourceExplorer({
                   }`}
                 >
                   <span className="text-sm font-semibold">{cls.label}</span>
-                  <span className="text-[13px] font-medium text-text-muted">
-                    {hasContent
-                      ? `${cls.totalChapters} chapter${cls.totalChapters === 1 ? "" : "s"}`
-                      : "Coming soon"}
-                  </span>
                 </button>
               </li>
             );
@@ -131,7 +132,7 @@ export default function ResourceExplorer({
         </ul>
       </div>
 
-      {selected.totalChapters > 0 ? (
+      {visibleClasses.length > 0 ? (
         <>
           <div className="mt-6">
             <label
@@ -238,8 +239,7 @@ export default function ResourceExplorer({
                 href: subject.href,
                 title: subject.name,
                 meta: subject.tagline,
-                badge: `${subject.count} chapter${subject.count === 1 ? "" : "s"}`,
-                ariaLabel: `${subject.name}, ${selected.label}: ${subject.count} chapters`,
+                ariaLabel: `${subject.name}, ${selected.label}`,
               }))}
             />
           )}
@@ -251,18 +251,18 @@ export default function ResourceExplorer({
           </p>
           <p className="mx-auto mt-1.5 max-w-[52ch] text-sm leading-[1.6] text-text-secondary">
             Our academic team is preparing these chapters.
-            {classesWithContent.length > 0 &&
+            {visibleClasses.length > 0 &&
               " Meanwhile, explore what is already published:"}
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-2">
-            {classesWithContent.map((cls) => (
+            {visibleClasses.map((cls) => (
               <button
                 key={cls.slug}
                 type="button"
                 onClick={() => selectClass(cls.slug)}
                 className="inline-flex min-h-[44px] items-center rounded-md border border-border bg-surface px-4 text-sm font-semibold text-text-primary transition-colors hover:border-accent"
               >
-                {cls.label} · {cls.totalChapters} chapters
+                {cls.label}
               </button>
             ))}
           </div>

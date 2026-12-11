@@ -171,21 +171,22 @@ async function ChapterPageContent({
       chapterTitle,
     );
 
-  // Left course rail: every chapter in this class/subject/resource,
-  // in registry order, with the current chapter highlighted. Draft
-  // chapters link to their coming-soon pages, like locked lessons.
+  // Left course rail: chapters with published content in this
+  // class/subject/resource, in registry order, with the current
+  // chapter highlighted. Anything still in preparation stays out.
   const chapterHref = (slug: string) =>
     urls.chapterPage(classSlug, effSubjectSlug, effResourceSlug, slug);
-  const sidebarItems = entry.file.items.map((i) => {
-    const meta = subject.chapters.find((c) => c.slug === i.chapterSlug);
-    return {
-      href: chapterHref(i.chapterSlug),
-      number: meta?.number,
-      title: meta?.title ?? i.title,
-      active: i.chapterSlug === chapter,
-      published: i.status === "published",
-    };
-  });
+  const sidebarItems = entry.file.items
+    .filter((i) => i.status === "published")
+    .map((i) => {
+      const meta = subject.chapters.find((c) => c.slug === i.chapterSlug);
+      return {
+        href: chapterHref(i.chapterSlug),
+        number: meta?.number,
+        title: meta?.title ?? i.title,
+        active: i.chapterSlug === chapter,
+      };
+    });
   const sidebar = (
     <StudyCourseNav
       backHref={urls.resourcePage(

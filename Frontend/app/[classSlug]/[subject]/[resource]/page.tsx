@@ -166,7 +166,6 @@ async function ResourcePageContent({
       .map((m) => ({
         title: `${subject.name} ${m.cat.title}`,
         href: urls.resourcePage(cls.slug, subject.slug, m.cat.slug),
-        meta: `${m.count} chapter${m.count === 1 ? "" : "s"} published`,
       })) ?? [];
     return (
       <div className="mx-auto w-full max-w-[var(--container-reading)] flex-1 px-4 py-10 md:px-6 md:py-14">
@@ -206,15 +205,15 @@ async function ResourcePageContent({
   const file = await getResourceFile(classSlug, subjectSlug, resource);
   const items = publishedItems(file);
   const { slugs, updatedAt } = itemsToPublishedSets(items);
-  const publishedTitles = items.map(
-    (i) =>
-      subject.chapters.find((c) => c.slug === i.chapterSlug)?.title ??
-      i.chapterSlug,
-  );
-  const pending = subject.chapters.length - slugs.size;
 
   const categories = await getResourceCategories();
-  const related = categories.filter((c) => c.slug !== resource).slice(0, 4);
+  // Only related resources with published chapters are linked.
+  const related: typeof categories = [];
+  for (const c of categories) {
+    if (c.slug === resource || related.length >= 4) continue;
+    const f = await getResourceFile(classSlug, subjectSlug, c.slug);
+    if (publishedItems(f).length > 0) related.push(c);
+  }
 
   return (
     <div className="mx-auto w-full max-w-[var(--container-wide)] flex-1 px-4 py-10 md:px-6 md:py-14">
@@ -234,28 +233,10 @@ async function ResourcePageContent({
         {cls.label} {subject.name} {cat.title}
       </PageTitle>
       <p className="mt-4 max-w-[68ch] text-base leading-[1.6] text-text-secondary sm:text-lg">
-        {cat.description} Below, {subject.name} is broken into its{" "}
-        {subject.chapters.length} chapters
-        {items.length > 0 ? (
-          <>
-            {" "}
-            — {items.length} with published {cat.shortTitle.toLowerCase()}{" "}
-            {pending > 0
-              ? `and ${pending} still in preparation`
-              : "covering the full chapter list"}
-            .
-          </>
-        ) : (
-          <> — currently all in preparation, publishing chapter by chapter.</>
-        )}
+        {cat.description} Below, find every published {cat.title.toLowerCase()}{" "}
+        chapter — open any chapter for the full material plus tabs linking
+        every other published resource for the same chapter.
       </p>
-      {items.length > 0 && (
-        <p className="mt-3 max-w-[68ch] text-[15px] leading-[1.6] text-text-secondary">
-          Available now: {publishedTitles.join(" · ")}. Open any chapter for
-          the full material plus tabs linking every other published resource
-          for the same chapter.
-        </p>
-      )}
 
       {items.length > 0 ? (
         <>
@@ -322,9 +303,7 @@ async function ResourcePageContent({
             {
               question: `Which ${subject.name} chapters have ${cat.shortTitle.toLowerCase()} available?`,
               answer:
-                items.length > 0
-                  ? `Currently: ${publishedTitles.join("; ")}. Remaining chapters publish as our academic team verifies them — this page updates automatically.`
-                  : `None yet — all ${subject.chapters.length} chapters are in preparation and will appear here as they publish.`,
+                "Every chapter listed on this page includes complete material, ready to study — new chapters appear here automatically once verified.",
             },
             {
               question: `How do I combine these with other ${subject.name} material?`,

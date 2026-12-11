@@ -110,12 +110,10 @@ async function SubjectPageContent({
       >
         {subjects.length > 0 ? (
           <SubjectCards
-            subjects={subjects.map(({ subject, count }) => ({
+            subjects={subjects.map(({ subject }) => ({
               slug: subject.slug,
               name: subject.name,
               href: urls.classMaterialSubject(cls.slug, cat.slug, subject.slug),
-              chapterCount: count,
-              live: true,
             }))}
           />
         ) : (
@@ -142,13 +140,11 @@ async function SubjectPageContent({
   const perResource = new Map<string, number>();
   // First published resource per chapter (registry order) for chapter links.
   const chapterHref = new Map<string, string>();
-  let totalPublished = 0;
   for (const cat of categories) {
     const file = await getResourceFile(cls.slug, subject.slug, cat.slug);
     const items = publishedItems(file);
     const n = items.length;
     perResource.set(cat.slug, n);
-    totalPublished += n;
     for (const item of items) {
       if (!chapterHref.has(item.chapterSlug)) {
         chapterHref.set(
@@ -158,11 +154,17 @@ async function SubjectPageContent({
       }
     }
   }
+  // Only material that actually exists is shown — empty resources and
+  // chapters without published content stay hidden until verified.
+  const publishedResources = categories.filter(
+    (c) => (perResource.get(c.slug) ?? 0) > 0,
+  );
+  const publishedChapters = subject.chapters.filter((c) =>
+    chapterHref.has(c.slug),
+  );
 
-  const first = subject.chapters[0];
-  const last = subject.chapters[subject.chapters.length - 1];
   const relatedSubjects = cls.subjects.filter(
-    (s) => s.slug !== subject.slug && s.status !== "archived",
+    (s) => s.slug !== subject.slug && s.status === "published",
   );
 
   return (
@@ -177,59 +179,54 @@ async function SubjectPageContent({
       <p className="mt-4 max-w-[68ch] text-base leading-[1.6] text-text-secondary sm:text-lg">
         {subject.description}
       </p>
-      <p className="mt-3 max-w-[68ch] text-[15px] leading-[1.6] text-text-secondary">
-        This subject spans {subject.chapters.length} chapters
-        {first ? `, opening with ${first.title}` : ""}
-        {last ? ` and closing with ${last.title}` : ""}.{" "}
-        {totalPublished > 0
-          ? `${totalPublished} chapter resources are published and ready to study; the rest are marked coming soon as our academic team verifies them.`
-          : "Chapter resources are being verified by our academic team and will appear below as they publish."}
-      </p>
 
-      <h2 className="mt-10 text-2xl text-text-primary">
-        {subject.name} Study Resources
-      </h2>
-      <div className="mt-6">
-        <ResourceCards
-          items={categories.map((cat) => {
-            const n = perResource.get(cat.slug) ?? 0;
-            const tint = resourceTint(cat.slug);
-            return {
-              title: cat.title,
-              blurb:
-                n > 0
-                  ? `${n} chapter${n === 1 ? "" : "s"} published · ${cat.description}`
-                  : `Coming soon · ${cat.description}`,
-              href: urls.resourcePage(cls.slug, subject.slug, cat.slug),
-              icon: <ResourceIcon name={cat.icon} size={22} />,
-              tintText: tint.text,
-              colorVar: tint.colorVar,
-            };
-          })}
-        />
-      </div>
+      {publishedResources.length > 0 && (
+        <>
+          <h2 className="mt-10 text-2xl text-text-primary">
+            {subject.name} Study Resources
+          </h2>
+          <div className="mt-6">
+            <ResourceCards
+              items={publishedResources.map((cat) => {
+                const tint = resourceTint(cat.slug);
+                return {
+                  title: cat.title,
+                  blurb: cat.description,
+                  href: urls.resourcePage(cls.slug, subject.slug, cat.slug),
+                  icon: <ResourceIcon name={cat.icon} size={22} />,
+                  tintText: tint.text,
+                  colorVar: tint.colorVar,
+                };
+              })}
+            />
+          </div>
+        </>
+      )}
 
-      <h2 className="mt-12 text-2xl text-text-primary">
-        {subject.name} Chapters
-      </h2>
-      <p className="mt-2 max-w-[68ch] text-[15px] leading-[1.6] text-text-secondary">
-        Chapter links open the chapter reading view — every chapter page
-        carries tabs for solutions, questions, worksheets and more where
-        published.
-      </p>
-      <div className="mt-4 max-w-[860px]">
-        <ChapterList
-          chapters={subject.chapters}
-          hrefFor={(chapterSlug) =>
-            chapterHref.get(chapterSlug) ??
-            urls.resourcePage(
-              cls.slug,
-              subject.slug,
-              categories[0]?.slug ?? "notes",
-            )
-          }
-        />
-      </div>
+      {publishedChapters.length > 0 && (
+        <>
+          <h2 className="mt-12 text-2xl text-text-primary">
+            {subject.name} Chapters
+          </h2>
+          <p className="mt-2 max-w-[68ch] text-[15px] leading-[1.6] text-text-secondary">
+            Chapter links open the chapter reading view — every chapter
+            page carries tabs for solutions, questions, worksheets and more.
+          </p>
+          <div className="mt-4 max-w-[860px]">
+            <ChapterList
+              chapters={publishedChapters}
+              hrefFor={(chapterSlug) =>
+                chapterHref.get(chapterSlug) ??
+                urls.resourcePage(
+                  cls.slug,
+                  subject.slug,
+                  categories[0]?.slug ?? "notes",
+                )
+              }
+            />
+          </div>
+        </>
+      )}
 
       {relatedSubjects.length > 0 && (
         <>
@@ -241,8 +238,6 @@ async function SubjectPageContent({
               slug: s.slug,
               name: s.name,
               href: urls.subjectPage(cls.slug, s.slug),
-              chapterCount: s.chapters.length,
-              live: s.status === "published",
             }))}
           />
         </>
@@ -261,7 +256,7 @@ async function SubjectPageContent({
             {
               question: `Are all ${subject.name} chapters available yet?`,
               answer:
-                "We publish chapters progressively after academic verification. Chapters marked “Coming soon” are not yet available and are never presented as complete.",
+                "Every chapter and resource linked on this page is complete and ready to study. New material appears here automatically once our academic team verifies it.",
             },
           ]}
           heading={`${subject.name}: FAQs`}

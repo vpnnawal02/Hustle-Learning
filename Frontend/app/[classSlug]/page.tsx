@@ -76,10 +76,13 @@ async function ClassPageContent({
   const allClasses = await getClasses();
   const subjects = cls.subjects.filter((s) => s.status !== "archived");
 
-  // Per-subject published counts — computed once for the subject cards.
+  // Per-subject published counts — computed once for the subject cards
+  // and the resource totals. Subjects without published material are
+  // left out of the cards entirely instead of showing "coming soon".
   const cards: SubjectCardData[] = [];
   const classTotals = new Map<string, number>();
   for (const subject of subjects) {
+    if (subject.status !== "published") continue;
     let total = 0;
     for (const cat of categories) {
       const file = await getResourceFile(cls.slug, subject.slug, cat.slug);
@@ -87,13 +90,11 @@ async function ClassPageContent({
       total += n;
       classTotals.set(cat.slug, (classTotals.get(cat.slug) ?? 0) + n);
     }
+    if (total === 0) continue;
     cards.push({
       slug: subject.slug,
       name: subject.name,
       href: urls.subjectPage(cls.slug, subject.slug),
-      chapterCount: subject.chapters.length,
-      totalPublished: total,
-      live: subject.status === "published",
     });
   }
 
@@ -122,7 +123,7 @@ async function ClassPageContent({
                   label: c.label,
                   shortLabel: c.shortLabel,
                   subjects: c.subjects
-                    .filter((s) => s.status !== "archived")
+                    .filter((s) => s.status === "published")
                     .map((s) => ({
                       slug: s.slug,
                       name: s.name,
@@ -161,21 +162,19 @@ async function ClassPageContent({
               </h2>
               <div className="mt-6">
                 <ResourceCards
-                  items={categories.map((cat) => {
-                    const tint = resourceTint(cat.slug);
-                    const n = classTotals.get(cat.slug) ?? 0;
-                    return {
-                      title: cat.title,
-                      blurb:
-                        n > 0
-                          ? `${n} chapter${n === 1 ? "" : "s"} published · ${cat.description}`
-                          : `Coming soon · ${cat.description}`,
-                      href: urls.classMaterial(classSlug, cat.slug),
-                      icon: <ResourceIcon name={cat.icon} size={22} />,
-                      tintText: tint.text,
-                      colorVar: tint.colorVar,
-                    };
-                  })}
+                  items={categories
+                    .filter((cat) => (classTotals.get(cat.slug) ?? 0) > 0)
+                    .map((cat) => {
+                      const tint = resourceTint(cat.slug);
+                      return {
+                        title: cat.title,
+                        blurb: cat.description,
+                        href: urls.classMaterial(classSlug, cat.slug),
+                        icon: <ResourceIcon name={cat.icon} size={22} />,
+                        tintText: tint.text,
+                        colorVar: tint.colorVar,
+                      };
+                    })}
                 />
               </div>
             </section>

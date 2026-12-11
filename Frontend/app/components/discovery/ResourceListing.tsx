@@ -17,7 +17,7 @@ export interface ListingChapter {
 export interface ListingSibling {
   title: string;
   href: string;
-  meta: string;
+  meta?: string;
 }
 
 /**
@@ -120,9 +120,11 @@ export default function ResourceListing({
                     <span className="block truncate font-semibold text-text-primary group-hover:underline group-hover:decoration-accent group-hover:decoration-2 group-hover:underline-offset-4">
                       {sibling.title}
                     </span>
-                    <span className="mt-0.5 block truncate text-[13px] text-text-muted">
-                      {sibling.meta}
-                    </span>
+                    {sibling.meta && (
+                      <span className="mt-0.5 block truncate text-[13px] text-text-muted">
+                        {sibling.meta}
+                      </span>
+                    )}
                   </span>
                   <ArrowRight
                     size={18}

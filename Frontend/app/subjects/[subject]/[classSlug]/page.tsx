@@ -73,11 +73,11 @@ async function SubjectClassMaterialsPageContent({
     >
       {materials.length > 0 ? (
         <ResourceCards
-          items={materials.map(({ cat, count }) => {
+          items={materials.map(({ cat }) => {
             const tint = resourceTint(cat.slug);
             return {
               title: cat.title,
-              blurb: `${count} chapter${count === 1 ? "" : "s"} · ${cat.blurb}`,
+              blurb: cat.blurb,
               href: urls.subjectClassMaterial(
                 subjectMeta.slug,
                 cls.slug,

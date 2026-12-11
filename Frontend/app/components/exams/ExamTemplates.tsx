@@ -25,7 +25,19 @@ export async function ExamLanding({ examSlug }: { examSlug: string }) {
   const exam = await getExam(examSlug);
   if (!exam || exam.status !== "published") notFound();
 
-  const subjects = exam.subjects.filter((s) => s.status !== "archived");
+  const subjects = exam.subjects.filter((s) => s.status === "published");
+
+  // Only resources with published items are linked — empty material
+  // stays hidden until verified.
+  const resourcesBySubject = new Map<string, typeof exam.resources>();
+  for (const subject of subjects) {
+    const live: typeof exam.resources = [];
+    for (const res of exam.resources) {
+      const file = await getExamResourceFile(exam.slug, subject.slug, res.slug);
+      if (publishedExamItems(file).length > 0) live.push(res);
+    }
+    resourcesBySubject.set(subject.slug, live);
+  }
 
   return (
     <div className="mx-auto w-full max-w-[var(--container-wide)] flex-1 px-4 py-10 md:px-6 md:py-14">
@@ -64,36 +76,40 @@ export async function ExamLanding({ examSlug }: { examSlug: string }) {
         practice sets, mocks and revision for any subject.
       </p>
       <div className="mt-4 max-w-[860px]">
-        {subjects.map((subject) => (
-          <section key={subject.slug} aria-label={subject.name} className="mt-10 first:mt-0">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-lg font-semibold tracking-tight text-text-primary">
-                <Link
-                  href={urls.examSubjectPage(exam.slug, subject.slug)}
-                  className="hover:underline hover:decoration-accent hover:decoration-2 hover:underline-offset-4"
-                >
-                  {subject.name}
-                </Link>
-              </h3>
-              <span className="text-[13px] font-medium text-text-muted">
-                {subject.tagline} · {subject.chapters.length} chapters
-              </span>
-            </div>
-            <ResourceCards
-              items={exam.resources.map((res) => {
-                const tint = resourceTint(res.slug);
-                return {
-                  title: res.title,
-                  blurb: res.description,
-                  href: urls.examResourcePage(exam.slug, subject.slug, res.slug),
-                  icon: <ResourceIcon name={res.icon} size={22} />,
-                  tintText: tint.text,
-                  colorVar: tint.colorVar,
-                };
-              })}
-            />
-          </section>
-        ))}
+        {subjects.map((subject) => {
+          const liveResources = resourcesBySubject.get(subject.slug) ?? [];
+          if (liveResources.length === 0) return null;
+          return (
+            <section key={subject.slug} aria-label={subject.name} className="mt-10 first:mt-0">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="text-lg font-semibold tracking-tight text-text-primary">
+                  <Link
+                    href={urls.examSubjectPage(exam.slug, subject.slug)}
+                    className="hover:underline hover:decoration-accent hover:decoration-2 hover:underline-offset-4"
+                  >
+                    {subject.name}
+                  </Link>
+                </h3>
+                <span className="text-[13px] font-medium text-text-muted">
+                  {subject.tagline}
+                </span>
+              </div>
+              <ResourceCards
+                items={liveResources.map((res) => {
+                  const tint = resourceTint(res.slug);
+                  return {
+                    title: res.title,
+                    blurb: res.description,
+                    href: urls.examResourcePage(exam.slug, subject.slug, res.slug),
+                    icon: <ResourceIcon name={res.icon} size={22} />,
+                    tintText: tint.text,
+                    colorVar: tint.colorVar,
+                  };
+                })}
+              />
+            </section>
+          );
+        })}
       </div>
 
       <div className="max-w-[860px]">
@@ -123,7 +139,7 @@ export async function ExamSubjectPage({
     resourceCounts.set(res.slug, publishedExamItems(file).length);
   }
   const siblingSubjects = exam.subjects.filter(
-    (s) => s.slug !== subject.slug && s.status !== "archived",
+    (s) => s.slug !== subject.slug && s.status === "published",
   );
 
   return (
@@ -139,15 +155,7 @@ export async function ExamSubjectPage({
         {subject.description}
       </p>
       <p className="mt-3 max-w-[68ch] text-[15px] leading-[1.6] text-text-secondary">
-        {subject.name} covers {subject.chapters.length} chapters
-        {subject.chapters.length > 0 && (
-          <>
-            , from {subject.chapters[0].title} to{" "}
-            {subject.chapters[subject.chapters.length - 1].title}
-          </>
-        )}
-        . Choose a resource type below — published material opens
-        immediately, the rest is marked coming soon.
+        Choose a resource type below — every card opens published material.
       </p>
 
       <h2 className="mt-10 text-2xl text-text-primary">
@@ -155,21 +163,19 @@ export async function ExamSubjectPage({
       </h2>
       <div className="mt-6 max-w-[860px]">
         <ResourceCards
-          items={exam.resources.map((res) => {
-            const n = resourceCounts.get(res.slug) ?? 0;
-            const tint = resourceTint(res.slug);
-            return {
-              title: res.title,
-              blurb:
-                n > 0
-                  ? `${n} published · ${res.description}`
-                  : `Coming soon · ${res.description}`,
-              href: urls.examResourcePage(exam.slug, subject.slug, res.slug),
-              icon: <ResourceIcon name={res.icon} size={22} />,
-              tintText: tint.text,
-              colorVar: tint.colorVar,
-            };
-          })}
+          items={exam.resources
+            .filter((res) => (resourceCounts.get(res.slug) ?? 0) > 0)
+            .map((res) => {
+              const tint = resourceTint(res.slug);
+              return {
+                title: res.title,
+                blurb: res.description,
+                href: urls.examResourcePage(exam.slug, subject.slug, res.slug),
+                icon: <ResourceIcon name={res.icon} size={22} />,
+                tintText: tint.text,
+                colorVar: tint.colorVar,
+              };
+            })}
         />
       </div>
 
@@ -177,27 +183,24 @@ export async function ExamSubjectPage({
         {subject.name} Chapters
       </h2>
       <ol className="mt-4 max-w-[860px] border-t border-border">
-        {subject.chapters.map((chapter, i) => (
-          <li
-            key={chapter.slug}
-            className="flex min-h-[56px] items-center gap-3 border-b border-border py-3"
-          >
-            <span
-              aria-hidden="true"
-              className="w-12 shrink-0 text-sm font-bold text-text-muted"
+        {subject.chapters
+          .filter((chapter) => chapter.status === "published")
+          .map((chapter, i) => (
+            <li
+              key={chapter.slug}
+              className="flex min-h-[56px] items-center gap-3 border-b border-border py-3"
             >
-              {i + 1}
-            </span>
-            <span className="flex-1 font-semibold text-text-primary">
-              {chapter.title}
-            </span>
-            {chapter.status !== "published" && (
-              <span className="shrink-0 rounded bg-surface-muted px-3 py-1 text-[13px] font-semibold text-text-muted">
-                Coming soon
+              <span
+                aria-hidden="true"
+                className="w-12 shrink-0 text-sm font-bold text-text-muted"
+              >
+                {i + 1}
               </span>
-            )}
-          </li>
-        ))}
+              <span className="flex-1 font-semibold text-text-primary">
+                {chapter.title}
+              </span>
+            </li>
+          ))}
       </ol>
 
       {siblingSubjects.length > 0 && (
@@ -211,8 +214,6 @@ export async function ExamSubjectPage({
                 slug: s.slug,
                 name: s.name,
                 href: urls.examSubjectPage(exam.slug, s.slug),
-                chapterCount: s.chapters.length,
-                live: s.status === "published",
               }))}
             />
           </div>
@@ -270,9 +271,12 @@ export async function ExamResourcePage({
     );
   }
 
-  const siblingResources = exam.resources.filter(
-    (r) => r.slug !== resourceSlug,
-  );
+  const siblingResources: typeof exam.resources = [];
+  for (const r of exam.resources) {
+    if (r.slug === resourceSlug) continue;
+    const file = await getExamResourceFile(examSlug, subjectSlug, r.slug);
+    if (publishedExamItems(file).length > 0) siblingResources.push(r);
+  }
 
   return (
     <div className="mx-auto w-full max-w-[var(--container-wide)] flex-1 px-4 py-10 md:px-6 md:py-14">
@@ -292,15 +296,7 @@ export async function ExamResourcePage({
         {exam.name} {subject.name} {resource.title}
       </PageTitle>
       <p className="mt-4 max-w-[68ch] text-base leading-[1.6] text-text-secondary sm:text-lg">
-        {resource.description} {items.length} published{" "}
-        {items.length === 1 ? "section" : "sections"} below
-        {items[0]?.chapterSlug
-          ? `, starting with ${
-              subject.chapters.find((c) => c.slug === items[0].chapterSlug)
-                ?.title ?? items[0].chapterSlug
-            }`
-          : ""}
-        .
+        {resource.description} Find every published {resource.title.toLowerCase()} section below.
       </p>
 
       <div className="mt-8 flex max-w-[860px] flex-col gap-10">

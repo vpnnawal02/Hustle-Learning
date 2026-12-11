@@ -11,8 +11,6 @@ export interface ClassPill {
   slug: string;
   label: string;
   shortLabel: string;
-  /** Optional supporting line, e.g. a published-chapter count. */
-  meta?: string;
   /** Link target — defaults to the class page. */
   href?: string;
   /** Subjects listed inside this class's dropdown (class page). */
@@ -63,26 +61,16 @@ export default function ClassPills({
                     className="inline-flex min-h-[44px] w-full items-center gap-2 rounded-sm bg-accent px-4 text-sm font-semibold whitespace-nowrap text-on-accent"
                   >
                     <span>Class {cls.shortLabel}</span>
-                    {cls.meta && (
-                      <span className="text-[13px] font-medium text-on-accent/75">
-                        {cls.meta}
-                      </span>
-                    )}
                   </span>
                 ) : (
                   <Link
                     href={cls.href ?? urls.classPage(cls.slug)}
-                    aria-label={`Open ${cls.label} study material${cls.meta ? ` — ${cls.meta}` : ""}`}
+                    aria-label={`Open ${cls.label} study material`}
                     className="inline-flex min-h-[44px] w-full items-center gap-2 rounded-sm border border-border bg-surface px-4 text-sm font-medium whitespace-nowrap text-text-secondary transition-colors duration-[var(--motion-quick)] ease-out hover:border-text-muted hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none"
                   >
                     <span className="font-semibold text-text-primary">
                       Class {cls.shortLabel}
                     </span>
-                    {cls.meta && (
-                      <span className="text-[13px] text-text-muted">
-                        {cls.meta}
-                      </span>
-                    )}
                   </Link>
                 )}
               </li>
@@ -109,7 +97,7 @@ export default function ClassPills({
                   <Link
                     href={href}
                     aria-current={current ? "page" : undefined}
-                    aria-label={`Open ${cls.label} study material${cls.meta ? ` — ${cls.meta}` : ""}`}
+                    aria-label={`Open ${cls.label} study material`}
                     className={`flex items-center justify-between gap-2 px-3 py-2.5 text-sm transition-colors ${
                       current
                         ? "bg-[#ffe6b3] font-semibold text-[#141B2D]"
@@ -118,11 +106,6 @@ export default function ClassPills({
                   >
                     <span>
                       Class {cls.shortLabel}
-                      {cls.meta && (
-                        <span className="ml-2 text-[13px] font-normal opacity-75">
-                          {cls.meta}
-                        </span>
-                      )}
                     </span>
                   </Link>
                 </li>

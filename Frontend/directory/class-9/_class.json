@@ -432,73 +432,73 @@
           "slug": "do-bailon-ki-katha",
           "title": "दो बैलों की कथा",
           "number": 1,
-          "status": "draft"
+          "status": "published"
         },
         {
           "slug": "kya-likhun",
           "title": "क्या लिखूँ?",
           "number": 2,
-          "status": "draft"
+          "status": "published"
         },
         {
           "slug": "samvadheen",
           "title": "संवादहीन",
           "number": 3,
-          "status": "draft"
+          "status": "published"
         },
         {
           "slug": "aisi-bhi-baatein-hoti-hain",
           "title": "ऐसी भी बातें होती हैं",
           "number": 4,
-          "status": "draft"
+          "status": "published"
         },
         {
           "slug": "aakhiri-chattan-tak",
           "title": "आखिरी चट्टान तक",
           "number": 5,
-          "status": "draft"
+          "status": "published"
         },
         {
           "slug": "reedh-ki-haddi",
           "title": "रीढ़ की हड्डी",
           "number": 6,
-          "status": "draft"
+          "status": "published"
         },
         {
           "slug": "main-aur-mera-desh",
           "title": "मैं और मेरा देश",
           "number": 7,
-          "status": "draft"
+          "status": "published"
         },
         {
           "slug": "pad-sant-raidas",
           "title": "पद – संत रैदास",
           "number": 8,
-          "status": "draft"
+          "status": "published"
         },
         {
           "slug": "ram-lakshman-parshuram-samvad",
           "title": "राम-लक्ष्मण-परशुराम संवाद",
           "number": 9,
-          "status": "draft"
+          "status": "published"
         },
         {
           "slug": "bharat-jai-vijay-kare",
           "title": "भारत, जय विजय करे!",
           "number": 10,
-          "status": "draft"
+          "status": "published"
         },
         {
           "slug": "jhansi-ki-rani",
           "title": "झाँसी की रानी",
           "number": 11,
-          "status": "draft"
+          "status": "published"
         },
         {
           "slug": "ghar-ki-yaad",
           "title": "घर की याद",
           "number": 12,
-          "status": "draft"
+          "status": "published"
         }
       ]
     }

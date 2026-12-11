@@ -26,13 +26,13 @@ export default async function SubjectsHubPage() {
       description="Explore resources organized around your subject. Pick one to see which classes hold published chapters for it."
     >
       <SubjectCards
-        subjects={withCounts.map((s) => ({
-          slug: s.slug,
-          name: s.name,
-          href: urls.subjectHub(s.slug),
-          chapterCount: s.count,
-          live: s.count > 0,
-        }))}
+        subjects={withCounts
+          .filter((s) => s.count > 0)
+          .map((s) => ({
+            slug: s.slug,
+            name: s.name,
+            href: urls.subjectHub(s.slug),
+          }))}
       />
     </DiscoveryShell>
   );

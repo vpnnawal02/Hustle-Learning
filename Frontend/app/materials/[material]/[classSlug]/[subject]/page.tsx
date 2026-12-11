@@ -108,7 +108,6 @@ async function MaterialClassSubjectListingPageContent({
     .map((m) => ({
       title: `${subjectMeta.name} ${m.cat.title}`,
       href: urls.resourcePage(cls.slug, subjectMeta.slug, m.cat.slug),
-      meta: `${m.count} chapter${m.count === 1 ? "" : "s"} published`,
     })) ?? [];
 
   return (

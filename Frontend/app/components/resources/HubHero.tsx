@@ -3,21 +3,19 @@ import { ArrowRight } from "lucide-react";
 import { PageTitle } from "@/app/components/typography";
 
 /**
- * Compact hub hero on a subtle lavender wash: title, short description,
- * one dynamic availability line and a CTA into the discovery section.
+ * Compact hub hero on a subtle lavender wash: title, short description
+ * and a CTA into the discovery section.
  * No badge clutter. Context above the h1 stays plain body text —
  * never an eyebrow (design.md rule 11).
  */
 export default function HubHero({
   title,
   description,
-  availability,
   ctaHref,
   ctaLabel,
 }: {
   title: string;
   description: string;
-  availability: string;
   ctaHref: string;
   ctaLabel: string;
 }) {
@@ -31,13 +29,6 @@ export default function HubHero({
       </PageTitle>
       <p className="mt-3 max-w-[68ch] text-[15px] leading-[1.6] text-text-secondary sm:text-base">
         {description}
-      </p>
-      <p className="mt-3 text-sm font-bold text-text-primary">
-        <span
-          aria-hidden="true"
-          className="mr-2 inline-block h-2 w-2 rounded-sm bg-accent"
-        />
-        {availability}
       </p>
       <Link
         href={ctaHref}

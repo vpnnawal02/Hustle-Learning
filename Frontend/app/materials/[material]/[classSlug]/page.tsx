@@ -70,12 +70,10 @@ async function MaterialClassSubjectsPageContent({
     >
       {subjects.length > 0 ? (
         <SubjectCards
-          subjects={subjects.map(({ subject, count }) => ({
+          subjects={subjects.map(({ subject }) => ({
             slug: subject.slug,
             name: subject.name,
             href: urls.materialClassSubject(cat.slug, cls.slug, subject.slug),
-            chapterCount: count,
-            live: true,
           }))}
         />
       ) : (

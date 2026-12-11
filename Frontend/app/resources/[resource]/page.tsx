@@ -127,10 +127,6 @@ async function ResourceHubPageContent({
 
   const defaultClass =
     explorer.find((c) => c.totalChapters > 0) ?? explorer[0];
-  const availability =
-    totalPublished > 0
-      ? `${totalPublished} chapter${totalPublished === 1 ? "" : "s"} published and ready to read`
-      : "New chapters are being published soon";
 
   return (
     <>
@@ -147,7 +143,6 @@ async function ResourceHubPageContent({
           <HubHero
             title={`${cat.title} for Classes 6–10`}
             description={cat.description}
-            availability={availability}
             ctaHref="#resource-explorer"
             ctaLabel={`Browse ${cat.shortTitle}`}
           />

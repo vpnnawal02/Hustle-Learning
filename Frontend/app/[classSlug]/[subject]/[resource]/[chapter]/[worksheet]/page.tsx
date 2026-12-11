@@ -209,7 +209,7 @@ async function WorksheetPageContent({
   // Question blocks only — the section heading becomes the page header.
   const questionBlocks = ws.blocks.slice(1);
 
-  // Left course rail: chapters in this class/subject/resource.
+  // Left course rail: chapters with published content in this class/subject/resource.
   const file = await getResourceFile(
     p.classSlug,
     effSubjectSlug,
@@ -225,8 +225,10 @@ async function WorksheetPageContent({
       )}
       backLabel={displayCat.title}
       courseTitle={`${cls.label} ${subject.name}`}
-      courseMeta={`${displayCat.title} · ${file?.items.length ?? 0} chapters`}
-      items={(file?.items ?? []).map((i) => {
+      courseMeta={`${displayCat.title} · ${(file?.items ?? []).filter((i) => i.status === "published").length} chapters`}
+      items={(file?.items ?? [])
+        .filter((i) => i.status === "published")
+        .map((i) => {
         const meta = subject.chapters.find((c) => c.slug === i.chapterSlug);
         return {
           href: urls.chapterPage(
@@ -238,7 +240,6 @@ async function WorksheetPageContent({
           number: meta?.number,
           title: meta?.title ?? i.title,
           active: i.chapterSlug === item.chapterSlug,
-          published: i.status === "published",
         };
       })}
     />

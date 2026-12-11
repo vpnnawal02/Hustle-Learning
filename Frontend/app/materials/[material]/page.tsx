@@ -74,11 +74,10 @@ async function MaterialClassesPageContent({
         <div className="mt-6 max-w-[520px]">
           <ClassPills
             currentSlug=""
-            classes={classes.map(({ cls, count }) => ({
+            classes={classes.map(({ cls }) => ({
               slug: cls.slug,
               label: cls.label,
               shortLabel: cls.shortLabel,
-              meta: `${count} chapter${count === 1 ? "" : "s"}`,
               href: urls.materialClass(cat.slug, cls.slug),
             }))}
           />
