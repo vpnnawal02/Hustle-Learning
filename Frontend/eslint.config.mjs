@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Cloudflare/OpenNext build output (generated, never source):
+    ".open-next/**",
+    // Wrangler local dev/tmp output (generated, never source):
+    ".wrangler/**",
   ]),
 ]);
 

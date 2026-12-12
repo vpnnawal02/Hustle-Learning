@@ -56,6 +56,9 @@ export const metadata: Metadata = {
     "Hustle Learning",
   ],
   alternates: { canonical: SITE_URL },
+  verification: {
+    google: "x7Gt9VKEl51Krm3s1yTufG4sRNhQHR4H3x-5PkXN6Gs",
+  },
   openGraph: {
     title: `${SITE_NAME} — ${SITE_TAGLINE}`,
     description:
