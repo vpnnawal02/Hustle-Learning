@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
     agentUpgrade: "security",
   },
   images: {
+    // Cloudflare Workers has no built-in Next image optimizer (that needs
+    // the paid Images binding); serve originals so <Image> keeps working.
+    unoptimized: true,
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
     ],
@@ -25,3 +28,6 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+initOpenNextCloudflareForDev();

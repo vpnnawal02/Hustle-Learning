@@ -9,9 +9,14 @@
     "lint": "eslint",
     "validate-content": "node scripts/validate-content.mjs",
     "scaffold": "node scripts/scaffold-directory.mjs",
-    "verify": "npm run validate-content && npm run lint && npm run build"
+    "verify": "npm run validate-content && npm run lint && npm run build",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv --include-runtime=false cloudflare-env.d.ts"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "^1.21.0",
     "lucide-react": "^1.62.0",
     "next": "16.5.1",
     "react": "19.3.0",
@@ -25,6 +30,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.3",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.173.1"
   }
 }

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
+import { envVar } from "../_env";
 
 const SERVICES = new Set([
   "general",
@@ -11,8 +12,8 @@ const SERVICES = new Set([
 
 function isLeadsConfigured(): boolean {
   return Boolean(
-    process.env.HUSTLE_LEADS_URL ||
-      (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY),
+    envVar("HUSTLE_LEADS_URL") ||
+      (envVar("SUPABASE_URL") && envVar("SUPABASE_SERVICE_KEY")),
   );
 }
 
@@ -81,20 +82,20 @@ export async function POST(req: Request) {
   };
 
   try {
-    if (process.env.HUSTLE_LEADS_URL) {
-      const res = await fetch(process.env.HUSTLE_LEADS_URL, {
+    if (envVar("HUSTLE_LEADS_URL")) {
+      const res = await fetch(envVar("HUSTLE_LEADS_URL") as string, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
       if (!res.ok) throw new Error(`sink ${res.status}`);
     } else {
-      await fetch(`${process.env.SUPABASE_URL}/rest/v1/leads`, {
+      await fetch(`${envVar("SUPABASE_URL")}/rest/v1/leads`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          apikey: process.env.SUPABASE_SERVICE_KEY as string,
-          Authorization: `Bearer ${process.env.SUPABASE_SERVICE_KEY}`,
+          apikey: envVar("SUPABASE_SERVICE_KEY") as string,
+          Authorization: `Bearer ${envVar("SUPABASE_SERVICE_KEY")}`,
           Prefer: "return=minimal",
         },
         body: JSON.stringify(payload),

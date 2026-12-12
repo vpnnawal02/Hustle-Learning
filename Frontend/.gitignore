@@ -16,9 +16,13 @@
 # next.js
 /.next/
 /out/
+/.open-next/
 
 # production
 /build
+
+# cloudflare workers (local only, never commit)
+.dev.vars
 
 # misc
 .DS_Store
