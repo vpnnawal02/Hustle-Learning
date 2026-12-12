@@ -88,7 +88,7 @@ SCI = {
     "Chapter - 8.pdf": ("journey-inside-the-atom", "Journey Inside the Atom", 8),
     "Chapter - 9.pdf": ("atomic-foundations-of-matter", "Atomic Foundations of Matter", 9),
     "Chapter - 10.pdf": ("sound-waves-characteristics-and-applications", "Sound Waves: Characteristics and Applications", 10),
-    "Chapter - 11.pdf": ("reproduction-how-life-continues", "Reproduction: How Life Continues", 11),
+    "Chapter - 11.pdf": ("reproductio7n-how-life-continues", "Reproduction: How Life Continues", 11),
     "Chapter - 12.pdf": ("patterns-in-life-diversity-and-classification", "Patterns in Life: Diversity and Classification", 12),
     "Chapter - 13.pdf": ("earth-as-a-system-energy-matter-and-life", "Earth as a System: Energy, Matter and Life", 13),
 }

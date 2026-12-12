@@ -35,7 +35,7 @@ export default function TableOfContents({ blocks }: { blocks: ContentBlock[] }) 
 
   return (
     <nav aria-label="On this page">
-      <p className="text-[15px] font-bold text-text-primary">On this page</p>
+      <p className="text-sm font-semibold text-text-secondary">On this page</p>
       <ol className="mt-2 border-l border-rule">
         {entries.map((h) => {
           const isActive = h.id === active;
@@ -44,10 +44,10 @@ export default function TableOfContents({ blocks }: { blocks: ContentBlock[] }) 
               <a
                 href={`#${h.id}`}
                 aria-current={isActive ? "true" : undefined}
-                className={`block border-l-2 py-1.5 pr-2 pl-4 text-sm transition-colors ${
+                className={`block py-1.5 pr-2 pl-4 text-[13px] transition-colors ${
                   isActive
-                    ? "-ml-px border-accent font-semibold text-text-primary"
-                    : "-ml-px border-transparent text-text-secondary hover:border-border-strong hover:text-text-primary"
+                    ? "font-semibold text-text-primary underline decoration-accent decoration-2 underline-offset-4"
+                    : "text-text-muted hover:text-text-primary"
                 }`}
               >
                 {h.text}

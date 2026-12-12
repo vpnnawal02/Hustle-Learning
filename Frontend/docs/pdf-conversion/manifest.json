@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11",
+  "generated": "2026-12-12",
   "items": [
     {
       "src": "Study Material/class_9/english\\NCERT Book\\How I Taught My Grandmother to Read - Bharat Our Land.pdf",
@@ -1562,6 +1562,336 @@
       "status": "not-processed",
       "verified": false,
       "notes": "1:1 title map to registry chapter."
+    },
+    {
+      "src": "Study Material/class_8/english/Question Answers/A Tale of Valour – Major Somnath Sharma and the Battle of Badgam - Story.pdf",
+      "bytes": 396499,
+      "subject": "english",
+      "resource": "important-questions",
+      "chapter": "a-tale-of-valour",
+      "target": "directory/class-8/important-questions/english/a-tale-of-valour.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026; transcribed from rendered page images."
+    },
+    {
+      "src": "Study Material/class_8/english/Question Answers/To my grandson.pdf",
+      "bytes": 297795,
+      "subject": "english",
+      "resource": "important-questions",
+      "chapter": "to-my-grandson",
+      "target": "directory/class-8/important-questions/english/to-my-grandson.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026; transcribed from rendered page images."
+    },
+    {
+      "src": "Study Material/class_8/english/Summary/A tale of Valour - Major Somnath Sharma and the battle of badgam - story.pdf",
+      "bytes": 333602,
+      "subject": "english",
+      "resource": "notes",
+      "chapter": "a-tale-of-valour",
+      "target": "directory/class-8/notes/english/a-tale-of-valour.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026; transcribed from rendered page images."
+    },
+    {
+      "src": "Study Material/class_8/english/Summary/To my grandson.pdf",
+      "bytes": 329325,
+      "subject": "english",
+      "resource": "notes",
+      "chapter": "to-my-grandson",
+      "target": "directory/class-8/notes/english/to-my-grandson.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026; transcribed from rendered page images."
+    },
+    {
+      "src": "Study Material/class_8/english/Poem Explainations/Harvest Hymn.pdf",
+      "bytes": 154339,
+      "subject": "english",
+      "resource": "poem-explanations",
+      "chapter": "harvest-hymn",
+      "target": "directory/class-8/poem-explanations/english/harvest-hymn.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026; transcribed from rendered page images per english-material-formatting.md."
+    },
+    {
+      "src": "Study Material/class_8/english/Poem Explainations/Magnifying glass.pdf",
+      "bytes": 149702,
+      "subject": "english",
+      "resource": "poem-explanations",
+      "chapter": "magnifying-glass",
+      "target": "directory/class-8/poem-explanations/english/magnifying-glass.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026; transcribed from rendered page images per english-material-formatting.md."
+    },
+    {
+      "src": "Study Material/class_8/english/Poem Explainations/Somebody's Mother.pdf",
+      "bytes": 84442,
+      "subject": "english",
+      "resource": "poem-explanations",
+      "chapter": "somebodys-mother",
+      "target": "directory/class-8/poem-explanations/english/somebodys-mother.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026; transcribed from rendered page images per english-material-formatting.md."
+    },
+    {
+      "src": "Study Material/class_8/english/Poem Explainations/The magic brush of dream.pdf",
+      "bytes": 186140,
+      "subject": "english",
+      "resource": "poem-explanations",
+      "chapter": "the-magic-brush-of-dreams",
+      "target": "directory/class-8/poem-explanations/english/the-magic-brush-of-dreams.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026; transcribed from rendered page images per english-material-formatting.md."
+    },
+    {
+      "src": "Study Material/class_8/english/Poem Explainations/Wit and Wisdom.pdf",
+      "bytes": 79160,
+      "subject": "english",
+      "resource": "poem-explanations",
+      "chapter": "wit-and-wisdom-poem",
+      "target": "directory/class-8/poem-explanations/english/wit-and-wisdom-poem.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026; transcribed from rendered page images per english-material-formatting.md."
+    },
+    {
+      "src": "Study Material/class_8/english/Question Answers/Feathered Friend.pdf",
+      "bytes": 180944,
+      "subject": "english",
+      "resource": "important-questions",
+      "chapter": "feathered-friend",
+      "target": "directory/class-8/important-questions/english/feathered-friend.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026; transcribed from rendered page images per english-material-formatting.md."
+    },
+    {
+      "src": "Study Material/class_8/english/Question Answers/Harvest Hymn.pdf",
+      "bytes": 145385,
+      "subject": "english",
+      "resource": "important-questions",
+      "chapter": "harvest-hymn",
+      "target": "directory/class-8/important-questions/english/harvest-hymn.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026; transcribed from rendered page images per english-material-formatting.md."
+    },
+    {
+      "src": "Study Material/class_8/english/Question Answers/Magnifying glass.pdf",
+      "bytes": 142968,
+      "subject": "english",
+      "resource": "important-questions",
+      "chapter": "magnifying-glass",
+      "target": "directory/class-8/important-questions/english/magnifying-glass.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026; transcribed from rendered page images per english-material-formatting.md."
+    },
+    {
+      "src": "Study Material/class_8/english/Question Answers/Somebody's Mother.pdf",
+      "bytes": 351828,
+      "subject": "english",
+      "resource": "important-questions",
+      "chapter": "somebodys-mother",
+      "target": "directory/class-8/important-questions/english/somebodys-mother.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026; transcribed from rendered page images per english-material-formatting.md."
+    },
+    {
+      "src": "Study Material/class_8/english/Question Answers/Spectacular wonders.pdf",
+      "bytes": 315358,
+      "subject": "english",
+      "resource": "important-questions",
+      "chapter": "spectacular-wonders",
+      "target": "directory/class-8/important-questions/english/spectacular-wonders.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026; transcribed from rendered page images per english-material-formatting.md."
+    },
+    {
+      "src": "Study Material/class_8/english/Question Answers/The beam of light that lit the path for women in indian science.pdf",
+      "bytes": 155482,
+      "subject": "english",
+      "resource": "important-questions",
+      "chapter": "the-beam-of-light-that-lit-the-path-for-women-in-indian-science",
+      "target": "directory/class-8/important-questions/english/the-beam-of-light-that-lit-the-path-for-women-in-indian-science.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026; transcribed from rendered page images per english-material-formatting.md."
+    },
+    {
+      "src": "Study Material/class_8/english/Question Answers/The case of the fifth world.pdf",
+      "bytes": 294408,
+      "subject": "english",
+      "resource": "important-questions",
+      "chapter": "the-case-of-the-fifth-world",
+      "target": "directory/class-8/important-questions/english/the-case-of-the-fifth-world.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026; transcribed from rendered page images per english-material-formatting.md."
+    },
+    {
+      "src": "Study Material/class_8/english/Question Answers/The Cherry Tree.pdf",
+      "bytes": 165353,
+      "subject": "english",
+      "resource": "important-questions",
+      "chapter": "the-cherry-tree",
+      "target": "directory/class-8/important-questions/english/the-cherry-tree.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026; transcribed from rendered page images per english-material-formatting.md."
+    },
+    {
+      "src": "Study Material/class_8/english/Question Answers/The magic brush of dream.pdf",
+      "bytes": 296955,
+      "subject": "english",
+      "resource": "important-questions",
+      "chapter": "the-magic-brush-of-dreams",
+      "target": "directory/class-8/important-questions/english/the-magic-brush-of-dreams.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026; transcribed from rendered page images per english-material-formatting.md."
+    },
+    {
+      "src": "Study Material/class_8/english/Question Answers/Waiting for the rain.pdf",
+      "bytes": 151258,
+      "subject": "english",
+      "resource": "important-questions",
+      "chapter": "waiting-for-the-rain",
+      "target": "directory/class-8/important-questions/english/waiting-for-the-rain.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026; transcribed from rendered page images per english-material-formatting.md."
+    },
+    {
+      "src": "Study Material/class_8/english/Question Answers/Wit and wisdom - drama.pdf",
+      "bytes": 358518,
+      "subject": "english",
+      "resource": "important-questions",
+      "chapter": "wit-and-wisdom-drama",
+      "target": "directory/class-8/important-questions/english/wit-and-wisdom-drama.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026; transcribed from rendered page images per english-material-formatting.md."
+    },
+    {
+      "src": "Study Material/class_8/english/Question Answers/wit and wisdom - poem.pdf",
+      "bytes": 342038,
+      "subject": "english",
+      "resource": "important-questions",
+      "chapter": "wit-and-wisdom-poem",
+      "target": "directory/class-8/important-questions/english/wit-and-wisdom-poem.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026; transcribed from rendered page images per english-material-formatting.md."
+    },
+    {
+      "src": "Study Material/class_8/english/Summary/Feathered friend.pdf",
+      "bytes": 98844,
+      "subject": "english",
+      "resource": "notes",
+      "chapter": "feathered-friend",
+      "target": "directory/class-8/notes/english/feathered-friend.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026; transcribed from rendered page images per english-material-formatting.md."
+    },
+    {
+      "src": "Study Material/class_8/english/Summary/Spectacular wonders.pdf",
+      "bytes": 216563,
+      "subject": "english",
+      "resource": "notes",
+      "chapter": "spectacular-wonders",
+      "target": "directory/class-8/notes/english/spectacular-wonders.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026; transcribed from rendered page images per english-material-formatting.md."
+    },
+    {
+      "src": "Study Material/class_8/english/Summary/The Beam of Light That Lit the Path for Women in Indian Science.pdf",
+      "bytes": 104015,
+      "subject": "english",
+      "resource": "notes",
+      "chapter": "the-beam-of-light-that-lit-the-path-for-women-in-indian-science",
+      "target": "directory/class-8/notes/english/the-beam-of-light-that-lit-the-path-for-women-in-indian-science.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026; transcribed from rendered page images per english-material-formatting.md."
+    },
+    {
+      "src": "Study Material/class_8/english/Summary/The case of the fifth world.pdf",
+      "bytes": 305048,
+      "subject": "english",
+      "resource": "notes",
+      "chapter": "the-case-of-the-fifth-world",
+      "target": "directory/class-8/notes/english/the-case-of-the-fifth-world.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026; transcribed from rendered page images per english-material-formatting.md."
+    },
+    {
+      "src": "Study Material/class_8/english/Summary/The Cherry Tree.pdf",
+      "bytes": 109338,
+      "subject": "english",
+      "resource": "notes",
+      "chapter": "the-cherry-tree",
+      "target": "directory/class-8/notes/english/the-cherry-tree.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026; transcribed from rendered page images per english-material-formatting.md."
+    },
+    {
+      "src": "Study Material/class_8/english/Summary/Waiting for the rain.pdf",
+      "bytes": 96820,
+      "subject": "english",
+      "resource": "notes",
+      "chapter": "waiting-for-the-rain",
+      "target": "directory/class-8/notes/english/waiting-for-the-rain.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026; transcribed from rendered page images per english-material-formatting.md."
+    },
+    {
+      "src": "Study Material/class_8/english/Question Answers/The with that won hearts - question and answers.pdf",
+      "bytes": 308392,
+      "subject": "english",
+      "resource": "important-questions",
+      "chapter": "the-wit-that-won-hearts",
+      "target": "directory/class-8/important-questions/english/the-wit-that-won-hearts.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026. Source filename typo with for wit; content header correct."
+    },
+    {
+      "src": "Study Material/class_8/english/Summary/1. The wit that won hearts.pdf",
+      "bytes": 239520,
+      "subject": "english",
+      "resource": "notes",
+      "chapter": "the-wit-that-won-hearts",
+      "target": "directory/class-8/notes/english/the-wit-that-won-hearts.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026. Source header says CLASS-X (should be VIII)."
+    },
+    {
+      "src": "Study Material/class_8/english/Summary/The wit that won hearts - Drama.pdf",
+      "bytes": 303934,
+      "subject": "english",
+      "resource": "notes",
+      "chapter": "wit-and-wisdom-drama",
+      "target": "directory/class-8/notes/english/wit-and-wisdom-drama.mdx",
+      "status": "converted-verified",
+      "verified": true,
+      "notes": "Class 8 English conversion Dec 2026. Drama of Unit 1; separate registry chapter."
     }
   ]
 }

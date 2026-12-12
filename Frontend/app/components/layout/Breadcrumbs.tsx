@@ -9,8 +9,8 @@ export default function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(items)} />
-      <nav aria-label="Breadcrumb">
-        <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+      <nav aria-label="Breadcrumb" className="mb-8 md:mb-10">
+        <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px]">
           {items.map((item, i) => {
             const last = i === items.length - 1;
             return (
@@ -23,7 +23,7 @@ export default function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
                 {item.href && !last ? (
                   <Link
                     href={item.href}
-                    className="font-medium text-text-secondary underline-offset-4 hover:text-text-primary hover:underline"
+                    className="font-normal text-text-muted underline-offset-4 hover:text-text-secondary hover:underline"
                   >
                     {item.label}
                   </Link>
@@ -32,8 +32,8 @@ export default function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
                     aria-current={last ? "page" : undefined}
                     className={
                       last
-                        ? "font-semibold text-text-primary"
-                        : "text-text-secondary"
+                        ? "font-medium text-text-secondary"
+                        : "text-text-muted"
                     }
                   >
                     {item.label}

@@ -51,8 +51,8 @@ export default function StudyCourseNav({
               aria-current={item.active ? "page" : undefined}
               className={`group flex items-start gap-2.5 rounded-md px-3 py-2 text-sm transition-colors ${
                 item.active
-                  ? "border-l-2 border-accent bg-surface-muted font-semibold text-text-primary"
-                  : "border-l-2 border-transparent font-medium text-text-secondary hover:bg-surface-muted hover:text-text-primary"
+                  ? "bg-surface-muted font-semibold text-text-primary"
+                  : "font-normal text-text-muted hover:bg-surface-muted hover:text-text-primary"
               }`}
             >
               {item.number !== undefined && (
@@ -67,7 +67,7 @@ export default function StudyCourseNav({
                   Ch {item.number}
                 </span>
               )}
-              <span className="min-w-0 flex-1 leading-snug">
+              <span className="min-w-0 flex-1 truncate leading-snug">
                 {item.title}
               </span>
             </Link>

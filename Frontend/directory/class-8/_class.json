@@ -144,13 +144,97 @@
       "name": "English",
       "tagline": "Honeydew, It So Happened and grammar.",
       "description": "Class 8 English resources — Honeydew prose and poetry with grammar and writing practice.",
-      "status": "draft",
+      "status": "published",
       "chapters": [
         {
-          "slug": "the-best-christmas-present",
-          "title": "The Best Christmas Present in the World",
+          "slug": "the-wit-that-won-hearts",
+          "title": "The Wit That Won Hearts",
           "number": 1,
-          "status": "draft"
+          "status": "published"
+        },
+        {
+          "slug": "wit-and-wisdom-drama",
+          "title": "Wit and Wisdom Drama",
+          "number": 2,
+          "status": "published"
+        },
+        {
+          "slug": "wit-and-wisdom-poem",
+          "title": "Wit and Wisdom Poem",
+          "number": 3,
+          "status": "published"
+        },
+        {
+          "slug": "a-tale-of-valour",
+          "title": "A Tale of Valour",
+          "number": 4,
+          "status": "published"
+        },
+        {
+          "slug": "somebodys-mother",
+          "title": "Somebody's Mother",
+          "number": 5,
+          "status": "published"
+        },
+        {
+          "slug": "to-my-grandson",
+          "title": "To My Grandson",
+          "number": 6,
+          "status": "published"
+        },
+        {
+          "slug": "the-case-of-the-fifth-world",
+          "title": "The Case of the Fifth World",
+          "number": 7,
+          "status": "published"
+        },
+        {
+          "slug": "the-magic-brush-of-dreams",
+          "title": "The Magic Brush of Dreams",
+          "number": 8,
+          "status": "published"
+        },
+        {
+          "slug": "spectacular-wonders",
+          "title": "Spectacular Wonders",
+          "number": 9,
+          "status": "published"
+        },
+        {
+          "slug": "the-cherry-tree",
+          "title": "The Cherry Tree",
+          "number": 10,
+          "status": "published"
+        },
+        {
+          "slug": "harvest-hymn",
+          "title": "Harvest Hymn",
+          "number": 11,
+          "status": "published"
+        },
+        {
+          "slug": "waiting-for-the-rain",
+          "title": "Waiting for the Rain",
+          "number": 12,
+          "status": "published"
+        },
+        {
+          "slug": "the-beam-of-light-that-lit-the-path-for-women-in-indian-science",
+          "title": "The Beam of Light That Lit the Path for Women in Indian Science",
+          "number": 13,
+          "status": "published"
+        },
+        {
+          "slug": "feathered-friend",
+          "title": "Feathered Friend",
+          "number": 14,
+          "status": "published"
+        },
+        {
+          "slug": "magnifying-glass",
+          "title": "Magnifying Glass",
+          "number": 15,
+          "status": "published"
         }
       ]
     },

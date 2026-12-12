@@ -10,8 +10,6 @@ import MoreMenu from "./MoreMenu";
 import { CloseIcon, MenuIcon, PhoneIcon } from "./icons";
 import { CONTACT, LOGIN_HREF, MORE_MENU, SIGNUP_HREF } from "./navbar-data";
 import { ActiveBar, useIsActivePath } from "./useActivePath";
-import { useHideOnScroll } from "./useHideOnScroll";
-import { isStudyRoute } from "@/lib/study-routes";
 
 type OpenMenu = "study" | "more" | null;
 
@@ -56,18 +54,8 @@ export default function Navbar() {
   const isMore = MORE_MENU.some((group) =>
     group.links.some((link) => isActivePath(link.href)),
   );
-  // Auto-hide on study material pages: hide while scrolling down,
-  // show again on scroll up. Never hide while a menu is open.
-  const studying = isStudyRoute(pathname);
-  const hideOnScroll = useHideOnScroll(!studying);
-  const hideNavbar =
-    studying && hideOnScroll && !mobileOpen && openMenu === null;
-
-  // Tell the scroll chrome (progress bar) when the navbar is hidden so
-  // it can dock to the top of the viewport.
-  useEffect(() => {
-    document.documentElement.dataset.navbarHidden = hideNavbar ? "1" : "";
-  }, [hideNavbar]);
+  // The navbar always stays visible while scrolling (home-page
+  // behaviour everywhere) — no auto-hide on study pages.
 
   // Frosted at the very top, solid once content scrolls underneath.
   useEffect(() => {
@@ -122,7 +110,7 @@ export default function Navbar() {
     <>
       <header
         ref={navRef}
-        className={`fixed inset-x-0 top-0 z-50 border-b border-border backdrop-blur-xl backdrop-saturate-150 transition-[transform,background-color,border-color,box-shadow] duration-300 motion-reduce:transition-none ${hideNavbar ? "-translate-y-full motion-reduce:translate-y-0" : ""} ${scrolled
+        className={`fixed inset-x-0 top-0 z-50 border-b border-border backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow] duration-300 motion-reduce:transition-none ${scrolled
           ? "bg-surface/85 shadow-[0_8px_24px_rgba(20,33,61,0.08)]"
           : "bg-surface/70"
           }`}

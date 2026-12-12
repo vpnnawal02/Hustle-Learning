@@ -282,20 +282,12 @@ async function ChapterPageContent({
 
       <StudyShell sidebar={sidebar} toc={toc}>
         <article className="min-w-0 max-w-[1080px]">
-          <p className="text-sm leading-[1.6] text-text-secondary">
-            {cls.label} · {subject.name} · {cat.title}
-            {chapterMeta ? ` · Chapter ${chapterMeta.number}` : ""}
-          </p>
           <PageTitle className="mt-2 max-w-[26ch]">
             {item.title}
           </PageTitle>
-          {isWorksheetHub ? (
+          {isWorksheetHub && (
             <p className="mt-3 max-w-[68ch] text-base leading-[1.6] text-text-secondary">
               {item.description}
-            </p>
-          ) : (
-            <p className="mt-3 text-sm text-text-muted">
-              Last updated {item.updatedAt}
             </p>
           )}
 
@@ -314,7 +306,7 @@ async function ChapterPageContent({
                     ) : (
                       <Link
                         href={tab.href}
-                        className="inline-flex h-10 items-center rounded border border-border bg-surface px-4 text-sm font-medium text-text-secondary transition-colors hover:border-accent hover:text-text-primary"
+                        className="inline-flex h-10 items-center rounded border border-brand-amber/50 bg-brand-amber/5 px-4 text-sm font-semibold text-text-primary transition-colors hover:bg-brand-amber/15"
                       >
                         {tab.label}
                       </Link>
@@ -366,6 +358,11 @@ async function ChapterPageContent({
             <Faq faqs={item.faqs ?? []} structured={(item.faqs ?? []).length > 0} plain wide />
           )}
           <PrevNextNav prev={prevChapter} next={nextChapter} />
+          {!isWorksheetHub && (
+            <p className="mt-8 text-sm text-text-muted">
+              Last updated {item.updatedAt}
+            </p>
+          )}
         </article>
       </StudyShell>
     </div>

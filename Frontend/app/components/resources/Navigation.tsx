@@ -17,7 +17,7 @@ export function PrevNextNav({
       {prev ? (
         <Link
           href={prev.href}
-          className="rounded-md border border-border bg-surface p-4 transition-colors hover:border-accent"
+          className="rounded-md border border-border bg-surface p-4 transition-colors hover:border-accent hover:bg-brand-amber/5"
         >
           <span className="block text-[13px] font-semibold text-text-muted">
             Previous
@@ -32,7 +32,7 @@ export function PrevNextNav({
       {next ? (
         <Link
           href={next.href}
-          className="rounded-md border border-border bg-surface p-4 text-right transition-colors hover:border-accent"
+          className="rounded-md border border-border bg-surface p-4 text-right transition-colors hover:border-accent hover:bg-brand-amber/5"
         >
           <span className="block text-[13px] font-semibold text-text-muted">
             Next
