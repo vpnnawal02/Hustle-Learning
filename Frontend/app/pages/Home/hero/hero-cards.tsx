@@ -3,9 +3,9 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { useEffect, useRef } from "react";
-import { Sparkles } from "lucide-react";
-import homeTuitionsImg from "../../../assets/images/home-tuitions.png";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, Info } from "lucide-react";
+import homeTuitionsImg from "../../../assets/images/personal-home-tutor.png";
 import freeResourcesImg from "../../../assets/images/hero-section-images/free-resources.png";
 import liveClassesImg from "../../../assets/images/hero-section-images/live-classes.png";
 import onlineLearningImg from "../../../assets/images/hero-section-images/online-learning.png";
@@ -24,8 +24,10 @@ export interface HeroCard {
   image: StaticImageData;
   imageAlt: string;
   cardClass: string;
-  /** Optional short feature list; `highlight` marks the lead feature. */
-  features?: { label: string; highlight?: boolean }[];
+  /** Visible bottom link label + arrow (affordance only; the whole card is the control). */
+  ctaLabel: string;
+  /** Optional "i" icon text shown in a tooltip at the card's top-right corner on hover. */
+  infoText?: string;
 }
 
 export const HERO_CARDS: HeroCard[] = [
@@ -33,8 +35,9 @@ export const HERO_CARDS: HeroCard[] = [
     id: "free-resources",
     title: "Free Resources",
     description:
-      "Download free notes, worksheets, sample papers and practice materials.",
+      "Find free notes, NCERT solutions, worksheets and sample papers to help you with your studies.",
     ariaLabel: "Explore free resources",
+    ctaLabel: "Explore resources",
     action: { type: "link", href: "/resources" },
     image: freeResourcesImg,
     imageAlt: "Folder with downloadable PDF notes and practice worksheets",
@@ -44,8 +47,9 @@ export const HERO_CARDS: HeroCard[] = [
     id: "live-classes",
     title: "Live Online Classes",
     description:
-      "Attend interactive classes, clear your doubts and learn from expert teachers.",
+      "Join online classes, understand difficult topics and get your doubts cleared by teachers.",
     ariaLabel: "Join live online classes",
+    ctaLabel: "Join live classes",
     action: { type: "link", href: "/courses" },
     image: liveClassesImg,
     imageAlt: "Teacher taking a live online class on a laptop",
@@ -53,29 +57,24 @@ export const HERO_CARDS: HeroCard[] = [
   },
   {
     id: "subscription",
-    title: (
-      <>
-        Subscription{" "}
-        <span className="inline-block rounded-md bg-amber-400 px-1.5 py-px align-middle">
-          ₹99
-        </span>
-      </>
-    ),
+    title: "Subscription",
     description:
-      "Study resources, Weekly tests and everything you need to study.",
+      "Get extra questions, weekly assignments, test reports and Drill Mode to practise what you learn.",
     ariaLabel: "Subscribe to Hustle Learning",
-    action: { type: "link", href: "/subscribe" },
+    ctaLabel: "Subscribe now",
+    infoText: "Plans from ₹99/month",
+    action: { type: "link", href: "/subscription" },
     image: onlineLearningImg,
     imageAlt: "Tablet with recorded lessons stacked on study books",
     cardClass: "bg-[#FBF3E1]",
-    features: [{ label: "Drill Mode", highlight: true }],
   },
   {
     id: "home-tuitions",
     title: "Home Tuitions",
     description:
-      "Find verified home tutors in Delhi for one-on-one learning at your pace.",
+      "Find a home tutor in Delhi for one-to-one classes and personal attention.",
     ariaLabel: "Explore home tuitions in Delhi",
+    ctaLabel: "Find a tutor",
     action: { type: "link", href: "/home-tuitions" },
     image: homeTuitionsImg,
     imageAlt: "Home tutor teaching a student one-to-one",
@@ -98,7 +97,7 @@ export function HeroCardItem({
 }: HeroCardItemProps) {
   // The whole card is the control on every breakpoint. The text-style cue
   // below (label + arrow) is a visual affordance only — never a nested link.
-  const cardClass = `group relative block h-full w-full shrink-0 cursor-pointer overflow-hidden rounded-md border border-black/5 p-4 text-left shadow-[0_18px_40px_-24px_rgba(20,33,61,0.25)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_56px_-20px_rgba(20,33,61,0.4)] active:scale-[0.99] sm:p-5 ${card.cardClass} ${className}`;
+  const cardClass = `group relative block aspect-square w-full shrink-0 cursor-pointer overflow-hidden rounded-md border border-black/5 p-4 text-left shadow-[0_18px_40px_-24px_rgba(20,33,61,0.25)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_56px_-20px_rgba(20,33,61,0.4)] active:scale-[0.99] sm:p-5 ${card.cardClass} ${className}`;
   const content = (
     <>
       {/* Decorative graphic: soft glow blob */}
@@ -106,38 +105,25 @@ export function HeroCardItem({
         aria-hidden="true"
         className="pointer-events-none absolute -top-12 -right-12 h-44 w-44 rounded-full bg-white/50 blur-2xl transition-transform duration-500 group-hover:scale-125"
       />
-      <span className="relative flex h-full items-center gap-3">
-        <span className="flex h-full min-w-0 flex-1 flex-col items-start">
-          <span className="block text-xl leading-tight font-extrabold tracking-tight text-[#141B2D] xl:text-[22px]">
-            {card.title}
-          </span>
-          {card.features && (
-            <ul className="mt-2 flex flex-wrap gap-1.5">
-              {card.features.map((feature) =>
-                feature.highlight ? (
-                  <li
-                    key={feature.label}
-                    className="inline-flex items-center gap-1 rounded-md bg-brand-navy px-2.5 py-1 text-[11px] leading-tight font-extrabold text-brand-white"
-                  >
-                    <Sparkles size={12} aria-hidden="true" className="shrink-0" />
-                    {feature.label}
-                  </li>
-                ) : (
-                  <li
-                    key={feature.label}
-                    className="hidden items-center rounded-full border border-black/5 bg-white/70 px-2 py-0.5 text-[11px] leading-tight font-semibold text-[#4A5568] sm:inline-flex"
-                  >
-                    {feature.label}
-                  </li>
-                ),
-              )}
-            </ul>
-          )}
-          <span className="mt-1.5 block text-sm leading-snug text-[#4A5568] xl:text-[15px]">
-            {card.description}
+      {card.infoText && (
+        <span
+          className="group/info absolute top-3 right-3 z-10 cursor-help"
+          tabIndex={0}
+          role="img"
+          aria-label={card.infoText}
+        >
+          <Info size={17} aria-hidden="true" className="text-[#46536A]" />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-full right-0 mt-1.5 w-max max-w-[170px] rounded-md bg-[#14213D] px-2.5 py-1.5 text-xs leading-snug font-semibold whitespace-nowrap text-white opacity-0 shadow-lg transition-opacity duration-200 group-hover/info:opacity-100 group-focus-within/info:opacity-100"
+          >
+            {card.infoText}
           </span>
         </span>
-        <span className="relative block h-28 w-[38%] shrink-0 sm:h-32 sm:w-[40%] md:w-[42%] xl:h-full">
+      )}
+      <span className="relative flex h-full flex-col items-center text-center">
+        {/* Illustration, centred on top */}
+        <span className="relative block min-h-16 w-full max-w-[170px] shrink-0 flex-1 md:max-w-[120px] xl:max-w-[170px]">
           <Image
             src={card.image}
             alt={card.imageAlt}
@@ -146,6 +132,23 @@ export function HeroCardItem({
             priority={priority}
             loading={priority ? undefined : "lazy"}
             className="object-contain drop-shadow-xl transition-transform duration-500 group-hover:scale-[1.07] group-hover:-rotate-1"
+          />
+        </span>
+        {/* Title */}
+        <span className="mt-4 block w-full text-xl leading-tight font-extrabold tracking-tight text-[#141B2D] xl:text-[22px]">
+          {card.title}
+        </span>
+        {/* Description */}
+        <span className="mt-2 block w-full text-sm leading-snug text-[#4A5568] xl:text-[15px]">
+          {card.description}
+        </span>
+        {/* Bottom link cue, anchored to the card foot so CTAs line up across the row */}
+        <span className="mt-auto inline-flex items-center gap-1 pt-5 text-xs font-medium text-text-muted">
+          {card.ctaLabel}
+          <ArrowRight
+            size={13}
+            aria-hidden="true"
+            className="shrink-0 transition-transform duration-300 group-hover:translate-x-1"
           />
         </span>
       </span>
@@ -175,6 +178,7 @@ export function HeroCardItem({
 /**
  * Mobile rail: one card visible, auto-advances one card every ~3s,
  * pausing while hovered/touched or when the enquiry popup is open.
+ * Dot indicators below track the visible card and jump to it on tap.
  */
 export function MobileCardRail({
   onEnquire,
@@ -186,6 +190,38 @@ export function MobileCardRail({
   const trackRef = useRef<HTMLDivElement>(null);
   const pausedRef = useRef(paused);
   const hoveringRef = useRef(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  function cardStep(el: HTMLElement): number {
+    const card = el.querySelector<HTMLElement>("[data-rail-card]");
+    if (!card) return 0;
+    return (
+      card.offsetWidth + parseFloat(getComputedStyle(el).columnGap || "16")
+    );
+  }
+
+  function handleScroll() {
+    const el = trackRef.current;
+    if (!el) return;
+    const step = cardStep(el);
+    if (step === 0) return;
+    const index = Math.min(
+      HERO_CARDS.length - 1,
+      Math.max(0, Math.round(el.scrollLeft / step)),
+    );
+    setActiveIndex((prev) => (prev === index ? prev : index));
+  }
+
+  function scrollToCard(index: number) {
+    const el = trackRef.current;
+    if (!el) return;
+    const step = cardStep(el);
+    el.scrollTo({
+      left: Math.min(index * step, el.scrollWidth - el.clientWidth),
+      behavior: "smooth",
+    });
+    setActiveIndex(index);
+  }
 
   useEffect(() => {
     pausedRef.current = paused;
@@ -218,29 +254,55 @@ export function MobileCardRail({
   }, []);
 
   return (
-    <div
-      ref={trackRef}
-      onMouseEnter={() => (hoveringRef.current = true)}
-      onMouseLeave={() => (hoveringRef.current = false)}
-      onTouchStart={() => (hoveringRef.current = true)}
-      onTouchEnd={() => {
-        window.setTimeout(() => (hoveringRef.current = false), 4000);
-      }}
-      className="no-scrollbar flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto pb-1 lg:hidden"
-    >
-      {HERO_CARDS.map((c, i) => (
-        <span
-          key={c.id}
-          data-rail-card
-          className="block w-[270px] shrink-0 snap-start sm:w-[320px]"
-        >
-          <HeroCardItem
-            card={c}
-            onEnquire={onEnquire}
-            priority={i === 0}
-          />
-        </span>
-      ))}
-    </div>
+    <>
+      <div
+        ref={trackRef}
+        onScroll={handleScroll}
+        onMouseEnter={() => (hoveringRef.current = true)}
+        onMouseLeave={() => (hoveringRef.current = false)}
+        onTouchStart={() => (hoveringRef.current = true)}
+        onTouchEnd={() => {
+          window.setTimeout(() => (hoveringRef.current = false), 4000);
+        }}
+        className="no-scrollbar flex snap-x snap-mandatory items-stretch gap-6 overflow-x-auto pb-1 xl:hidden"
+      >
+        {HERO_CARDS.map((c, i) => (
+          <span
+            key={c.id}
+            data-rail-card
+            className="block w-[270px] shrink-0 snap-start sm:w-[320px] lg:w-[280px]"
+          >
+            <HeroCardItem
+              card={c}
+              onEnquire={onEnquire}
+              priority={i === 0}
+            />
+          </span>
+        ))}
+      </div>
+
+      {/* Dot indicators: active dot stretches into a pill; tapping jumps to that card */}
+      <div className="mt-2 flex items-center justify-center gap-1">
+        {HERO_CARDS.map((c, i) => (
+          <button
+            key={c.id}
+            type="button"
+            onClick={() => scrollToCard(i)}
+            aria-label={`Show card ${i + 1} of ${HERO_CARDS.length}`}
+            aria-current={i === activeIndex ? "true" : undefined}
+            className="flex h-5 items-center justify-center px-0.5"
+          >
+            <span
+              aria-hidden="true"
+              className={`block h-1.5 rounded-full transition-all duration-300 ${
+                i === activeIndex
+                  ? "w-4 bg-text-primary"
+                  : "w-1.5 bg-border-strong"
+              }`}
+            />
+          </button>
+        ))}
+      </div>
+    </>
   );
 }

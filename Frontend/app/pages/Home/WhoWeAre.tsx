@@ -114,7 +114,7 @@ const STATS = [
  */
 /**
  * Pillar benefits must map to things that exist today: free library items
- * to real resource types; subscription bullets to /subscribe; batch
+ * to real resource types; subscription bullets to /subscription; batch
  * bullets to /courses. No ad-free, tracking, Drill Mode, or
  * competitive-level promises.
  */
@@ -131,7 +131,7 @@ const PILLARS = [  {
     icon: TargetIcon,
     subheading: "Take your preparation further.",
     text: "Extended question banks with solved examples, exam-focused explanations, daily practice problems and weekly tests.",
-    cta: { label: "View Plans", href: "/subscribe" },
+    cta: { label: "View Plans", href: "/subscription" },
     featured: false,
   },
   {

@@ -388,7 +388,7 @@ export default function NewsExplorer() {
                 resources that match each story.
               </p>
               <Link
-                href="/subscribe"
+                href="/subscription"
                 className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-md bg-accent px-5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-pressed"
               >
                 Subscribe for updates

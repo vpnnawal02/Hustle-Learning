@@ -5,6 +5,16 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: "security",
   },
+  // TEMPORARY pre-launch gate: keep every HTML page out of search indexes
+  // until the real domain is connected. X-Robots-Tag cannot be overridden
+  // by page metadata (a layout robots tag could). Delete this whole block
+  // at launch; robots.ts stays open so crawlers can see the removal.
+  headers: async () => [
+    {
+      source: "/:path*",
+      headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+    },
+  ],
   images: {
     // Cloudflare Workers has no built-in Next image optimizer (that needs
     // the paid Images binding); serve originals so <Image> keeps working.

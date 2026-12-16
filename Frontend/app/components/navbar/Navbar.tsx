@@ -39,9 +39,8 @@ export default function Navbar() {
   // a menu is open or near the top of the page.
   const isActivePath = useIsActivePath();
   const pathname = usePathname() ?? "/";
-  const isHome = isActivePath("/");
   const isCourses = isActivePath("/courses");
-  const isDrillMode = isActivePath("/drill-mode");
+  const isHomeTuitions = isActivePath("/home-tuitions");
   const isPricing = isActivePath("/pricing");
   // Study section covers the whole resource platform: hub, class pages,
   // subject/resource/chapter pages, and the JEE/NEET tracks.
@@ -123,15 +122,6 @@ export default function Navbar() {
             aria-label="Primary"
             className="hidden min-w-0 flex-1 items-center justify-center gap-1 min-[1200px]:flex min-[1280px]:gap-2"
           >
-            <Link
-              href="/"
-              aria-current={isHome ? "page" : undefined}
-              className={`relative flex h-10 shrink-0 items-center rounded px-2.5 text-sm font-medium transition-colors hover:bg-surface-muted hover:text-text-primary active:bg-surface-subtle ${isHome ? "text-text-primary" : "text-text-secondary"
-                }`}
-            >
-              Home
-              {isHome && <ActiveBar />}
-            </Link>
             <StudyMaterialMenu
               open={openMenu === "study"}
               onOpen={() => setOpenMenu("study")}
@@ -149,13 +139,13 @@ export default function Navbar() {
               {isCourses && <ActiveBar />}
             </Link>
             <Link
-              href="/drill-mode"
-              aria-current={isDrillMode ? "page" : undefined}
-              className={`relative flex h-10 shrink-0 items-center rounded px-2.5 text-sm font-medium transition-colors hover:bg-surface-muted hover:text-text-primary active:bg-surface-subtle ${isDrillMode ? "text-text-primary" : "text-text-secondary"
+              href="/home-tuitions"
+              aria-current={isHomeTuitions ? "page" : undefined}
+              className={`relative flex h-10 shrink-0 items-center rounded px-2.5 text-sm font-medium whitespace-nowrap transition-colors hover:bg-surface-muted hover:text-text-primary active:bg-surface-subtle ${isHomeTuitions ? "text-text-primary" : "text-text-secondary"
                 }`}
             >
-              Drill Mode
-              {isDrillMode && <ActiveBar />}
+              Home Tuitions
+              {isHomeTuitions && <ActiveBar />}
             </Link>
             <Link
               href="/pricing"

@@ -10,12 +10,6 @@ import navigation from "@/data/navigation.json";
 export interface NavLink {
   label: string;
   href: string;
-  /**
-   * Optional visual treatment. `"accent"` renders the link as a
-   * highlighted button (e.g. "Join as a Tutor" — an action for tutors,
-   * distinct from the student-facing links around it).
-   */
-  variant?: "accent";
 }
 
 export interface MegaMenuClass {
@@ -68,9 +62,8 @@ export interface MegaMenu {
 export const MEGA_MENU = navigation as MegaMenu;
 
 export const PRIMARY_LINKS: NavLink[] = [
-  { label: "Home", href: "/" },
   { label: "Courses", href: "/courses" },
-  { label: "Drill Mode", href: "/drill-mode" },
+  { label: "Home Tuitions", href: "/home-tuitions" },
   { label: "Pricing", href: "/pricing" },
 ];
 
@@ -87,6 +80,7 @@ export const MORE_MENU: MoreMenuGroup[] = [
   {
     heading: "Courses & Practice",
     links: [
+      { label: "Drill Mode", href: "/drill-mode" },
       { label: "Class 6 Courses", href: "/courses/class-6" },
       { label: "Class 7 Courses", href: "/courses/class-7" },
       { label: "Class 8 Courses", href: "/courses/class-8" },
@@ -99,20 +93,15 @@ export const MORE_MENU: MoreMenuGroup[] = [
   {
     heading: "Tutoring",
     links: [
-      { label: "Personal Home Tutor", href: "/home-tuitions" },
       { label: "Personal Online Tutor", href: "/pricing#tutoring" },
       { label: "Hire a Tutor", href: "/hire-a-tutor" },
-      {
-        label: "Join as a Tutor",
-        href: "/join-as-tutor",
-        variant: "accent",
-      },
+      { label: "Join as a Tutor", href: "/join-as-tutor" },
     ],
   },
   {
     heading: "Plans & Account",
     links: [
-      { label: "Subscribe", href: "/subscribe" },
+      { label: "Subscribe", href: "/subscription" },
       { label: "Login", href: "/login" },
     ],
   },

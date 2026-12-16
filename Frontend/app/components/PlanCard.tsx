@@ -45,7 +45,7 @@ export function PlanCard({ plan }: { plan: SubscriptionPlan }) {
         )}
       </ul>
       <Link
-        href="/subscribe"
+        href="/subscription"
         aria-label={`Subscribe to ${plan.name} at ₹${plan.price} per month`}
         className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-md bg-accent px-6 text-sm font-bold text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-pressed"
       >

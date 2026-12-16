@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef } from "react";
 import { MORE_MENU } from "./navbar-data";
+import { SITE_TAGLINE } from "@/lib/site";
 import { ActiveBar, useIsActivePath } from "./useActivePath";
 import { ChevronDown } from "./icons";
 
@@ -119,39 +120,18 @@ export default function MoreMenu({
           role="menu"
           aria-label="More pages"
           onKeyDown={onPanelKeyDown}
-          className="absolute top-[calc(100%+24px)] left-1/2 z-50 max-h-[calc(100dvh-7rem)] w-[560px] max-w-[calc(100vw-2rem)] -translate-x-1/2 overflow-y-auto rounded-xl border border-border bg-surface"
-          style={{ boxShadow: "0 12px 32px rgba(20,33,61,0.12)" }}
+          className="fixed top-20 left-1/2 z-50 max-h-[calc(100dvh-8rem)] w-[min(1060px,calc(100vw-2rem))] -translate-x-1/2 overflow-y-auto rounded-md border border-border bg-surface"
+          style={{ boxShadow: "0 24px 48px rgba(20,33,61,0.12)" }}
         >
-          <div className="grid grid-cols-2 gap-0">
-            {MORE_MENU.map((group, i) => (
-              <div
-                key={group.heading}
-                className={`p-4 ${i % 2 === 1 ? "border-l border-border" : ""} ${i >= 2 ? "border-t border-border" : ""}`}
-              >
-                <p className="text-sm font-bold text-text-primary">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-9 px-6 py-7 sm:px-8 xl:grid-cols-4">
+            {MORE_MENU.map((group) => (
+              <div key={group.heading}>
+                <p className="text-[11px] font-semibold tracking-[0.14em] text-text-muted uppercase">
                   {group.heading}
                 </p>
-                <ul className="mt-2 flex flex-col gap-0.5">
+                <ul className="mt-3.5 flex flex-col gap-2.5">
                   {group.links.map((link) => {
                     const active = isActivePath(link.href);
-                    if (link.variant === "accent") {
-                      return (
-                        <li
-                          key={link.href}
-                          className="mt-1.5 border-t border-border pt-2.5"
-                        >
-                          <Link
-                            href={link.href}
-                            role="menuitem"
-                            aria-current={active ? "page" : undefined}
-                            onClick={() => onClose(false)}
-                            className="flex items-center justify-center rounded-md bg-accent px-3 py-2 text-sm font-bold text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-pressed"
-                          >
-                            {link.label}
-                          </Link>
-                        </li>
-                      );
-                    }
                     return (
                       <li key={link.href}>
                         <Link
@@ -159,9 +139,9 @@ export default function MoreMenu({
                           role="menuitem"
                           aria-current={active ? "page" : undefined}
                           onClick={() => onClose(false)}
-                          className={`flex items-center justify-between rounded-md px-3 py-1.5 text-sm font-semibold transition-colors ${active
-                            ? "bg-accent/15 text-text-primary"
-                            : "text-text-secondary hover:bg-surface-muted/60 hover:text-text-primary"
+                          className={`text-sm font-medium text-text-primary transition-colors hover:text-accent hover:underline hover:decoration-accent hover:underline-offset-4 ${active
+                            ? "font-semibold underline decoration-accent decoration-2 underline-offset-4"
+                            : ""
                             }`}
                         >
                           {link.label}
@@ -172,6 +152,24 @@ export default function MoreMenu({
                 </ul>
               </div>
             ))}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-border px-6 py-4 sm:px-8">
+            <p className="text-sm text-text-secondary">
+              <span className="font-semibold text-text-primary">
+                Hustle Learning
+              </span>
+              {" — "}
+              {SITE_TAGLINE}
+            </p>
+            <Link
+              href="/resources"
+              role="menuitem"
+              onClick={() => onClose(false)}
+              className="text-sm font-semibold text-text-primary transition-colors hover:text-accent hover:underline hover:decoration-accent hover:underline-offset-4"
+            >
+              Explore free resources →
+            </Link>
           </div>
         </div>
       )}

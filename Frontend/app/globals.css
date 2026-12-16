@@ -12,8 +12,8 @@
   --text-muted: #687386;
   --border: #d9dee7;
   --accent: #ffb627;
-  --accent-hover: #f0a200;
-  --accent-pressed: #cf8500;
+  --accent-hover: #ffb627;
+  --accent-pressed: #ffb627;
   --on-accent: #14213d;
   --focus-ring: #14213d;
   /* Discovery page tokens (scoped use; see StudyDiscovery section) */
@@ -61,8 +61,8 @@
   --text-muted: #a6b0c0;
   --border: #2b3950;
   --accent: #ffb627;
-  --accent-hover: #ffc65c;
-  --accent-pressed: #f0a200;
+  --accent-hover: #ffb627;
+  --accent-pressed: #ffb627;
   --on-accent: #14213d;
   --focus-ring: #ffb627;
   /* Discovery tokens, dark mappings */
@@ -230,6 +230,11 @@ h6 {
 html,
 body {
   overflow-x: clip;
+}
+
+/* Buttons show a pointer cursor on hover (disabled buttons excluded). */
+button:not(:disabled) {
+  cursor: pointer;
 }
 
 :focus-visible {
@@ -730,4 +735,20 @@ html {
 }
 :root[data-theme="dark"] .hero-wash {
   background-color: #171231;
+}
+
+/* Homepage hero: faint blueprint grid behind the centred headline,
+   fading out before the card cluster (reference treatment). */
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgb(20 33 61 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(20 33 61 / 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 58%, transparent 96%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 58%, transparent 96%);
+}
+:root[data-theme="dark"] .hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.07) 1px, transparent 1px);
 }

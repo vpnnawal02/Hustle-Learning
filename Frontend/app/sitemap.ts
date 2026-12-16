@@ -44,12 +44,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   push("/tutor-terms-and-conditions", undefined, 0.3);
   push("/courses", undefined, 0.6);
   push("/pricing", undefined, 0.7);
+  push("/subscription", undefined, 0.9);
+  push("/subscription/classes-6-10", undefined, 0.8);
+  push("/subscription/classes-11-12", undefined, 0.8);
+  push("/subscription/jee-neet", undefined, 0.8);
   push("/news", undefined, 0.6);
   for (const article of NEWS_ARTICLES) {
     push(`/news/${article.slug}`, article.dateISO, 0.7);
   }
-  push("/subscribe", undefined, 0.5);
-
   // Resource category hubs (only with published content).
   const categories = await getResourceCategories();
   const classes = await getClasses();

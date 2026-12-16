@@ -12,7 +12,14 @@ interface Props {
   onNavigate: () => void;
 }
 
-/** Plain primary row, e.g. Home / Drill Mode / Pricing */
+/**
+ * Full-screen mobile/tablet menu (minimal list style).
+ *
+ * Plain large primary links (expandables carry a chevron), a divider,
+ * then a small two-column grid of secondary links, and a pinned footer
+ * with the primary action button over a text login link. Content sits
+ * in a centered column (max 640px) so it never stretches on tablets.
+ */
 function PrimaryRow({
   href,
   label,
@@ -32,10 +39,8 @@ function PrimaryRow({
         href={href}
         onClick={onNavigate}
         aria-current={active ? "page" : undefined}
-        className={`flex w-full items-center justify-between px-2 py-3 text-[15px] transition-colors ${
-          active
-            ? "font-semibold text-text-primary"
-            : "font-medium text-text-primary"
+        className={`flex min-h-[52px] w-full items-center px-1 py-3 text-[17px] text-text-primary transition-colors hover:text-accent-700 ${
+          active ? "font-semibold" : "font-medium"
         }`}
       >
         {label}
@@ -44,7 +49,7 @@ function PrimaryRow({
   );
 }
 
-/** Expandable primary row, e.g. Courses / Study Material */
+/** Expandable primary row, e.g. Study Material / Courses */
 function ExpandableRow({
   id,
   title,
@@ -67,15 +72,17 @@ function ExpandableRow({
         aria-expanded={expanded}
         aria-controls={id}
         onClick={onToggle}
-        className="flex w-full items-center justify-between px-2 py-3 text-[15px] font-medium text-text-primary"
+        className="flex min-h-[52px] w-full items-center justify-between px-1 py-3 text-left"
       >
-        {title}
+        <span className="text-[17px] font-medium text-text-primary">
+          {title}
+        </span>
         <ChevronDown
-          className={`h-4 w-4 text-text-muted transition-transform ${expanded ? "rotate-180" : ""}`}
+          className={`h-4 w-4 shrink-0 text-text-muted transition-transform ${expanded ? "rotate-180" : ""}`}
         />
       </button>
       {expanded && (
-        <div id={id} className="flex flex-col gap-0.5 pr-2 pb-3 pl-2">
+        <div id={id} className="pt-1 pr-1 pb-4 pl-3">
           {children}
         </div>
       )}
@@ -85,7 +92,7 @@ function ExpandableRow({
 
 function SubHeading({ children }: { children: React.ReactNode }) {
   return (
-    <p className="px-2 pt-3 text-[11px] font-bold tracking-wider text-text-muted uppercase">
+    <p className="px-2 pt-4 pb-1 text-[11px] font-bold tracking-[0.14em] text-text-muted uppercase">
       {children}
     </p>
   );
@@ -100,36 +107,21 @@ function SubLink({
   onNavigate: () => void;
   children: React.ReactNode;
 }) {
+  const isActivePath = useIsActivePath();
+  const active = isActivePath(href);
   return (
     <Link
       href={href}
       onClick={onNavigate}
-      className="block rounded-lg px-2 py-2 text-sm font-medium text-text-secondary transition-colors hover:bg-surface-muted hover:text-text-primary"
+      aria-current={active ? "page" : undefined}
+      className={`block px-2 py-2.5 text-[15px] transition-colors hover:text-text-primary ${
+        active
+          ? "font-semibold text-text-primary"
+          : "font-medium text-text-secondary"
+      }`}
     >
       {children}
     </Link>
-  );
-}
-
-function SecondaryLink({
-  href,
-  onNavigate,
-  children,
-}: {
-  href: string;
-  onNavigate: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <li>
-      <Link
-        href={href}
-        onClick={onNavigate}
-        className="block py-2 text-sm font-medium text-text-secondary transition-colors hover:text-text-primary"
-      >
-        {children}
-      </Link>
-    </li>
   );
 }
 
@@ -149,6 +141,12 @@ export default function MobileMenu({ open, onNavigate }: Props) {
     MORE_MENU.find((group) => group.heading === "Explore")?.links ?? [];
   const tutoringLinks =
     MORE_MENU.find((group) => group.heading === "Tutoring")?.links ?? [];
+  const plansLinks =
+    MORE_MENU.find((group) => group.heading === "Plans & Account")?.links ??
+    [];
+  // Secondary links (formerly the desktop "More" groups), shown as a
+  // flat two-column grid under the divider, Untitled-UI style.
+  const secondaryLinks = [...tutoringLinks, ...plansLinks, ...exploreLinks];
 
   return (
     <div
@@ -162,150 +160,140 @@ export default function MobileMenu({ open, onNavigate }: Props) {
         paddingTop: "env(safe-area-inset-top)",
       }}
     >
-      {/* Top bar — mirrors the navbar height with logo + close */}
-      <div className="flex h-16 shrink-0 items-center justify-between px-4 md:px-6">
+      {/* Top bar — logo left, plain close right, aligned with the column */}
+      <div className="mx-auto flex h-16 w-full max-w-[640px] shrink-0 items-center justify-between px-5">
         <Logo />
         <button
           type="button"
           onClick={onNavigate}
           aria-label="Close menu"
-          className="inline-flex h-10 w-10 items-center justify-center rounded border border-border bg-surface text-text-primary transition-colors hover:bg-surface-muted"
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-text-primary transition-colors hover:bg-surface-muted"
         >
           <CloseIcon />
         </button>
       </div>
 
-      {/* Scrollable middle: main links stay at the top, secondary
-          links are pushed to the bottom of the screen. */}
-      <nav
-        aria-label="Mobile"
-        className="flex w-full flex-1 flex-col overflow-y-auto px-4 pb-4 md:px-6"
-      >
-        {/* Main links */}
-        <div>
-        <PrimaryRow href="/" label="Home" onNavigate={onNavigate} delay={40} />
-
-        <ExpandableRow
-          id="mobile-courses"
-          title="Courses"
-          expanded={expanded === "courses"}
-          onToggle={() => toggle("courses")}
-          delay={80}
-        >
-          <SubLink href="/courses" onNavigate={onNavigate}>
-            All Courses
-          </SubLink>
-          {coursesLinks.map((link) => (
-            <SubLink
-              key={link.href}
-              href={link.href}
-              onNavigate={onNavigate}
-            >
-              {link.label}
+      {/* Scrollable nav — centered column */}
+      <nav aria-label="Mobile" className="flex-1 overflow-y-auto">
+        <div className="mx-auto w-full max-w-[640px] px-5 py-4">
+          <ExpandableRow
+            id="mobile-study"
+            title="Study Material"
+            expanded={expanded === "study"}
+            onToggle={() => toggle("study")}
+            delay={40}
+          >
+            <SubLink href={school.hubHref} onNavigate={onNavigate}>
+              All Study Material
             </SubLink>
-          ))}
-        </ExpandableRow>
+            <div className="grid gap-x-4 sm:grid-cols-2">
+              <div>
+                <SubHeading>{school.heading} · Classes 6–10</SubHeading>
+                {school.classes.map((c) => (
+                  <SubLink key={c.slug} href={c.href} onNavigate={onNavigate}>
+                    {c.label}
+                  </SubLink>
+                ))}
+              </div>
+              <div>
+                <SubHeading>{resources.heading}</SubHeading>
+                {resources.links.map((link) => (
+                  <SubLink key={link.slug} href={link.href} onNavigate={onNavigate}>
+                    {link.label}
+                  </SubLink>
+                ))}
+              </div>
+              <div>
+                <SubHeading>{exams.heading}</SubHeading>
+                {exams.cards.map((exam) => (
+                  <SubLink key={exam.slug} href={exam.href} onNavigate={onNavigate}>
+                    {exam.label}
+                  </SubLink>
+                ))}
+              </div>
+            </div>
+          </ExpandableRow>
 
-        <ExpandableRow
-          id="mobile-study"
-          title="Study Material"
-          expanded={expanded === "study"}
-          onToggle={() => toggle("study")}
-          delay={120}
-        >
-          <SubLink href={school.hubHref} onNavigate={onNavigate}>
-            All Study Material
-          </SubLink>
-          <SubHeading>{school.heading} · Classes 6–10</SubHeading>
-          {school.classes.map((c) => (
-            <SubLink key={c.slug} href={c.href} onNavigate={onNavigate}>
-              {c.label}
+          <ExpandableRow
+            id="mobile-courses"
+            title="Courses"
+            expanded={expanded === "courses"}
+            onToggle={() => toggle("courses")}
+            delay={80}
+          >
+            <SubLink href="/courses" onNavigate={onNavigate}>
+              All Courses
             </SubLink>
-          ))}
-          <SubHeading>{resources.heading}</SubHeading>
-          {resources.links.map((link) => (
-            <SubLink key={link.slug} href={link.href} onNavigate={onNavigate}>
-              {link.label}
-            </SubLink>
-          ))}
-          <SubHeading>{exams.heading}</SubHeading>
-          {exams.cards.map((exam) => (
-            <SubLink key={exam.slug} href={exam.href} onNavigate={onNavigate}>
-              {exam.label}
-            </SubLink>
-          ))}
-        </ExpandableRow>
-
-        <PrimaryRow
-          href="/drill-mode"
-          label="Drill Mode"
-          onNavigate={onNavigate}
-          delay={160}
-        />
-        <PrimaryRow
-          href="/pricing"
-          label="Pricing"
-          onNavigate={onNavigate}
-          delay={200}
-        />
-        </div>
-
-        {/* Secondary two-column links — pinned to the bottom */}
-        <div
-          className="menu-item-in mt-auto px-2 pt-3"
-          style={{ animationDelay: "240ms" }}
-        >
-          <div className="border-t border-border">
-            <div className="grid grid-cols-2 gap-x-6 py-3">
-            <ul className="flex min-w-0 flex-col">
-              {exploreLinks.map((link) => (
-                <SecondaryLink
+            <div className="grid gap-x-4 sm:grid-cols-2">
+              {coursesLinks.map((link) => (
+                <SubLink
                   key={link.href}
                   href={link.href}
                   onNavigate={onNavigate}
                 >
                   {link.label}
-                </SecondaryLink>
+                </SubLink>
               ))}
-            </ul>
-            <ul className="flex min-w-0 flex-col">
-              {tutoringLinks.map((link) => (
-                <SecondaryLink
-                  key={link.href}
+            </div>
+          </ExpandableRow>
+
+          <PrimaryRow
+            href="/home-tuitions"
+            label="Home Tuitions"
+            onNavigate={onNavigate}
+            delay={120}
+          />
+          <PrimaryRow
+            href="/pricing"
+            label="Pricing"
+            onNavigate={onNavigate}
+            delay={160}
+          />
+
+          <div
+            className="menu-item-in mt-4 border-t border-border pt-4"
+            style={{ animationDelay: "200ms" }}
+          >
+            <div className="grid grid-cols-2 gap-x-6">
+              {secondaryLinks.map((link) => (
+                <Link
+                  key={link.href + link.label}
                   href={link.href}
-                  onNavigate={onNavigate}
+                  onClick={onNavigate}
+                  className="block py-2 text-sm font-medium text-text-secondary transition-colors hover:text-text-primary"
                 >
                   {link.label}
-                </SecondaryLink>
+                </Link>
               ))}
-            </ul>
             </div>
           </div>
         </div>
       </nav>
 
-      {/* Pinned actions */}
+      {/* Pinned footer — primary button over a text login link */}
       <div
-        className="menu-item-in flex shrink-0 flex-col gap-2 px-6 pt-2 md:px-8"
-        style={{
-          animationDelay: "280ms",
-          paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))",
-        }}
+        className="shrink-0"
+        style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
-        <Link
-          href={LOGIN_HREF}
-          onClick={onNavigate}
-          className="inline-flex h-12 items-center justify-center rounded-xl bg-brand-navy px-4 text-[15px] font-semibold text-brand-white transition-transform active:scale-[0.99]"
+        <div
+          className="menu-item-in mx-auto w-full max-w-[640px] px-5 pt-3 pb-4"
+          style={{ animationDelay: "240ms" }}
         >
-          Login
-        </Link>
-        <Link
-          href={SIGNUP_HREF}
-          onClick={onNavigate}
-          className="inline-flex h-12 items-center justify-center rounded-xl bg-accent px-4 text-[15px] font-semibold text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-pressed"
-        >
-          Sign Up
-        </Link>
+          <Link
+            href={SIGNUP_HREF}
+            onClick={onNavigate}
+            className="inline-flex h-12 w-full items-center justify-center rounded-xl bg-accent px-4 text-base font-semibold text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-pressed"
+          >
+            Sign Up
+          </Link>
+          <Link
+            href={LOGIN_HREF}
+            onClick={onNavigate}
+            className="block py-2.5 text-center text-[15px] font-medium text-text-primary transition-colors hover:text-accent-700"
+          >
+            Login
+          </Link>
+        </div>
       </div>
     </div>
   );

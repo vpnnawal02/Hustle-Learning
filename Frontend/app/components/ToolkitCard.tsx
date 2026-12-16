@@ -23,7 +23,7 @@ export default function ToolkitCard({
         </p>
         <div className="mt-auto pt-4">
           <Link
-            href="/subscribe"
+            href="/subscription"
             aria-label={`Get access to ${resource.title}`}
             className="inline-flex h-11 w-full items-center justify-center rounded bg-brand-navy px-6 text-sm font-semibold text-white transition-opacity hover:opacity-90 active:opacity-80"
           >
@@ -46,7 +46,7 @@ export default function ToolkitCard({
       </p>
       <div className="mt-auto pt-4">
         <Link
-          href="/subscribe"
+          href="/subscription"
           aria-label={`Get access to ${resource.title}`}
           className="inline-flex h-11 w-full items-center justify-center rounded bg-accent px-6 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-pressed"
         >

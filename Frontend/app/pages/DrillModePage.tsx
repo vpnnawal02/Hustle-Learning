@@ -244,7 +244,7 @@ export default function DrillModePage() {
               >
                 <div className="flex flex-col gap-3 sm:flex-row">
                   <Link
-                    href="/subscribe"
+                    href="/subscription"
                     className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-accent px-7 text-sm font-bold text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-pressed"
                   >
                     Start Practising
@@ -571,7 +571,7 @@ export default function DrillModePage() {
             <Reveal variant="right" className="shrink-0">
               <div className="flex flex-col gap-3 sm:flex-row">
                 <Link
-                  href="/subscribe"
+                  href="/subscription"
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-accent px-7 text-sm font-bold text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-pressed"
                 >
                   Start Your First Drill
