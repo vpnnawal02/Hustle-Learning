@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
+import { useRouter } from "next/navigation";
 import { ChevronDown, Eye, EyeOff } from "lucide-react";
 import { CONTACT } from "../components/navbar/navbar-data";
 import logoLight from "../assets/logo/logo-without-bg.png";
@@ -112,20 +113,53 @@ function checkPassword(v: string): string | null {
   return null;
 }
 
+/**
+ * Only same-origin /subscribe or /enroll targets are honoured as
+ * post-auth returns (subscription Step 02 / enrolment Step 02), so
+ * `?redirect=` can never send users off-site.
+ */
+function sanitizeRedirect(raw: string | null): string | null {
+  if (!raw) return null;
+  try {
+    const url = new URL(raw, "https://www.hustlelearning.in");
+    if (url.origin !== "https://www.hustlelearning.in") return null;
+    const allowed =
+      url.pathname === "/subscribe" ||
+      url.pathname.startsWith("/subscribe/") ||
+      url.pathname === "/enroll" ||
+      url.pathname.startsWith("/enroll/");
+    if (!allowed) return null;
+    return `${url.pathname}${url.search}`;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * User-profile landing for normal login/register (no subscribe
+ * `?redirect=`): the account overview at /account.
+ */
+const USER_PROFILE_PATH = "/account";
+
+/**
+ * Read the subscribe return target fresh from the URL at submit time.
+ * Deliberately NOT cached in mount state: soft-navigating from
+ * /login?redirect=… to a plain /login (e.g. navbar Login) while this
+ * page stays mounted must not keep sending normal logins to Review.
+ * Present only when arriving from /subscribe Step 02.
+ */
+function getRedirectTarget(): string | null {
+  if (typeof window === "undefined") return null;
+  return sanitizeRedirect(
+    new URLSearchParams(window.location.search).get("redirect"),
+  );
+}
+
 export default function LoginPage() {
+  const router = useRouter();
   const [tab, setTab] = useState<Tab>("login");
   const [forgot, setForgot] = useState<ForgotMode>(false);
   const uid = useId();
-
-  // Deep-link support: /login?tab=register opens the Register tab.
-  useEffect(() => {
-    const raf = requestAnimationFrame(() => {
-      if (new URLSearchParams(window.location.search).get("tab") === "register") {
-        setTab("register");
-      }
-    });
-    return () => cancelAnimationFrame(raf);
-  }, []);
 
   // Login state
   const [loginEmail, setLoginEmail] = useState("");
@@ -155,6 +189,24 @@ export default function LoginPage() {
   const [forgotBusy, setForgotBusy] = useState(false);
   const [forgotNotice, setForgotNotice] = useState<string | null>(null);
 
+  // Deep links: ?tab=register opens Register; ?email= prefills both
+  // forms. The subscribe return target (?redirect=) is read fresh at
+  // submit time via getRedirectTarget() — see its note.
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("tab") === "register") {
+        setTab("register");
+      }
+      const email = params.get("email")?.trim() ?? "";
+      if (email && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        setLoginEmail(email);
+        setEmail(email);
+      }
+    });
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
   async function postAccount(body: Record<string, unknown>) {
     const res = await fetch("/api/student-accounts", {
       method: "POST",
@@ -177,11 +229,23 @@ export default function LoginPage() {
     setLoginNotice(null);
     if (Object.keys(errs).length > 0) return;
     setLoginBusy(true);
-    const { message } = await postAccount({
+    const { res, message } = await postAccount({
       mode: "login",
       email: loginEmail.trim(),
     });
     setLoginBusy(false);
+    // Post-login destination, read fresh from the URL:
+    // - arrived from /subscribe Step 02 (?redirect=/subscribe?step=review)
+    //   → back to Review (04);
+    // - normal login (no redirect param) → account overview (/account).
+    // The current endpoint answers HTTP 200 with a "pending" notice (no
+    // credential store yet), so a completed submission is treated as
+    // success for now. Swap this gate for a real session check when
+    // Supabase Auth lands.
+    if (res.ok) {
+      router.push(getRedirectTarget() ?? USER_PROFILE_PATH);
+      return;
+    }
     setLoginNotice(message ?? "Student login is opening soon.");
   }
 
@@ -242,6 +306,12 @@ export default function LoginPage() {
       }
       setReferenceId(typeof data.referenceId === "string" ? data.referenceId : null);
       setRegDone(true);
+      // Successful registration request. Destination read fresh from
+      // the URL: subscribe Step 02 origin (?redirect=…step=review)
+      // returns to Review (04); normal registration goes to the user
+      // account overview (/account).
+      router.push(getRedirectTarget() ?? USER_PROFILE_PATH);
+      return;
     } catch {
       setRegBusy(false);
       setRegStatus("Network error. Please try again.");

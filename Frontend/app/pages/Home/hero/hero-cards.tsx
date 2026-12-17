@@ -97,7 +97,7 @@ export function HeroCardItem({
 }: HeroCardItemProps) {
   // The whole card is the control on every breakpoint. The text-style cue
   // below (label + arrow) is a visual affordance only — never a nested link.
-  const cardClass = `group relative block aspect-square w-full shrink-0 cursor-pointer overflow-hidden rounded-md border border-black/5 p-4 text-left shadow-[0_18px_40px_-24px_rgba(20,33,61,0.25)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_56px_-20px_rgba(20,33,61,0.4)] active:scale-[0.99] sm:p-5 ${card.cardClass} ${className}`;
+  const cardClass = `group relative block aspect-square w-full shrink-0 cursor-pointer overflow-hidden rounded-md border border-black/5 p-4 text-left shadow-[0_18px_40px_-24px_rgba(20,33,61,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_28px_56px_-20px_rgba(20,33,61,0.4)] active:scale-[0.99] sm:p-5 ${card.cardClass} ${className}`;
   const content = (
     <>
       {/* Decorative graphic: soft glow blob */}

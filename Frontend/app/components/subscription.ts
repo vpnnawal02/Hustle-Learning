@@ -28,7 +28,7 @@ export interface SubscriptionPlan {
  *
  * NOTE: there is currently no checkout/payment integration in the
  * project (no gateway SDK, no orders API). Card CTAs therefore go to
- * the subscription hub ("/subscription"). When a real checkout lands, pass
+ * the subscribe form ("/subscribe"). When a real checkout lands, pass
  * plan.id + plan.price to it from here.
  */
 /**

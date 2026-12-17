@@ -11,16 +11,16 @@
   --text-secondary: #46536a;
   --text-muted: #687386;
   --border: #d9dee7;
-  --accent: #ffb627;
-  --accent-hover: #ffb627;
-  --accent-pressed: #ffb627;
+  --accent: #ffcd45;
+  --accent-hover: #ffcd45;
+  --accent-pressed: #ffcd45;
   --on-accent: #14213d;
   --focus-ring: #14213d;
   /* Discovery page tokens (scoped use; see StudyDiscovery section) */
   --navy-900: #0f1b33;
   --navy-700: #243556;
   --navy-500: #5b6b87;
-  --accent-500: #ffb627;
+  --accent-500: #ffcd45;
   --accent-700: #b45309;
   --canvas: #f6f7f9;
   --rule: #e3e6ec;
@@ -48,6 +48,12 @@
   --container-narrow: 1380px;
   --radius-card: 2px;
   --motion-quick: 150ms;
+  /* Interaction system tokens (see interaction-system.md) */
+  --motion-fast: 150ms;
+  --motion-normal: 200ms;
+  --motion-card: 250ms;
+  --motion-slow: 300ms;
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
 }
 
 :root[data-theme="dark"] {
@@ -60,16 +66,16 @@
   --text-secondary: #d5dce7;
   --text-muted: #a6b0c0;
   --border: #2b3950;
-  --accent: #ffb627;
-  --accent-hover: #ffb627;
-  --accent-pressed: #ffb627;
+  --accent: #ffcd45;
+  --accent-hover: #ffcd45;
+  --accent-pressed: #ffcd45;
   --on-accent: #14213d;
-  --focus-ring: #ffb627;
+  --focus-ring: #ffcd45;
   /* Discovery tokens, dark mappings */
   --navy-900: #eef2f9;
   --navy-700: #c9d3e4;
   --navy-500: #9aa7bd;
-  --accent-500: #ffb627;
+  --accent-500: #ffcd45;
   --accent-700: #f5b04c;
   --canvas: #0b1220;
   --rule: #2b3950;
@@ -106,7 +112,7 @@
   --color-on-accent: var(--on-accent);
   --color-brand-white: #ffffff;
   --color-brand-gray: #e5e5e5;
-  --color-brand-amber: #ffb627;
+  --color-brand-amber: #ffcd45;
   --color-brand-navy: #14213d;
   --color-brand-black: #000000;
   --color-navy-900: var(--navy-900);
@@ -241,6 +247,69 @@ button:not(:disabled) {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
   box-shadow: 0 0 12px 2px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+/* ---- Interaction system (see interaction-system.md) ----
+   Central, subtle colour transitions for interactive elements.
+   Tailwind transition utilities (class specificity) still win where
+   components specify their own. Transform is intentionally excluded
+   here so nothing moves unless a component opts in. */
+:where(a, button, input, select, textarea, summary, [role="switch"]) {
+  transition:
+    background-color var(--motion-normal) ease-out,
+    border-color var(--motion-normal) ease-out,
+    color var(--motion-normal) ease-out,
+    box-shadow var(--motion-normal) ease-out;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Dropdown panels: fade + 4px rise (panels are -translate-x-1/2 centered,
+   so the keyframe preserves the horizontal centering). */
+@keyframes hl-menu-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+.hl-dropdown-panel {
+  animation: hl-menu-in var(--motion-normal) ease-out;
+}
+
+/* Modals: fade + slight scale from 0.98. */
+@keyframes hl-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+.hl-modal-panel {
+  animation: hl-modal-in var(--motion-card) ease-out;
+}
+
+/* Directional links: trailing arrow nudges 3px right on hover. */
+.hl-directional svg:last-of-type {
+  transition: transform var(--motion-normal) ease-out;
+}
+.hl-directional:hover svg:last-of-type {
+  transform: translateX(3px);
+}
+
+/* Tables (opt-in via .hl-table): subtle row tint, no movement. */
+.hl-table tbody tr {
+  transition: background-color var(--motion-fast) ease-out;
+}
+.hl-table tbody tr:hover {
+  background-color: color-mix(in srgb, var(--surface-muted) 70%, transparent);
 }
 
 /* Discovery section uses the exact navy-900 focus colour. */
@@ -478,12 +547,12 @@ html {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(560px 320px at 88% 8%, rgb(255 182 39 / 0.08), transparent 65%),
+    radial-gradient(560px 320px at 88% 8%, rgb(255 205 69 / 0.08), transparent 65%),
     radial-gradient(720px 420px at 8% 100%, rgb(20 33 61 / 0.05), transparent 60%);
 }
 :root[data-theme="dark"] .band-hero::before {
   background:
-    radial-gradient(640px 360px at 85% 6%, rgb(255 182 39 / 0.1), transparent 62%),
+    radial-gradient(640px 360px at 85% 6%, rgb(255 205 69 / 0.1), transparent 62%),
     radial-gradient(820px 480px at 5% 100%, rgb(66 110 180 / 0.16), transparent 62%);
 }
 .band-who {
@@ -496,14 +565,14 @@ html {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(620px 300px at 12% 0%, rgb(255 182 39 / 0.06), transparent 65%);
+  background: radial-gradient(620px 300px at 12% 0%, rgb(255 205 69 / 0.06), transparent 65%);
 }
 :root[data-theme="dark"] .band-who {
   background: linear-gradient(180deg, #0b1220, #0e1830);
 }
 :root[data-theme="dark"] .band-who::before {
   background:
-    radial-gradient(680px 320px at 10% 0%, rgb(255 182 39 / 0.07), transparent 62%),
+    radial-gradient(680px 320px at 10% 0%, rgb(255 205 69 / 0.07), transparent 62%),
     radial-gradient(760px 420px at 95% 100%, rgb(66 110 180 / 0.12), transparent 60%);
 }
 
@@ -529,7 +598,7 @@ html {
 :root[data-theme="dark"] .courses-band::before {
   background:
     radial-gradient(700px 300px at 50% -60px, rgb(120 165 230 / 0.14), transparent 65%),
-    radial-gradient(600px 300px at 90% 110%, rgb(255 182 39 / 0.06), transparent 60%);
+    radial-gradient(600px 300px at 90% 110%, rgb(255 205 69 / 0.06), transparent 60%);
 }
 
 /* Personalised learning: distinct blue-grey / slate surface. */
@@ -547,11 +616,11 @@ html {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(640px 300px at 88% 0%, rgb(255 182 39 / 0.05), transparent 62%);
+  background: radial-gradient(640px 300px at 88% 0%, rgb(255 205 69 / 0.05), transparent 62%);
 }
 :root[data-theme="dark"] .band-tutoring::before {
   background:
-    radial-gradient(640px 300px at 88% 0%, rgb(255 182 39 / 0.06), transparent 60%),
+    radial-gradient(640px 300px at 88% 0%, rgb(255 205 69 / 0.06), transparent 60%),
     radial-gradient(720px 380px at 8% 100%, rgb(66 110 180 / 0.1), transparent 62%);
 }
 
@@ -586,25 +655,27 @@ html {
   display: none;
 }
 
-/* Elegant card hover: gentle lift with an amber edge. */
+/* Elegant card hover: gentle 2px lift with an amber edge.
+   STRICT RULE: cards containing nested links/buttons never animate —
+   hover feedback belongs to those controls independently. */
 .ww-card {
   transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
+    transform var(--motion-card) ease-out,
+    box-shadow var(--motion-card) ease-out,
+    border-color var(--motion-card) ease-out;
 }
 @media (hover: hover) {
-  .ww-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--accent);
-    box-shadow: 0 18px 36px -16px rgb(0 0 0 / 0.25);
+  .ww-card:not(:has(a, button, [role="button"])):hover {
+    transform: translateY(-2px);
+    border-color: rgb(255 205 69 / 0.55);
+    box-shadow: 0 12px 28px -16px rgb(0 0 0 / 0.25);
   }
 }
 
 /* CTA band: highlighted deep navy conclusion with restrained glow. */
 .cta-band {
   background:
-    radial-gradient(560px 240px at 82% 20%, rgb(255 182 39 / 0.14), transparent 62%),
+    radial-gradient(560px 240px at 82% 20%, rgb(255 205 69 / 0.14), transparent 62%),
     linear-gradient(180deg, #18294a, #14213d);
   overflow: clip;
 }
@@ -613,20 +684,22 @@ html {
 @media (hover: hover) {
   .lift {
     transition:
-      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 0.25s ease,
-      box-shadow 0.25s ease;
+      transform var(--motion-card) ease-out,
+      border-color var(--motion-card) ease-out,
+      box-shadow var(--motion-card) ease-out;
   }
-  .lift:hover {
-    transform: translateY(-4px);
-    border-color: rgb(255 182 39 / 0.55);
+  /* Only standalone cards (no nested interactive elements) lift.
+     Cards with buttons/links inside stay perfectly still on hover. */
+  .lift:not(:has(a, button, [role="button"])):hover {
+    transform: translateY(-2px);
+    border-color: rgb(255 205 69 / 0.55);
     box-shadow: 0 12px 28px -16px rgb(0 0 0 / 0.35);
   }
   .lift .zoom-img img {
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform var(--motion-slow) ease-out;
   }
-  .lift:hover .zoom-img img {
-    transform: scale(1.04);
+  .lift:not(:has(a, button, [role="button"])):hover .zoom-img img {
+    transform: scale(1.02);
   }
 }
 
@@ -715,7 +788,10 @@ html {
   background: var(--surface-muted);
 }
 .cta-band {
-  background: #14213d;
+  background: #ffe6b3;
+}
+:root[data-theme="dark"] .cta-band {
+  background: var(--accent);
 }
 
 /* Resource-tile icon chips: very light per-category tint on white cards.

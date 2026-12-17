@@ -82,7 +82,7 @@ export function ClassSelector({ classes }: { classes: ClassFile[] }) {
             <Link
               href={urls.classPage(cls.slug)}
               aria-label={`Open ${cls.label} study material — ${stage}`}
-              className="group relative hidden h-full min-h-[200px] flex-col overflow-hidden rounded-md border border-border bg-surface p-5 transition-all duration-200 hover:-translate-y-1 hover:border-accent/60 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring sm:flex motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              className="group relative hidden h-full min-h-[200px] flex-col overflow-hidden rounded-md border border-border bg-surface p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring sm:flex motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
               <span className="flex items-start justify-between gap-2">
                 <span className="text-xs font-semibold tracking-[1.2px] text-text-muted uppercase">

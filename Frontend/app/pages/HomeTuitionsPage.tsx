@@ -174,7 +174,7 @@ const WHY_CARDS = [
 function WhyCard({ item }: { item: (typeof WHY_CARDS)[number] }) {
   const Icon = item.icon;
   return (
-    <article className="flex h-full flex-col rounded-md border border-[#E5E7EF] bg-white p-6 shadow-[0_2px_12px_rgba(20,33,61,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-[0_18px_36px_-16px_rgba(20,33,61,0.28)]">
+    <article className="flex h-full flex-col rounded-md border border-[#E5E7EF] bg-white p-6 shadow-[0_2px_12px_rgba(20,33,61,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-[0_18px_36px_-16px_rgba(20,33,61,0.28)]">
       <span className="flex items-center gap-3">
         <span
           className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg ${item.chip} text-brand-navy`}
@@ -192,7 +192,7 @@ function WhyCard({ item }: { item: (typeof WHY_CARDS)[number] }) {
 
 function WhyCta() {
   return (
-    <article className="flex h-full flex-col justify-center gap-4 rounded-md bg-[#E5E7FB] p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-16px_rgba(43,58,143,0.45)] sm:p-7 lg:flex-row lg:items-center lg:gap-8 lg:text-left">
+    <article className="flex h-full flex-col justify-center gap-4 rounded-md bg-[#E5E7FB] p-6 text-center transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-16px_rgba(43,58,143,0.45)] sm:p-7 lg:flex-row lg:items-center lg:gap-8 lg:text-left">
       <span className="min-w-0 flex-1">
         <span className="block text-lg leading-snug font-extrabold text-brand-navy">
           Let&apos;s find the right home tutor for your child?
@@ -413,7 +413,7 @@ export default function HomeTuitionsPage() {
           <div className="mx-auto grid max-w-[980px] gap-4 sm:grid-cols-3">
             <Link
               href="#areas"
-              className="flex aspect-[16/10] flex-col sm:aspect-[4/3] items-center justify-center gap-2 rounded-md bg-[#FDEBC8] p-6 text-center transition-transform duration-200 hover:-translate-y-1"
+              className="flex aspect-[16/10] flex-col sm:aspect-[4/3] items-center justify-center gap-2 rounded-md bg-[#FDEBC8] p-6 text-center transition-transform duration-200 hover:-translate-y-0.5"
             >
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-navy text-brand-white">
                 <MapPin size={22} aria-hidden="true" />
@@ -427,7 +427,7 @@ export default function HomeTuitionsPage() {
             </Link>
             <Link
               href="#tutors"
-              className="flex aspect-[16/10] flex-col sm:aspect-[4/3] items-center justify-center gap-2 rounded-md bg-[#E4EDFA] p-6 text-center transition-transform duration-200 hover:-translate-y-1"
+              className="flex aspect-[16/10] flex-col sm:aspect-[4/3] items-center justify-center gap-2 rounded-md bg-[#E4EDFA] p-6 text-center transition-transform duration-200 hover:-translate-y-0.5"
             >
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-navy text-brand-white">
                 <Users size={22} aria-hidden="true" />
@@ -441,7 +441,7 @@ export default function HomeTuitionsPage() {
             </Link>
             <Link
               href="#classes"
-              className="flex aspect-[16/10] flex-col sm:aspect-[4/3] items-center justify-center gap-2 rounded-md bg-[#E3F1E8] p-6 text-center transition-transform duration-200 hover:-translate-y-1"
+              className="flex aspect-[16/10] flex-col sm:aspect-[4/3] items-center justify-center gap-2 rounded-md bg-[#E3F1E8] p-6 text-center transition-transform duration-200 hover:-translate-y-0.5"
             >
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-navy text-brand-white">
                 <GraduationCap size={22} aria-hidden="true" />
@@ -566,7 +566,7 @@ export default function HomeTuitionsPage() {
             {CLASS_GROUPS.map((group, i) => (
               <Reveal key={group.band} delay={Math.min(i, 3) * 80} className="h-full">
                 <article
-                  className={`flex h-full flex-col rounded-md ${group.bg} p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_18px_36px_-16px_rgba(20,33,61,0.3)]`}
+                  className={`flex h-full flex-col rounded-md ${group.bg} p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-16px_rgba(20,33,61,0.3)]`}
                 >
                   <span className="flex items-center gap-3">
                     <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/80 text-brand-navy">
@@ -633,7 +633,7 @@ export default function HomeTuitionsPage() {
                   <Link
                     href="/hire-a-tutor"
                     aria-label={`Request ${t.title} in Delhi`}
-                    className="flex h-full flex-col rounded-md border border-border bg-surface p-6 transition-all duration-200 hover:-translate-y-1 hover:border-accent/60 hover:shadow-[0_18px_36px_-16px_rgba(20,33,61,0.28)] sm:p-7"
+                    className="flex h-full flex-col rounded-md border border-border bg-surface p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-[0_18px_36px_-16px_rgba(20,33,61,0.28)] sm:p-7"
                   >
                     <h3 className="text-lg font-bold text-text-primary">
                       {t.title}

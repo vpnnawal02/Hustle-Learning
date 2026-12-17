@@ -119,10 +119,10 @@ function RichClassPage({
           ))}
 
           <div className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-              {group.courses.map((c) => (
-                <SubjectCourseCard key={c.id} course={c} />
-              ))}
-            </div>
+            {group.courses.map((c) => (
+              <SubjectCourseCard key={c.id} course={c} />
+            ))}
+          </div>
 
           {content.intro.slice(1).map((para) => (
             <p

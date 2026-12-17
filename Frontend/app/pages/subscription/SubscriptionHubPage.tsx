@@ -78,7 +78,7 @@ export default function SubscriptionHubPage() {
                 <IncludedCards />
               </div>
               <div className="mt-10 text-center">
-                <Link href="#plans" className={primaryCtaClass}>
+                <Link href="/subscribe" className={primaryCtaClass}>
                   Subscribe
                   <ArrowRight size={17} aria-hidden="true" />
                 </Link>

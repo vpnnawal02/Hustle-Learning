@@ -36,7 +36,7 @@ export default function Toolkit() {
               <li key={resource.id}>
                 <Reveal delay={Math.min(i, 5) * 60}>
                   <Link
-                    href="/subscription"
+                    href="/subscribe"
                     aria-label={`${resource.title} — ${resource.description}`}
                     className="group flex items-center gap-4 px-4 py-4 transition-colors duration-150 hover:bg-surface-muted/60 focus-visible:bg-surface-muted/60 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-[-2px] focus-visible:outline-accent motion-reduce:transition-none"
                   >

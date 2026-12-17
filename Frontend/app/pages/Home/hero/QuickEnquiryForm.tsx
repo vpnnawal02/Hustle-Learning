@@ -221,7 +221,7 @@ export default function QuickEnquiryForm({ onBusyChange, layout = "horizontal" }
           <button
             type="submit"
             disabled={sending}
-            className={`group inline-flex h-12 items-center justify-center gap-2 rounded-md bg-accent px-7 text-sm font-bold text-on-accent transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-accent-hover hover:shadow-[0_8px_24px_rgba(255,182,39,0.35)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 ${vertical ? "w-full" : "shrink-0"}`}
+            className={`group inline-flex h-12 items-center justify-center gap-2 rounded-md bg-accent px-7 text-sm font-bold text-on-accent transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-accent-hover hover:shadow-[0_8px_24px_rgba(255,205,69,0.35)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 ${vertical ? "w-full" : "shrink-0"}`}
           >
             {sending ? "Submitting…" : "Submit"}
             {!sending && (

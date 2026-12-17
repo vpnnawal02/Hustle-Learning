@@ -1,7 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import Logo from "./navbar/Logo";
 import { CONTACT } from "./navbar/navbar-data";
+import logoLight from "../assets/logo/logo-without-bg.png";
 
 const CLASS_LINKS = [
   { href: "/class-6", label: "Class 6" },
@@ -48,13 +49,13 @@ function LinkColumn({
 }) {
   return (
     <nav aria-label={heading}>
-      <p className="text-sm font-semibold text-text-primary">{heading}</p>
+      <p className="text-sm font-semibold text-brand-white">{heading}</p>
       <ul className="mt-3 flex flex-col gap-2">
         {links.map((link) => (
           <li key={`${link.href}__${link.label}`}>
             <Link
               href={link.href}
-              className="text-sm text-text-secondary underline-offset-2 hover:text-text-primary hover:underline"
+              className="text-sm text-brand-white/70 underline-offset-2 hover:text-brand-white hover:underline"
             >
               {link.label}
             </Link>
@@ -67,14 +68,30 @@ function LinkColumn({
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border bg-surface">
+    <footer className="border-t border-brand-navy bg-brand-navy">
       <div className="mx-auto grid w-full max-w-[var(--container-page)] gap-10 px-4 py-10 sm:grid-cols-2 md:px-6 md:py-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-8">
         <div>
-          <Logo />
-          <p className="mt-1 text-sm font-medium text-text-secondary">
+          <Link
+            href="/"
+            aria-label="Hustle Learning — home"
+            className="flex items-center gap-2.5 rounded"
+          >
+            <Image
+              src={logoLight}
+              alt=""
+              aria-hidden="true"
+              height={48}
+              className="h-12 w-auto"
+            />
+            <span className="text-2xl leading-none font-bold tracking-tight whitespace-nowrap">
+              <span className="text-brand-white">Hustle</span>{" "}
+              <span className="text-brand-amber">Learning</span>
+            </span>
+          </Link>
+          <p className="mt-1 text-sm font-medium text-brand-white/70">
             Learn Smart. Hustle Hard.
           </p>
-          <p className="mt-3 max-w-[38ch] text-sm leading-[1.6] text-text-secondary">
+          <p className="mt-3 max-w-[38ch] text-sm leading-[1.6] text-brand-white/70">
             Free study material, online batch classes, personal home tutors
             and books — structured learning from Class 6 to Class 12, JEE
             and NEET.
@@ -83,11 +100,11 @@ export default function Footer() {
             <li>
               <a
                 href={CONTACT.telHref}
-                className="inline-flex items-center gap-2.5 font-medium text-text-secondary underline-offset-2 hover:text-text-primary hover:underline"
+                className="inline-flex items-center gap-2.5 font-medium text-brand-white/80 underline-offset-2 hover:text-brand-white hover:underline"
               >
                 <span
                   aria-hidden="true"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-surface-muted text-text-primary"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-white/10 text-brand-white"
                 >
                   <Phone size={15} />
                 </span>
@@ -99,11 +116,11 @@ export default function Footer() {
                 href={CONTACT.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 font-medium text-text-secondary underline-offset-2 hover:text-text-primary hover:underline"
+                className="inline-flex items-center gap-2.5 font-medium text-brand-white/80 underline-offset-2 hover:text-brand-white hover:underline"
               >
                 <span
                   aria-hidden="true"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-surface-muted text-text-primary"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-white/10 text-brand-white"
                 >
                   <MessageCircle size={15} />
                 </span>
@@ -113,21 +130,21 @@ export default function Footer() {
             <li>
               <a
                 href={`mailto:${CONTACT.email}`}
-                className="inline-flex items-center gap-2.5 font-medium break-all text-text-secondary underline-offset-2 hover:text-text-primary hover:underline"
+                className="inline-flex items-center gap-2.5 font-medium break-all text-brand-white/80 underline-offset-2 hover:text-brand-white hover:underline"
               >
                 <span
                   aria-hidden="true"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-surface-muted text-text-primary"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-white/10 text-brand-white"
                 >
                   <Mail size={15} />
                 </span>
                 {CONTACT.email}
               </a>
             </li>
-            <li className="inline-flex items-center gap-2.5 font-medium text-text-secondary">
+            <li className="inline-flex items-center gap-2.5 font-medium text-brand-white/80">
               <span
                 aria-hidden="true"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-surface-muted text-text-primary"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-white/10 text-brand-white"
               >
                 <MapPin size={15} />
               </span>
@@ -140,8 +157,8 @@ export default function Footer() {
         <LinkColumn heading="Explore" links={EXPLORE_LINKS} />
         <LinkColumn heading="Legal" links={LEGAL_LINKS} />
       </div>
-      <div className="border-t border-border">
-        <div className="mx-auto flex w-full max-w-[var(--container-page)] flex-col gap-1 px-4 py-4 text-[13px] text-text-muted sm:flex-row sm:items-center sm:justify-between md:px-6">
+      <div className="border-t border-white/15">
+        <div className="mx-auto flex w-full max-w-[var(--container-page)] flex-col gap-1 px-4 py-4 text-[13px] text-brand-white/60 sm:flex-row sm:items-center sm:justify-between md:px-6">
           <p>© 2026 Hustle Learning. All rights reserved.</p>
           <p>Learn Smart. Hustle Hard.</p>
         </div>

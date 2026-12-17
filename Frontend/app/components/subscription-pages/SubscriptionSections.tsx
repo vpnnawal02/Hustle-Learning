@@ -21,8 +21,8 @@ import { TIER_PLANS } from "./content";
  * desktop. Three or fewer cards stay a simple responsive grid.
  */
 
-/** Subscription hub destination — there is no checkout integration yet. */
-export const SUBSCRIBE_HREF = "/subscription";
+/** Subscribe form destination — plan selection, student details and checkout. */
+export const SUBSCRIBE_HREF = "/subscribe";
 
 export const containerClass =
   "mx-auto w-full max-w-[var(--container-wide)] px-4 md:px-6";
@@ -426,7 +426,7 @@ export function OtherPlans({ currentSlug }: { currentSlug: string }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Final CTA band (navy, full-bleed — mirrors Drill Mode closing)      */
+/* Final CTA band (amber, full-bleed — mirrors Drill Mode closing)     */
 /* ------------------------------------------------------------------ */
 
 export function FinalCta({
@@ -445,18 +445,18 @@ export function FinalCta({
   ctaAriaLabel?: string;
 }) {
   return (
-    <section aria-labelledby={headingId} className="bg-brand-navy">
+    <section aria-labelledby={headingId} className="bg-[#ffe6b3]">
       <div
         className={`${containerClass} flex flex-col items-start gap-6 py-12 md:py-16 lg:flex-row lg:items-center lg:justify-between`}
       >
         <Reveal variant="up">
           <h2
             id={headingId}
-            className="max-w-[26ch] text-3xl leading-[1.1] text-balance text-brand-white sm:text-4xl"
+            className="max-w-[26ch] text-3xl leading-[1.1] text-balance text-brand-navy sm:text-4xl"
           >
             {title}
           </h2>
-          <p className="mt-3 max-w-[58ch] text-base leading-[1.6] text-brand-white/75">
+          <p className="mt-3 max-w-[58ch] text-base leading-[1.6] text-brand-navy/80">
             {text}
           </p>
         </Reveal>
@@ -464,7 +464,7 @@ export function FinalCta({
           <Link
             href={ctaHref}
             aria-label={ctaAriaLabel}
-            className={primaryCtaClass}
+            className="hl-directional inline-flex h-12 items-center justify-center gap-2 rounded-md bg-brand-navy px-7 text-sm font-bold text-brand-white transition-all duration-200 hover:bg-[#24365c] active:scale-[0.98] active:bg-[#0e1828]"
           >
             {ctaLabel}
             <ArrowRight size={16} aria-hidden="true" />

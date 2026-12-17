@@ -18,7 +18,7 @@ The visual identity is built around navy, amber, white, and grey. Use navy for s
 |---|---|---|
 | `brand-white` | `#FFFFFF` | Main light-theme background and cards |
 | `brand-gray` | `#E5E5E5` | Neutral surfaces and muted areas |
-| `brand-amber` | `#FFB627` | Primary accent, CTA, active states, key metrics |
+| `brand-amber` | `#FFCD45` | Primary accent, CTA, active states, key metrics |
 | `brand-navy` | `#14213D` | Primary text, headings, navigation, brand elements |
 | `brand-black` | `#000000` | High-contrast use where appropriate |
 
@@ -34,7 +34,7 @@ The visual identity is built around navy, amber, white, and grey. Use navy for s
 | `text-secondary` | `#46536A` | Supporting text |
 | `text-muted` | `#687386` | Captions and metadata; verify contrast |
 | `border` | `#D9DEE7` | Dividers, outlines, inputs |
-| `accent` | `#FFB627` | Primary brand accent |
+| `accent` | `#FFCD45` | Primary brand accent |
 | `accent-hover` | `#F0A200` | Accent hover state |
 | `accent-pressed` | `#CF8500` | Accent pressed state |
 | `on-accent` | `#14213D` | Text/icons on amber |
@@ -52,11 +52,11 @@ The visual identity is built around navy, amber, white, and grey. Use navy for s
 | `text-secondary` | `#D5DCE7` | Supporting text |
 | `text-muted` | `#A6B0C0` | Captions and metadata |
 | `border` | `#2B3950` | Dividers, outlines, inputs |
-| `accent` | `#FFB627` | Primary brand accent |
+| `accent` | `#FFCD45` | Primary brand accent |
 | `accent-hover` | `#FFC65C` | Accent hover state |
 | `accent-pressed` | `#F0A200` | Accent pressed state |
 | `on-accent` | `#14213D` | Text/icons on amber |
-| `focus-ring` | `#FFB627` | Keyboard focus |
+| `focus-ring` | `#FFCD45` | Keyboard focus |
 
 ### Colour rules
 
@@ -258,7 +258,7 @@ Keep theme values centralized in a global stylesheet and reference them from Tai
   --text-secondary: #46536a;
   --text-muted: #687386;
   --border: #d9dee7;
-  --accent: #ffb627;
+  --accent: #ffcd45;
   --accent-hover: #f0a200;
   --accent-pressed: #cf8500;
   --on-accent: #14213d;
@@ -275,11 +275,11 @@ Keep theme values centralized in a global stylesheet and reference them from Tai
   --text-secondary: #d5dce7;
   --text-muted: #a6b0c0;
   --border: #2b3950;
-  --accent: #ffb627;
+  --accent: #ffcd45;
   --accent-hover: #ffc65c;
   --accent-pressed: #f0a200;
   --on-accent: #14213d;
-  --focus-ring: #ffb627;
+  --focus-ring: #ffcd45;
 }
 
 body {

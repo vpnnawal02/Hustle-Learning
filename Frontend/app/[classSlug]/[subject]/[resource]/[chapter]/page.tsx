@@ -334,7 +334,7 @@ async function ChapterPageContent({
                     chapter,
                     ws.slug,
                   )}
-                  className="group flex aspect-square flex-col items-center justify-center gap-1 rounded-lg border border-border bg-surface p-4 text-center transition-all duration-200 hover:-translate-y-1 hover:border-accent/60 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  className="group flex aspect-square flex-col items-center justify-center gap-1 rounded-lg border border-border bg-surface p-4 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
                   <span
                     aria-hidden="true"

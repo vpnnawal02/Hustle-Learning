@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Clock } from "lucide-react";
-import ClassHubCard from "../components/ClassHubCard";
+import { ArrowRight } from "lucide-react";
+import CourseDirectory from "../components/CourseDirectory";
 import JsonLd from "../components/seo/JsonLd";
-import { CLASS_HUB } from "../components/class-courses";
+import { classHubDirectoryItems } from "../components/class-courses";
 import { faqJsonLd } from "@/lib/seo";
 import liveClassesImg from "../assets/images/hero-section-images/live-classes.png";
 
@@ -198,7 +198,7 @@ export default function CoursesPage() {
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href="/enroll"
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-accent px-7 text-sm font-bold text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-pressed"
+                  className="hl-directional inline-flex h-12 items-center justify-center gap-2 rounded-md bg-accent px-7 text-sm font-bold text-on-accent transition-all duration-200 hover:bg-accent-hover hover:shadow-[0_10px_24px_rgba(255,205,69,0.45)] active:scale-[0.98] active:bg-accent-pressed"
                 >
                   Enrol now
                   <ArrowRight size={16} aria-hidden="true" />
@@ -225,32 +225,11 @@ export default function CoursesPage() {
         </section>
         <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_260px]">
           <div className="min-w-0">
-            <div className="no-scrollbar -mx-4 mt-8 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-px-4 px-4 pb-2 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 xl:grid-cols-3">
-              {CLASS_HUB.map((info) => (
-                <div
-                  key={info.slug}
-                  className="w-[78%] shrink-0 snap-start sm:w-[46%] md:w-auto"
-                >
-                  <ClassHubCard info={info} />
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-8 flex flex-col gap-3 rounded-md border border-accent/50 bg-accent/10 p-5 sm:flex-row sm:items-center sm:gap-4">
-              <span
-                aria-hidden="true"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-accent text-on-accent"
-              >
-                <Clock size={18} strokeWidth={2} />
-              </span>
-              <div className="min-w-0">
-                <p className="text-sm font-bold text-text-primary">
-                  More classes on the way — coming soon
-                </p>
-                <p className="mt-0.5 text-sm leading-snug text-text-secondary">
-                  Class 11 &amp; 12 · JEE Mains / Advanced · NEET batches.
-                </p>
-              </div>
+            <div className="mt-8">
+              <CourseDirectory
+                items={classHubDirectoryItems()}
+                ariaLabel="Courses by class"
+              />
             </div>
 
             <p className="mt-8 text-base leading-[1.7] text-text-secondary">

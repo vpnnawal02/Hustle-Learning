@@ -174,7 +174,7 @@ export default function Navbar() {
             >
               <span
                 aria-hidden="true"
-                className="flex h-9 w-9 items-center justify-center rounded bg-surface-muted text-text-primary"
+                className="flex h-9 w-9 items-center justify-center rounded bg-green-500 text-white"
               >
                 <PhoneIcon className="h-4 w-4" />
               </span>
@@ -191,13 +191,13 @@ export default function Navbar() {
             <span className="flex items-center gap-2">
               <Link
                 href={LOGIN_HREF}
-                className="inline-flex h-11 shrink-0 items-center justify-center rounded-md bg-brand-navy px-5 text-sm font-bold text-brand-white transition-colors hover:bg-navy-700 active:bg-[#0e1828]"
+                className="inline-flex h-10 shrink-0 items-center justify-center rounded-md bg-brand-navy px-5 text-sm font-bold text-brand-white transition-colors hover:bg-navy-700 active:bg-[#0e1828]"
               >
                 Login
               </Link>
               <Link
                 href={SIGNUP_HREF}
-                className="inline-flex h-11 shrink-0 items-center justify-center rounded-md bg-accent px-6 text-sm font-bold text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-pressed"
+                className="inline-flex h-10 shrink-0 items-center justify-center rounded-md bg-accent px-6 text-sm font-bold text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-pressed"
               >
                 Sign Up
               </Link>
@@ -208,7 +208,7 @@ export default function Navbar() {
         <div className="flex shrink-0 items-center gap-2 min-[1200px]:hidden">
           <Link
             href={SIGNUP_HREF}
-            className="hidden h-10 items-center justify-center whitespace-nowrap rounded bg-accent px-4 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover min-[420px]:inline-flex min-[1200px]:hidden"
+            className="hidden h-9 items-center justify-center whitespace-nowrap rounded bg-accent px-4 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover min-[420px]:inline-flex min-[1200px]:hidden"
             >
               Sign Up
             </Link>

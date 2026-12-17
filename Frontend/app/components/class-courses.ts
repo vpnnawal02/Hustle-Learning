@@ -22,6 +22,8 @@ import class10Science from "../assets/images/course-cards/Class 10/Class 10 Scie
 import class10Language from "../assets/images/course-cards/Class 10/Class 10 Language.png";
 import class10SocialScience from "../assets/images/course-cards/Class 10/Class 10 Social Science.png";
 
+import type { CourseDirectoryItem } from "./CourseDirectory";
+
 export interface ClassCourse {
   id: string;
   classSlug: string;
@@ -354,6 +356,22 @@ export const CLASS_HUB: ClassHubInfo[] = [
       "Class 10 Courses: complete board-year preparation with revision, sample papers and exam practice. Subjects: English, Hindi, Mathematics, Science, Social Science.",
   },
 ];
+
+/** Directory rows for the class hub sections (home + /courses). */
+export function classHubDirectoryItems(): CourseDirectoryItem[] {
+  return CLASS_HUB.map((info) => ({
+    id: info.slug,
+    identifier: info.slug.replace("class-", ""),
+    description: info.subtitle,
+    status:
+      info.status === "live"
+        ? { label: "Live", tone: "live" as const }
+        : { label: "Coming soon", tone: "soon" as const },
+    href: info.status === "live" ? `/courses/${info.slug}` : undefined,
+    ctaLabel: "Explore",
+    ariaLabel: `Explore ${info.label} courses`,
+  }));
+}
 
 export function getClassCourseGroup(slug: string): ClassCourseGroup | undefined {
   return CLASS_COURSE_GROUPS.find((g) => g.slug === slug);

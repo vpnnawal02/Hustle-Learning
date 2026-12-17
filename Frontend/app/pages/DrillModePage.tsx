@@ -244,7 +244,7 @@ export default function DrillModePage() {
               >
                 <div className="flex flex-col gap-3 sm:flex-row">
                   <Link
-                    href="/subscription"
+                    href="/subscribe"
                     className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-accent px-7 text-sm font-bold text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-pressed"
                   >
                     Start Practising
@@ -286,7 +286,7 @@ export default function DrillModePage() {
                     delay={index * 70}
                     className="w-[78%] shrink-0 snap-start self-stretch sm:w-[46%] lg:w-auto"
                   >
-                    <article className="relative flex h-full flex-col rounded-lg border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-text-muted hover:shadow-[0_20px_40px_-20px_rgba(20,33,61,0.35)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                    <article className="relative flex h-full flex-col rounded-lg border border-border bg-surface">
                       <span
                         aria-hidden="true"
                         className="absolute -top-6 left-1/2 z-10 flex h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full bg-accent text-base font-extrabold text-on-accent shadow-md"
@@ -434,7 +434,7 @@ export default function DrillModePage() {
               </Reveal>
 
               <Reveal variant="left" className="h-full lg:order-1">
-                <div className="flex h-full flex-col rounded-lg border border-border bg-surface p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgba(20,33,61,0.35)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-5">
+                <div className="flex h-full flex-col rounded-lg border border-border bg-surface p-4 sm:p-5">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <p className="text-sm font-bold text-text-primary">
                       Session summary
@@ -519,7 +519,7 @@ export default function DrillModePage() {
                     className="w-[78%] shrink-0 snap-start self-stretch sm:w-[46%] lg:w-auto"
                   >
                     <article
-                      className={`flex h-full flex-col rounded-md border border-black/5 p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgba(20,33,61,0.35)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${audience.cardClass}`}
+                      className={`flex h-full flex-col rounded-md border border-black/5 p-5 ${audience.cardClass}`}
                     >
                       <span className="flex items-center gap-3">
                         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-brand-navy bg-transparent text-brand-navy">
@@ -549,37 +549,37 @@ export default function DrillModePage() {
         {/* ---------- Final CTA ---------- */}
         <section
           aria-labelledby="drill-cta-heading"
-          className="bg-brand-navy"
+          className="bg-[#ffe6b3]"
         >
           <div className="mx-auto flex w-full max-w-[var(--container-wide)] flex-col items-start gap-5 px-4 py-10 md:px-6 md:py-14 lg:flex-row lg:items-center lg:justify-between">
             <Reveal variant="up">
               <h2
                 id="drill-cta-heading"
-                className="max-w-[24ch] text-3xl leading-[1.1] text-balance text-brand-white sm:text-4xl"
+                className="max-w-[24ch] text-3xl leading-[1.1] text-balance text-brand-navy sm:text-4xl"
               >
                 Ready to Put Your Knowledge to the Test?
               </h2>
-              <p className="mt-3 max-w-[58ch] text-base leading-[1.6] text-brand-white/75">
+              <p className="mt-3 max-w-[58ch] text-base leading-[1.6] text-brand-navy/80">
                 Choose your subject, select your chapters, set your timer and
                 start practising. Make your practice sessions count with Drill
                 Mode by Hustle Learning.
               </p>
-              <p className="mt-2 text-sm font-semibold text-brand-white/85">
+              <p className="mt-2 text-sm font-semibold text-brand-navy/85">
                 Learn. Practise. Improve. Repeat.
               </p>
             </Reveal>
             <Reveal variant="right" className="shrink-0">
               <div className="flex flex-col gap-3 sm:flex-row">
                 <Link
-                  href="/subscription"
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-accent px-7 text-sm font-bold text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-pressed"
+                  href="/subscribe"
+                  className="hl-directional inline-flex h-12 items-center justify-center gap-2 rounded-md bg-brand-navy px-7 text-sm font-bold text-brand-white transition-all duration-200 hover:bg-[#24365c] active:scale-[0.98] active:bg-[#0e1828]"
                 >
                   Start Your First Drill
                   <ArrowRight size={16} aria-hidden="true" />
                 </Link>
                 <Link
                   href="/pricing"
-                  className="inline-flex h-12 items-center justify-center rounded-md border border-white/30 px-7 text-sm font-bold text-brand-white transition-colors hover:border-brand-white hover:bg-white/10"
+                  className="inline-flex h-12 items-center justify-center rounded-md border border-brand-navy/40 px-7 text-sm font-bold text-brand-navy transition-colors hover:border-brand-navy hover:bg-brand-navy/10"
                 >
                   Explore Subscription Plans
                 </Link>

@@ -120,7 +120,7 @@ export default function MoreMenu({
           role="menu"
           aria-label="More pages"
           onKeyDown={onPanelKeyDown}
-          className="fixed top-20 left-1/2 z-50 max-h-[calc(100dvh-8rem)] w-[min(1060px,calc(100vw-2rem))] -translate-x-1/2 overflow-y-auto rounded-md border border-border bg-surface"
+          className="hl-dropdown-panel fixed top-20 left-1/2 z-50 max-h-[calc(100dvh-8rem)] w-[min(1060px,calc(100vw-2rem))] -translate-x-1/2 overflow-y-auto rounded-md border border-border bg-surface"
           style={{ boxShadow: "0 24px 48px rgba(20,33,61,0.12)" }}
         >
           <div className="grid grid-cols-2 gap-x-8 gap-y-9 px-6 py-7 sm:px-8 xl:grid-cols-4">

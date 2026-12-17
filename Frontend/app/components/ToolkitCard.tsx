@@ -11,7 +11,7 @@ export default function ToolkitCard({
   const Icon = resource.icon;
   if (featured) {
     return (
-      <article className="flex h-full min-w-0 flex-col rounded-lg bg-accent p-5 transition-transform duration-300 hover:-translate-y-1">
+      <article className="flex h-full min-w-0 flex-col rounded-lg bg-accent p-5">
         <span className="inline-flex h-10 w-10 items-center justify-center rounded bg-brand-navy text-white">
           <Icon size={20} strokeWidth={2} aria-hidden="true" />
         </span>
@@ -23,9 +23,9 @@ export default function ToolkitCard({
         </p>
         <div className="mt-auto pt-4">
           <Link
-            href="/subscription"
+            href="/subscribe"
             aria-label={`Get access to ${resource.title}`}
-            className="inline-flex h-11 w-full items-center justify-center rounded bg-brand-navy px-6 text-sm font-semibold text-white transition-opacity hover:opacity-90 active:opacity-80"
+            className="inline-flex h-11 w-full items-center justify-center rounded bg-brand-navy px-6 text-sm font-semibold text-white transition-all duration-200 hover:opacity-90 active:scale-[0.98] active:opacity-80"
           >
             Get Access
           </Link>
@@ -34,8 +34,8 @@ export default function ToolkitCard({
     );
   }
   return (
-    <article className="group flex h-full min-w-0 flex-col rounded-lg border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-[0_18px_36px_-16px_rgba(0,0,0,0.35)]">
-      <span className="inline-flex h-10 w-10 items-center justify-center rounded bg-brand-navy text-brand-white transition-colors duration-300 group-hover:bg-accent group-hover:text-on-accent">
+    <article className="flex h-full min-w-0 flex-col rounded-lg border border-border bg-surface p-5">
+      <span className="inline-flex h-10 w-10 items-center justify-center rounded bg-brand-navy text-brand-white">
         <Icon size={20} strokeWidth={2} aria-hidden="true" />
       </span>
       <h3 className="mt-3 text-base font-bold text-text-primary">
@@ -46,9 +46,9 @@ export default function ToolkitCard({
       </p>
       <div className="mt-auto pt-4">
         <Link
-          href="/subscription"
+          href="/subscribe"
           aria-label={`Get access to ${resource.title}`}
-          className="inline-flex h-11 w-full items-center justify-center rounded bg-accent px-6 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-pressed"
+          className="inline-flex h-11 w-full items-center justify-center rounded bg-accent px-6 text-sm font-semibold text-on-accent transition-all duration-200 hover:bg-accent-hover hover:shadow-[0_10px_24px_rgba(255,205,69,0.45)] active:scale-[0.98] active:bg-accent-pressed"
         >
           Get Access
         </Link>

@@ -12,7 +12,7 @@ import type { PlanFeature, SubscriptionPlan } from "./subscription";
  */
 export function PlanCard({ plan }: { plan: SubscriptionPlan }) {
   return (
-    <article className="flex h-full flex-col rounded-md border border-border bg-surface p-5 transition-colors duration-200 hover:border-text-muted sm:p-6">
+    <article className="flex h-full flex-col rounded-md border border-border bg-surface p-5 sm:p-6">
       <h3 className="text-center text-xl leading-tight font-extrabold tracking-tight text-text-primary">
         {plan.name}{" "}
         <span className="text-sm leading-snug font-bold text-text-secondary">
@@ -45,9 +45,9 @@ export function PlanCard({ plan }: { plan: SubscriptionPlan }) {
         )}
       </ul>
       <Link
-        href="/subscription"
+        href="/subscribe"
         aria-label={`Subscribe to ${plan.name} at ₹${plan.price} per month`}
-        className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-md bg-accent px-6 text-sm font-bold text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-pressed"
+        className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-md bg-accent px-6 text-sm font-bold text-on-accent transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_12px_28px_rgba(255,205,69,0.45)] active:translate-y-0 active:scale-[0.99] active:bg-accent-pressed motion-reduce:transition-none motion-reduce:hover:translate-y-0"
       >
         {plan.ctaLabel}
       </Link>

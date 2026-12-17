@@ -204,7 +204,7 @@ export default function WhoWeAre() {
                   className="animate-float-y h-full w-full"
                   style={{
                     borderRadius: "100px",
-                    background: "rgb(255 182 39 / 0.16)",
+                    background: "rgb(255 205 69 / 0.16)",
                   }}
                 />
               </div>

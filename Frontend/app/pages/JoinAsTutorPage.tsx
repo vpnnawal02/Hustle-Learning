@@ -237,7 +237,7 @@ function CardBody({ item }: { item: InfoCard }) {
 }
 
 const CARD_CLS =
-  "flex h-full flex-col rounded-md border border-[#E5E7EF] bg-white p-6 shadow-[0_2px_12px_rgba(20,33,61,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-[0_18px_36px_-16px_rgba(20,33,61,0.28)]";
+  "flex h-full flex-col rounded-md border border-[#E5E7EF] bg-white p-6 shadow-[0_2px_12px_rgba(20,33,61,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-[0_18px_36px_-16px_rgba(20,33,61,0.28)]";
 
 function Rail({ items, linked }: { items: InfoCard[]; linked: boolean }) {
   return (
@@ -512,7 +512,7 @@ export default function JoinAsTutorPage() {
           </Reveal>
           <div className="mt-8 grid gap-4 md:grid-cols-2 lg:gap-6">
             <Reveal className="h-full">
-              <article className="flex h-full flex-col rounded-md bg-[#E3F1E8] p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_18px_36px_-16px_rgba(20,33,61,0.3)] sm:p-8">
+              <article className="flex h-full flex-col rounded-md bg-[#E3F1E8] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-16px_rgba(20,33,61,0.3)] sm:p-8">
                 <p className="text-5xl font-extrabold tracking-tight text-brand-navy">
                   0%
                 </p>
@@ -526,7 +526,7 @@ export default function JoinAsTutorPage() {
               </article>
             </Reveal>
             <Reveal delay={100} className="h-full">
-              <article className="flex h-full flex-col rounded-md bg-[#FDEBC8] p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_18px_36px_-16px_rgba(20,33,61,0.3)] sm:p-8">
+              <article className="flex h-full flex-col rounded-md bg-[#FDEBC8] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-16px_rgba(20,33,61,0.3)] sm:p-8">
                 <p className="text-5xl font-extrabold tracking-tight text-brand-navy">
                   50%
                 </p>
@@ -608,7 +608,7 @@ export default function JoinAsTutorPage() {
               <Link
                 href="/join-as-tutor/register"
                 aria-label="Register for home tuition opportunities"
-                className="flex h-full flex-col rounded-md bg-[#FDEBC8] p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_18px_36px_-16px_rgba(20,33,61,0.3)] sm:p-8"
+                className="flex h-full flex-col rounded-md bg-[#FDEBC8] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-16px_rgba(20,33,61,0.3)] sm:p-8"
               >
                 <span className="flex items-center gap-3">
                   <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/80 text-brand-navy">
@@ -630,7 +630,7 @@ export default function JoinAsTutorPage() {
               <Link
                 href="/join-as-tutor/register"
                 aria-label="Register for online tuition opportunities"
-                className="flex h-full flex-col rounded-md bg-[#E3EDFA] p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_18px_36px_-16px_rgba(20,33,61,0.3)] sm:p-8"
+                className="flex h-full flex-col rounded-md bg-[#E3EDFA] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-16px_rgba(20,33,61,0.3)] sm:p-8"
               >
                 <span className="flex items-center gap-3">
                   <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/80 text-brand-navy">
@@ -702,7 +702,7 @@ export default function JoinAsTutorPage() {
           </Reveal>
           <div className="mt-8 grid gap-4 md:grid-cols-2 lg:gap-6">
             <Reveal className="h-full">
-              <article className="flex h-full flex-col rounded-md border border-[#E5E7EF] bg-white p-6 shadow-[0_2px_12px_rgba(20,33,61,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-[0_18px_36px_-16px_rgba(20,33,61,0.28)] sm:p-7">
+              <article className="flex h-full flex-col rounded-md border border-[#E5E7EF] bg-white p-6 shadow-[0_2px_12px_rgba(20,33,61,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-[0_18px_36px_-16px_rgba(20,33,61,0.28)] sm:p-7">
                 <span className="flex items-center gap-3">
                   <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#E9EAFB] text-brand-navy">
                     <ShieldCheck size={22} strokeWidth={2} aria-hidden="true" />
@@ -718,7 +718,7 @@ export default function JoinAsTutorPage() {
               </article>
             </Reveal>
             <Reveal delay={100} className="h-full">
-              <article className="flex h-full flex-col rounded-md border border-[#E5E7EF] bg-white p-6 shadow-[0_2px_12px_rgba(20,33,61,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-[0_18px_36px_-16px_rgba(20,33,61,0.28)] sm:p-7">
+              <article className="flex h-full flex-col rounded-md border border-[#E5E7EF] bg-white p-6 shadow-[0_2px_12px_rgba(20,33,61,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-[0_18px_36px_-16px_rgba(20,33,61,0.28)] sm:p-7">
                 <span className="flex items-center gap-3">
                   <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#E3F1E8] text-brand-navy">
                     <FileBadge size={22} strokeWidth={2} aria-hidden="true" />
@@ -805,22 +805,22 @@ export default function JoinAsTutorPage() {
         {/* ---------- Final CTA ---------- */}
         <section
           aria-labelledby="join-cta-heading"
-          className="border-t border-border bg-brand-navy"
+          className="border-t border-border bg-[#ffe6b3]"
         >
           <div className="mx-auto flex w-full max-w-[var(--container-wide)] flex-col items-start gap-5 px-4 py-10 md:px-6 md:py-14 lg:flex-row lg:items-center lg:justify-between">
             <Reveal variant="up">
               <h2
                 id="join-cta-heading"
-                className="max-w-[24ch] text-3xl leading-[1.1] text-balance text-brand-white sm:text-4xl"
+                className="max-w-[24ch] text-3xl leading-[1.1] text-balance text-brand-navy sm:text-4xl"
               >
                 Ready to Start Your Teaching Journey?
               </h2>
-              <p className="mt-3 max-w-[58ch] text-base leading-[1.6] text-brand-white/75">
+              <p className="mt-3 max-w-[58ch] text-base leading-[1.6] text-brand-navy/80">
                 Your knowledge deserves an opportunity to reach students who
                 need it. Join Hustle Learning, register for free and explore
                 home and online tuition opportunities.
               </p>
-              <p className="mt-2 text-sm font-semibold text-brand-white/85">
+              <p className="mt-2 text-sm font-semibold text-brand-navy/85">
                 Free registration. First placement commission-free.
                 Opportunities across Delhi.
               </p>
@@ -828,7 +828,7 @@ export default function JoinAsTutorPage() {
             <Reveal variant="right" className="shrink-0">
               <Link
                 href="/join-as-tutor/register"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-accent px-7 text-sm font-bold text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-pressed"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-brand-navy px-7 text-sm font-bold text-brand-white transition-colors hover:bg-[#24365c] active:bg-[#0e1828]"
               >
                 Register as a Tutor
                 <ArrowRight size={16} aria-hidden="true" />

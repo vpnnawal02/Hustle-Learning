@@ -61,7 +61,7 @@ export default function OneOnOneClasses() {
           {TUTOR_CARDS.map((card, i) => (
             <Reveal key={card.title} variant="up" delay={i * 90} className="h-full">
               <article
-                className={`flex h-full flex-col rounded-md ${card.bg} p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_18px_36px_-16px_rgba(20,33,61,0.3)] sm:p-7`}
+                className={`flex h-full flex-col rounded-md ${card.bg} p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-16px_rgba(20,33,61,0.3)] sm:p-7`}
               >
                 <span className="flex items-center gap-3">
                   <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/80 text-brand-navy">
@@ -95,7 +95,7 @@ export default function OneOnOneClasses() {
           <Link
             href="/join-as-tutor"
             aria-label="Join Hustle Learning as a tutor"
-            className="mx-auto mt-4 flex w-full max-w-[1020px] flex-col gap-4 rounded-md bg-[#E9EAFB] p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_18px_36px_-16px_rgba(43,58,143,0.45)] sm:flex-row sm:items-center sm:justify-between sm:p-7 lg:mt-6"
+            className="mx-auto mt-4 flex w-full max-w-[1020px] flex-col gap-4 rounded-md bg-[#E9EAFB] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-16px_rgba(43,58,143,0.45)] sm:flex-row sm:items-center sm:justify-between sm:p-7 lg:mt-6"
           >
             <span>
               <span className="block text-lg font-bold text-brand-navy">

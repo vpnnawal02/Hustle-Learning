@@ -1,9 +1,32 @@
 import Link from "next/link";
-import { ArrowRight, Clock } from "lucide-react";
-import ClassHubCard from "../../components/ClassHubCard";
-import { CLASS_HUB } from "../../components/class-courses";
+import { ArrowRight } from "lucide-react";
+import CourseDirectory from "../../components/CourseDirectory";
+import { classHubDirectoryItems } from "../../components/class-courses";
 import Reveal from "../../components/Reveal";
 import { SectionHeading } from "../../components/typography";
+
+const FEATURES = [
+  {
+    title: "Organised Study Material",
+    text: "Everything you need to study, neatly organised in one place. Access notes, NCERT solutions, worksheets, PYQs and more.",
+  },
+  {
+    title: "Extended Question Bank",
+    text: "No need to buy expensive reference books. Practise hundreds of important questions with solutions to strengthen your concepts.",
+  },
+  {
+    title: "Weekly Assignments",
+    text: "Stay consistent with weekly practice assignments designed to reinforce learning and keep you on track.",
+  },
+  {
+    title: "Sample Papers",
+    text: "No need to purchase separate sample paper books. Get exam-oriented sample papers with solutions, ready to download as PDFs.",
+  },
+  {
+    title: "Drill Mode",
+    text: "Test your knowledge with timed practice sessions. Improve your speed, accuracy and confidence with every drill.",
+  },
+];
 
 export default function PopularCourses() {
   return (
@@ -33,36 +56,40 @@ export default function PopularCourses() {
           </Reveal>
         </div>
 
-        {/* Slider on mobile, grid on desktop — staggered rise, no pinning
-            so every course stays reachable without excess scroll. */}
-        <div className="no-scrollbar -mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-2 md:-mx-6 md:scroll-px-6 md:px-6 lg:mx-auto lg:grid lg:w-full lg:max-w-[1200px] lg:grid-cols-3 lg:overflow-visible lg:px-0 lg:pb-0">
-          {CLASS_HUB.map((info, i) => (
-            <Reveal
-              key={info.slug}
-              variant="up"
-              delay={Math.min(i, 3) * 90}
-              className="w-[84%] shrink-0 snap-start sm:w-[46%] lg:w-auto"
-            >
-              <ClassHubCard info={info} />
+        <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-0 xl:grid-cols-[minmax(0,1fr)_380px]">
+          {/* Course directory (left) */}
+          <div className="min-w-0 lg:border-r lg:border-border lg:pr-10 xl:pr-12">
+            <Reveal variant="up" delay={120}>
+              <CourseDirectory
+                items={classHubDirectoryItems()}
+                ariaLabel="Popular courses by class"
+              />
             </Reveal>
-          ))}
-        </div>
-
-        <div className="mx-auto mt-6 flex w-full flex-col gap-3 rounded-md border border-accent/50 bg-accent/10 p-5 sm:flex-row sm:items-center sm:gap-4 lg:max-w-[1200px]">
-          <span
-            aria-hidden="true"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-accent text-on-accent"
-          >
-            <Clock size={18} strokeWidth={2} />
-          </span>
-          <div className="min-w-0">
-            <p className="text-sm font-bold text-text-primary">
-              More classes on the way — coming soon
-            </p>
-            <p className="mt-0.5 text-sm leading-snug text-text-secondary">
-              Class 11 &amp; 12 · JEE Mains / Advanced · NEET batches.
-            </p>
           </div>
+
+          {/* Feature list (right), starting level with the directory */}
+          <aside
+            aria-label="The Hustle Advantage"
+            className="border-t border-border pt-8 lg:border-t-0 lg:pt-0 lg:pl-10 xl:pl-12"
+          >
+            <Reveal variant="up" delay={120}>
+              <div className="flex flex-col divide-y divide-border">
+                {FEATURES.map((feature, i) => (
+                  <div
+                    key={feature.title}
+                    className={i === 0 ? "pb-5" : "py-5 last:pb-0"}
+                  >
+                    <h3 className="text-[15px] font-bold tracking-tight text-text-primary">
+                      {feature.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-text-secondary">
+                      {feature.text}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </aside>
         </div>
       </div>
     </section>
