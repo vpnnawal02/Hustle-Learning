@@ -213,11 +213,12 @@ export const PRICING_FAQS: { question: string; answer: string }[] = [
   {
     question: "How much does personal home tutoring cost?",
     answer:
-      "Personal home tutoring starts at ₹4,999. The final price depends on the student's class, subjects, location and tuition requirements.",
+      "Personal home tutoring starts at ₹350 per hour or ₹5,000 per month, and includes a FREE Hustle Learning subscription worth ₹199/month. The final price depends on the student's class, subjects, location and tuition requirements.",
   },
   {
     question: "How much does personal online tutoring cost?",
-    answer: "Personal online tutoring starts at ₹499 per hour.",
+    answer:
+      "Personal online tutoring starts at ₹500 per hour, and includes a FREE Hustle Learning subscription worth ₹199/month.",
   },
   {
     question:

@@ -9,7 +9,7 @@ export default function SubscriptionPlans() {
       aria-labelledby="subscription-heading"
       className="border-b border-border bg-accent/10"
     >
-      <div className="mx-auto w-full max-w-[var(--container-wide)] px-4 pt-10 pb-12 md:px-6 md:pb-16">
+      <div className="mx-auto w-full max-w-[var(--container-wide)] px-4 py-10 md:px-6 md:py-14">
         <Reveal>
           <SectionHeading
             titleId="subscription-heading"

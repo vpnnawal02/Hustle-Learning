@@ -3,15 +3,17 @@ import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
-  CalendarClock,
+  Clock,
   Check,
+  Gift,
   GraduationCap,
+  House,
   MapPin,
+  MonitorSmartphone,
   NotebookPen,
   Pencil,
-  Phone,
   ShieldCheck,
-  UserRound,
+  User,
   Users,
   ChevronDown,
 } from "lucide-react";
@@ -22,7 +24,6 @@ import AreasSearch, { type TuitionRegion } from "./home-tuitions/AreasSearch";
 import HowItWorks from "./home-tuitions/HowItWorks";
 import heroImg from "../assets/images/home-tuitions.png";
 import homeTutorImg from "../assets/images/personal-home-tutor.png";
-import onlineTutorImg from "../assets/images/personal-online-tutor.png";
 import { CONTACT } from "../components/navbar/navbar-data";
 
 export const TUITION_REGIONS: TuitionRegion[] = [
@@ -40,6 +41,23 @@ export const TUITION_REGIONS: TuitionRegion[] = [
       "Moti Nagar",
       "Subhash Nagar",
       "Hari Nagar",
+      "Tagore Garden",
+      "Ramesh Nagar",
+      "Bali Nagar",
+      "Ashok Nagar",
+      "Fateh Nagar",
+      "Meera Bagh",
+      "Nangloi",
+      "Mundka",
+      "Shadipur",
+      "Shivaji Place",
+      "Vikas Nagar",
+      "Nawada",
+      "Mohan Garden",
+      "Keshopur",
+      "Paschim Puri",
+      "Shiv Ram Park",
+      "Tihar Village",
     ],
   },
   {
@@ -53,6 +71,42 @@ export const TUITION_REGIONS: TuitionRegion[] = [
       "Mukherjee Nagar",
       "Civil Lines",
       "Jahangirpuri",
+      "Rani Bagh",
+      "Prashant Vihar",
+      "Mangolpuri",
+      "Sultanpuri",
+      "Kirari",
+      "Nangloi Jat",
+      "Keshav Puram",
+      "Shakurpur",
+      "Wazirpur",
+      "Rithala",
+      "Badli",
+      "Samaypur",
+      "Haiderpur",
+      "Bawana",
+      "Narela",
+      "Alipur",
+      "Begumpur",
+      "Karala",
+      "Sultanpur Dabas",
+      "Pooth Khurd",
+      "Rohini Sector 3",
+      "Rohini Sector 5",
+      "Rohini Sector 7",
+      "Rohini Sector 8",
+      "Rohini Sector 9",
+      "Rohini Sector 11",
+      "Rohini Sector 13",
+      "Rohini Sector 14",
+      "Rohini Sector 15",
+      "Rohini Sector 16",
+      "Rohini Sector 17",
+      "Rohini Sector 18",
+      "Rohini Sector 19",
+      "Rohini Sector 21",
+      "Rohini Sector 22",
+      "Rohini Sector 24",
     ],
   },
   {
@@ -64,6 +118,19 @@ export const TUITION_REGIONS: TuitionRegion[] = [
       "Burari",
       "Timarpur",
       "Adarsh Nagar",
+      "Azadpur",
+      "Shakti Nagar",
+      "Gulabi Bagh",
+      "Kashmere Gate",
+      "Sadar Bazar",
+      "Majnu Ka Tilla",
+      "Derawal Nagar",
+      "Sarai Rohilla",
+      "Tis Hazari",
+      "Wazirabad",
+      "Shastri Nagar",
+      "Roop Nagar",
+      "Kamla Nagar Extension",
     ],
   },
   {
@@ -77,6 +144,24 @@ export const TUITION_REGIONS: TuitionRegion[] = [
       "Vivek Vihar",
       "Laxmi Nagar",
       "Preet Vihar",
+      "Nand Nagri",
+      "Seemapuri",
+      "Gokalpuri",
+      "Karawal Nagar",
+      "Mustafabad",
+      "Babarpur",
+      "Jaffrabad",
+      "Shastri Park",
+      "Sonia Vihar",
+      "Khajuri Khas",
+      "Johripur",
+      "Ganga Vihar",
+      "Mandoli",
+      "Tahirpur",
+      "Jyoti Nagar",
+      "Yamuna Vihar Extension",
+      "Maujpur",
+      "Kardampuri",
     ],
   },
   {
@@ -90,6 +175,26 @@ export const TUITION_REGIONS: TuitionRegion[] = [
       "Geeta Colony",
       "Pandav Nagar",
       "Vasundhara Enclave",
+      "Shakarpur",
+      "Nirman Vihar",
+      "New Ashok Nagar",
+      "Trilokpuri",
+      "Kalyanpuri",
+      "Kondli",
+      "Ghazipur",
+      "Mandawali",
+      "East Vinod Nagar",
+      "West Vinod Nagar",
+      "Vishwas Nagar",
+      "Surajmal Vihar",
+      "Yojana Vihar",
+      "Savita Vihar",
+      "Swasthya Vihar",
+      "Dayanand Vihar",
+      "Jagriti Enclave",
+      "Geeta Colony Extension",
+      "Gandhi Nagar",
+      "Jhilmil Colony",
     ],
   },
   {
@@ -105,6 +210,32 @@ export const TUITION_REGIONS: TuitionRegion[] = [
       "Defence Colony",
       "Lajpat Nagar",
       "Vasant Kunj",
+      "Mehrauli",
+      "Chhatarpur",
+      "Munirka",
+      "Safdarjung Enclave",
+      "Sarvodaya Enclave",
+      "Siri Fort",
+      "Shahpur Jat",
+      "Panchsheel Park",
+      "Gulmohar Park",
+      "Yusuf Sarai",
+      "Chirag Delhi",
+      "Sheikh Sarai",
+      "Khanpur",
+      "Sangam Vihar",
+      "Deoli",
+      "Madangir",
+      "Andrews Ganj",
+      "Amar Colony",
+      "East of Kailash",
+      "Panchsheel Enclave",
+      "Greater Kailash II",
+      "Kailash Colony",
+      "Nehru Place",
+      "Ber Sarai",
+      "Jia Sarai",
+      "Katwaria Sarai",
     ],
   },
   {
@@ -118,6 +249,33 @@ export const TUITION_REGIONS: TuitionRegion[] = [
       "Dabri",
       "Kapashera",
       "Chhawla",
+      "Mahavir Enclave",
+      "Bindapur",
+      "Matiala",
+      "Kakrola",
+      "Bijwasan",
+      "Raj Nagar",
+      "Palam Colony",
+      "Sadh Nagar",
+      "Manglapuri",
+      "Dashrath Puri",
+      "Nasirpur",
+      "Sagarpur",
+      "Goyla Dairy",
+      "Chhawla Extension",
+      "Dwarka Sector 6",
+      "Dwarka Sector 7",
+      "Dwarka Sector 10",
+      "Dwarka Sector 12",
+      "Dwarka Sector 13",
+      "Dwarka Sector 14",
+      "Dwarka Sector 19",
+      "Dwarka Sector 21",
+      "Dwarka Sector 22",
+      "Dwarka Sector 23",
+      "Dhaula Kuan",
+      "Jharoda Kalan",
+      "Dichaon Kalan",
     ],
   },
   {
@@ -130,6 +288,22 @@ export const TUITION_REGIONS: TuitionRegion[] = [
       "Daryaganj",
       "Chandni Chowk",
       "Connaught Place",
+      "Rajinder Nagar",
+      "South Patel Nagar",
+      "West Patel Nagar",
+      "East Patel Nagar",
+      "Mandi House",
+      "ITO",
+      "Pragati Maidan",
+      "Motia Khan",
+      "Pusa Road",
+      "Dev Nagar",
+      "Jhandewalan",
+      "Anand Parbat",
+      "Nabi Karim",
+      "Jama Masjid",
+      "Dariba Kalan",
+      "Sadar Bazar Extension",
     ],
   },
   {
@@ -140,125 +314,77 @@ export const TUITION_REGIONS: TuitionRegion[] = [
       "Lodhi Colony",
       "Golf Links",
       "Barakhamba Road",
+      "Khan Market",
+      "Gole Market",
+      "Moti Bagh",
+      "R.K. Puram",
+      "Sarojini Nagar",
+      "INA Colony",
+      "Netaji Nagar",
+      "Laxmibai Nagar",
+      "Pragati Vihar",
+      "Shankar Vihar",
+      "Shanti Niketan",
+      "Anand Niketan",
+      "West End",
+      "Vasant Enclave",
+      "Diplomatic Enclave",
+      "Jor Bagh Extension",
     ],
   },
 ];
 
 const WHY_CARDS = [
   {
-    icon: UserRound,
+    icon: User,
     chip: "bg-[#E9EAFB]",
-    title: "Individual attention",
-    text: "One-to-one home tuitions in Delhi mean the tutor teaches only your child — every doubt is heard and solved in the same session.",
+    title: "Individual Attention",
+    text: "One tutor focuses entirely on your child's learning.",
   },
   {
-    icon: CalendarClock,
+    icon: Clock,
     chip: "bg-[#FDEBC8]",
-    title: "Flexible scheduling",
-    text: "Morning or evening slots at your home in Delhi. Reschedule easily around school tests, travel and family plans.",
+    title: "Flexible Timings",
+    text: "Choose convenient morning or evening classes.",
   },
   {
     icon: GraduationCap,
     chip: "bg-[#E3F1E8]",
-    title: "Subject expertise",
-    text: "Verified home tutors in Delhi for Maths, Science, English, Social Science, Physics, Chemistry, Biology and more.",
+    title: "Experienced Teaching",
+    text: "Get guidance in Maths, Science, English and other subjects.",
   },
   {
-    icon: NotebookPen,
+    icon: BookOpen,
     chip: "bg-[#ECE9FA]",
-    title: "Regular practice",
-    text: "Chapter-wise worksheets, revision notes and test practice after every topic — so concepts stay exam-ready.",
+    title: "Regular Practice",
+    text: "Strengthen concepts with worksheets, revision and tests.",
   },
 ];
-
-function WhyCard({ item }: { item: (typeof WHY_CARDS)[number] }) {
-  const Icon = item.icon;
-  return (
-    <article className="flex h-full flex-col rounded-md border border-[#E5E7EF] bg-white p-6 shadow-[0_2px_12px_rgba(20,33,61,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-[0_18px_36px_-16px_rgba(20,33,61,0.28)]">
-      <span className="flex items-center gap-3">
-        <span
-          className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg ${item.chip} text-brand-navy`}
-        >
-          <Icon size={22} strokeWidth={2} aria-hidden="true" />
-        </span>
-        <h3 className="text-lg font-bold text-text-primary">{item.title}</h3>
-      </span>
-      <p className="mt-3 text-sm leading-[1.65] text-text-secondary">
-        {item.text}
-      </p>
-    </article>
-  );
-}
-
-function WhyCta() {
-  return (
-    <article className="flex h-full flex-col justify-center gap-4 rounded-md bg-[#E5E7FB] p-6 text-center transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-16px_rgba(43,58,143,0.45)] sm:p-7 lg:flex-row lg:items-center lg:gap-8 lg:text-left">
-      <span className="min-w-0 flex-1">
-        <span className="block text-lg leading-snug font-extrabold text-brand-navy">
-          Let&apos;s find the right home tutor for your child?
-        </span>
-        <span className="mt-2 block text-sm leading-relaxed text-brand-navy/70">
-          Free demo at home · Regular progress updates for parents
-        </span>
-      </span>
-      <Link
-        href="/hire-a-tutor"
-        className="inline-flex h-12 shrink-0 items-center justify-center rounded-md bg-accent px-8 text-sm font-bold text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-pressed"
-      >
-        Book a free demo
-      </Link>
-    </article>
-  );
-}
 
 const CLASS_GROUPS = [
   {
     icon: Pencil,
     bg: "bg-[#FDEBC8]",
     band: "Classes 1–5",
-    label: "Primary learning",
     text: "Reading, writing, Maths foundations and good study habits at home. Patient home tutors who make young learners confident.",
-    subjects: "English · Hindi · Maths · EVS",
   },
   {
     icon: BookOpen,
     bg: "bg-[#E3EDFA]",
     band: "Classes 6–8",
-    label: "Middle school",
     text: "Concept clarity in Science, Maths and Social Science before board pressure begins. Daily doubt-solving and revision discipline.",
-    subjects: "Maths · Science · English · Social Science",
   },
   {
     icon: NotebookPen,
     bg: "bg-[#E3F1E8]",
     band: "Classes 9–10",
-    label: "Board preparation",
     text: "NCERT-first board strategy with sample papers, PYQs and timed practice. Home tutors in Delhi for high-scoring Class 10 boards.",
-    subjects: "Maths · Science · English · Social Science",
   },
   {
     icon: GraduationCap,
     bg: "bg-[#E9EAFB]",
     band: "Classes 11–12",
-    label: "Senior secondary",
     text: "Science, Commerce and Humanities with school + JEE / NEET alignment. Structured plans for board and competitive goals together.",
-    subjects:
-      "Physics · Chemistry · Maths · Biology · Accounts · Business Studies · Economics · Pol. Science · History",
-  },
-];
-
-const TUTOR_TYPES = [
-  {
-    title: "Primary & middle-school tutors",
-    text: "Patient, school-syllabus experts for Classes 1–8. Focus on foundations, handwriting, mental maths and regular revision at home.",
-  },
-  {
-    title: "Board-exam tutors (9–10)",
-    text: "NCERT specialists who teach answer-writing, diagrams, numericals and paper presentation for Delhi board toppers.",
-  },
-  {
-    title: "Senior & competitive tutors (11–12)",
-    text: "Subject specialists for Science, Commerce and Humanities streams — Accounts, Economics, Pol. Science and more, plus JEE / NEET foundations.",
   },
 ];
 
@@ -271,7 +397,7 @@ export const HOME_TUITION_FAQS = [
   {
     question: "What is the fee for home tutors in Delhi?",
     answer:
-      "Personal home tuitions in Delhi with Hustle Learning start at ₹4,999 per month. Final pricing depends on the student's class, subjects, number of sessions per week, and your location in Delhi. Share your requirement and our counsellor will confirm the exact fee on WhatsApp before the demo.",
+      "Personal home tuitions in Delhi with Hustle Learning start at ₹350 per hour or ₹5,000 per month, and include a FREE Hustle Learning subscription worth ₹199/month. Final pricing depends on the student's class, subjects, number of sessions per week, and your location in Delhi. Share your requirement and our counsellor will confirm the exact fee on WhatsApp before the demo.",
   },
   {
     question: "Which classes and subjects do your home tutors cover?",
@@ -306,27 +432,9 @@ export const HOME_TUITION_FAQS = [
   {
     question: "Do you offer online tuitions if home tuition slots are full?",
     answer:
-      "Yes. If a home tutor is not immediately available in your locality, you can start with personal online tuitions (starting at ₹499 per hour) and move to home tuition later. Both follow the same personalised study plan. See all options on our pricing page.",
+      "Yes. If a home tutor is not immediately available in your locality, you can start with personal online tuitions (starting at ₹500 per hour) and move to home tuition later. Both follow the same personalised study plan and include a FREE Hustle Learning subscription worth ₹199/month. See all options on our pricing page.",
   },
 ];
-
-function CheckList({ items }: { items: string[] }) {
-  return (
-    <ul className="flex flex-col gap-2.5">
-      {items.map((item) => (
-        <li key={item} className="flex gap-2.5">
-          <Check
-            aria-hidden="true"
-            size={18}
-            strokeWidth={2.5}
-            className="mt-0.5 shrink-0 text-text-primary"
-          />
-          <span className="text-sm leading-[1.6] text-text-secondary">{item}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 export default function HomeTuitionsPage() {
   return (
@@ -346,9 +454,6 @@ export default function HomeTuitionsPage() {
                 >
                   Home Tuitions in Delhi with Verified Home Tutors
                 </h1>
-                <p className="mt-3 max-w-[30ch] text-xl leading-snug font-bold text-brand-white/85 sm:text-2xl">
-                  One Student. One Teacher. Full Attention at Home.
-                </p>
                 <p className="mt-4 max-w-[62ch] text-base leading-[1.6] text-brand-white/75">
                   Looking for trusted{" "}
                   <strong className="font-semibold text-brand-white">
@@ -422,21 +527,21 @@ export default function HomeTuitionsPage() {
                 Search tutors by area
               </span>
               <span className="max-w-[26ch] text-sm leading-snug text-brand-navy/70">
-                Browse 70+ localities across 9 Delhi regions
+                Browse 250+ localities across 9 Delhi regions
               </span>
             </Link>
             <Link
-              href="#tutors"
+              href="#how-it-works"
               className="flex aspect-[16/10] flex-col sm:aspect-[4/3] items-center justify-center gap-2 rounded-md bg-[#E4EDFA] p-6 text-center transition-transform duration-200 hover:-translate-y-0.5"
             >
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-navy text-brand-white">
                 <Users size={22} aria-hidden="true" />
               </span>
               <span className="text-lg font-bold text-brand-navy">
-                See our tutors
+                How booking works
               </span>
               <span className="max-w-[26ch] text-sm leading-snug text-brand-navy/70">
-                Verified primary, board and competitive tutors
+                Free demo to regular classes in 2–3 days
               </span>
             </Link>
             <Link
@@ -453,99 +558,6 @@ export default function HomeTuitionsPage() {
                 Classes 1–5, 6–8, 9–10 and 11–12 covered
               </span>
             </Link>
-          </div>
-        </section>
-
-        {/* ---------- Why choose us ---------- */}
-        <section
-          aria-labelledby="why-heading"
-          id="why"
-          className="scroll-mt-24 bg-[#F3F4F9] py-10 md:py-14"
-        >
-          <div className="mx-auto w-full max-w-[var(--container-wide)] px-4 md:px-6">
-          <Reveal>
-            <SectionHeading
-              titleId="why-heading"
-              title="Why parents choose our home tuitions in Delhi"
-              description="Home tuition works when teaching is personal, consistent and transparent. Every Hustle Learning home tutor in Delhi follows the same one-to-one discipline — individual attention, a plan built for your child, and regular updates for parents."
-            />
-          </Reveal>
-          <div className="mx-auto mt-8 hidden max-w-[1120px] gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-            {WHY_CARDS.map((item, i) => (
-              <Reveal key={item.title} delay={i * 80} className="h-full">
-                <WhyCard item={item} />
-              </Reveal>
-            ))}
-            <Reveal delay={320} className="h-full sm:col-span-2">
-              <WhyCta />
-            </Reveal>
-          </div>
-          <div className="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-2 sm:hidden">
-            {WHY_CARDS.map((item, i) => (
-              <Reveal
-                key={item.title}
-                delay={Math.min(i, 3) * 70}
-                className="w-[80%] shrink-0 snap-start"
-              >
-                <WhyCard item={item} />
-              </Reveal>
-            ))}
-          </div>
-          <div className="mt-4 sm:hidden">
-            <WhyCta />
-          </div>
-          </div>
-        </section>
-
-        <hr aria-hidden="true" className="border-border" />
-
-        {/* ---------- Teaching approach ---------- */}
-        <section
-          aria-labelledby="approach-heading"
-          id="approach"
-          className="bg-surface-muted/60"
-        >
-          <div className="mx-auto grid w-full max-w-[var(--container-wide)] scroll-mt-24 items-center gap-10 px-4 py-10 md:px-6 md:py-14 lg:grid-cols-2">
-            <Reveal variant="left">
-              <figure className="overflow-hidden rounded-md border border-border bg-surface">
-                <span className="relative block aspect-[4/3] w-full">
-                  <Image
-                    src={homeTutorImg}
-                    alt="Personal home tutor explaining a concept to a student during a one-to-one session"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 620px"
-                    loading="lazy"
-                    className="object-cover object-center"
-                  />
-                </span>
-              </figure>
-            </Reveal>
-            <Reveal variant="right">
-              <SectionHeading
-                titleId="approach-heading"
-                title="A teaching approach built for home learning"
-                description="No noisy batches, no rushed syllabus. Your child's home tutor in Delhi starts with a short level check, then builds a chapter-wise plan around school exams — with practice and revision baked into every week."
-              />
-              <div className="mt-5">
-                <CheckList
-                  items={[
-                    "Level check + study plan based on school syllabus and exam dates.",
-                    "Concept-first teaching with NCERT examples, diagrams and numericals.",
-                    "Chapter-wise worksheets and revision notes after every topic.",
-                    "Regular tests, mistake review and parent updates on WhatsApp.",
-                    "Parent involvement: short monthly review of progress and next goals.",
-                  ]}
-                />
-              </div>
-              <p className="mt-5 rounded-md border border-border bg-surface p-4 text-sm leading-[1.65] text-text-secondary">
-                <strong className="font-semibold text-text-primary">
-                  For parents:
-                </strong>{" "}
-                you always know what was taught, what is pending and how your
-                child scored. Home tuitions in Delhi work best when tutor,
-                student and parent stay aligned — we make that easy.
-              </p>
-            </Reveal>
           </div>
         </section>
 
@@ -576,14 +588,8 @@ export default function HomeTuitionsPage() {
                       {group.band}
                     </h3>
                   </span>
-                  <p className="mt-3 w-fit rounded-full bg-white/70 px-3 py-1 text-[12px] font-bold text-brand-navy">
-                    {group.label}
-                  </p>
                   <p className="mt-3 text-sm leading-[1.65] text-brand-navy/80">
                     {group.text}
-                  </p>
-                  <p className="mt-3 text-[13px] font-semibold text-brand-navy">
-                    {group.subjects}
                   </p>
                   <div className="mt-auto pt-4">
                     <Link
@@ -609,50 +615,6 @@ export default function HomeTuitionsPage() {
             </Link>{" "}
             for faster revision.
           </p>
-        </section>
-
-        <hr aria-hidden="true" className="border-border" />
-
-        {/* ---------- Tutors ---------- */}
-        <section
-          aria-labelledby="tutors-heading"
-          id="tutors"
-          className="bg-surface-muted/60"
-        >
-          <div className="mx-auto w-full max-w-[var(--container-wide)] scroll-mt-24 px-4 py-10 md:px-6 md:py-14">
-            <Reveal>
-              <SectionHeading
-                titleId="tutors-heading"
-                title="See our home tutors in Delhi"
-                description="You do not pick from a random list. Tell us your class, subjects and locality — we shortlist verified home tutors near you and confirm a free demo at your home."
-              />
-            </Reveal>
-            <div className="mt-8 grid gap-4 lg:grid-cols-3 lg:gap-6">
-              {TUTOR_TYPES.map((t, i) => (
-                <Reveal key={t.title} delay={Math.min(i, 2) * 90} className="h-full">
-                  <Link
-                    href="/hire-a-tutor"
-                    aria-label={`Request ${t.title} in Delhi`}
-                    className="flex h-full flex-col rounded-md border border-border bg-surface p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-[0_18px_36px_-16px_rgba(20,33,61,0.28)] sm:p-7"
-                  >
-                    <h3 className="text-lg font-bold text-text-primary">
-                      {t.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-[1.65] text-text-secondary">
-                      {t.text}
-                    </p>
-                  </Link>
-                </Reveal>
-              ))}
-            </div>
-            <Reveal>
-              <p className="mt-6 flex flex-wrap items-center gap-2 text-sm text-text-secondary">
-                <ShieldCheck size={16} aria-hidden="true" className="text-green-700" />
-                ID-verified tutors · Subject assessment · Trial teaching check ·
-                Free demo at home before you pay.
-              </p>
-            </Reveal>
-          </div>
         </section>
 
         {/* ---------- How it works ---------- */}
@@ -690,7 +652,101 @@ export default function HomeTuitionsPage() {
           </div>
         </section>
 
-        <hr aria-hidden="true" className="border-border" />
+        {/* ---------- Why choose us + teaching approach (combined) ---------- */}
+        <section
+          aria-labelledby="why-heading"
+          id="why"
+          className="scroll-mt-24 bg-[#F3F4F9]"
+        >
+          <div className="mx-auto w-full max-w-[var(--container-wide)] px-4 py-10 md:px-6 md:py-14">
+            <Reveal variant="right">
+              <SectionHeading
+                titleId="why-heading"
+                title="Personalised Home Tuition for Better Learning"
+                description="One-to-one home tuition in Delhi with dedicated attention, experienced tutors and learning support tailored to your child's needs."
+              />
+            </Reveal>
+            <div className="mt-10 grid items-center gap-10 lg:mt-12 lg:grid-cols-[42%_58%] lg:gap-12">
+            <Reveal variant="left">
+              <figure className="overflow-hidden rounded-md border border-border bg-surface">
+                <span className="relative block aspect-[4/3] w-full">
+                  <Image
+                    src={homeTutorImg}
+                    alt="Personal home tutor explaining a concept to a student during a one-to-one session"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 620px"
+                    loading="lazy"
+                    className="object-cover object-center"
+                  />
+                </span>
+              </figure>
+            </Reveal>
+            <Reveal variant="right">
+              <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+                {WHY_CARDS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div key={item.title} className="flex gap-3">
+                      <span
+                        aria-hidden="true"
+                        className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md ${item.chip} text-brand-navy`}
+                      >
+                        <Icon size={19} strokeWidth={2} aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0">
+                        <h3 className="text-[15px] font-bold text-text-primary">
+                          {item.title}
+                        </h3>
+                        <p className="mt-0.5 text-[13px] leading-snug text-text-secondary">
+                          {item.text}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="mt-6 border-t border-dashed border-border pt-5">
+                <h3 className="text-lg font-bold text-text-primary">
+                  How We Support Your Child
+                </h3>
+                <ul className="mt-2.5 flex flex-col gap-2">
+                  {[
+                    "Learning plans based on school syllabus and academic needs.",
+                    "Regular practice through worksheets and chapter-wise tests.",
+                    "Progress updates to parents through WhatsApp.",
+                  ].map((item) => (
+                    <li key={item} className="flex gap-2.5">
+                      <Check
+                        aria-hidden="true"
+                        size={16}
+                        strokeWidth={2.5}
+                        className="mt-0.5 shrink-0 text-brand-navy"
+                      />
+                      <span className="text-[13px] leading-snug text-text-secondary">
+                        {item}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-6 flex flex-col gap-3.5 border-t border-dashed border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
+                <h3 className="text-lg font-bold text-text-primary">
+                  Looking for the right home tutor?
+                </h3>
+                <Link
+                  href="/hire-a-tutor"
+                  className="hl-directional inline-flex h-12 w-full shrink-0 items-center justify-center gap-2 rounded-md bg-brand-navy px-7 text-sm font-bold text-brand-white transition-all duration-200 hover:bg-[#24365c] hover:shadow-[0_12px_28px_rgba(20,33,61,0.28)] active:scale-[0.98] sm:w-auto"
+                >
+                  Book a Free Demo
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </div>
+            </Reveal>
+            </div>
+          </div>
+        </section>
 
         {/* ---------- Areas ---------- */}
         <section
@@ -702,7 +758,7 @@ export default function HomeTuitionsPage() {
             <SectionHeading
               titleId="areas-heading"
               title="Search home tutors by area in Delhi"
-              description="We provide home tuitions in Delhi across 9 regions and 70+ localities. Search your area below — if your locality is listed, a verified home tutor can usually reach your home for a free demo."
+              description="We provide home tuitions in Delhi across 9 regions and 250+ localities — including individual Dwarka and Rohini sectors. Search your area below — if your locality is listed, a verified home tutor can usually reach your home for a free demo."
             />
           </Reveal>
           <AreasSearch regions={TUITION_REGIONS} />
@@ -719,14 +775,13 @@ export default function HomeTuitionsPage() {
           </p>
         </section>
 
-        <hr aria-hidden="true" className="border-border" />
-
-        {/* ---------- Pricing ---------- */}
+        {/* ---------- Pricing (Personalised Learning style) ---------- */}
         <section
           aria-labelledby="pricing-heading"
           id="pricing"
-          className="mx-auto w-full max-w-[var(--container-wide)] scroll-mt-24 px-4 py-10 md:px-6 md:py-14"
+          className="scroll-mt-24 bg-[#EAF0FA]"
         >
+          <div className="mx-auto w-full max-w-[var(--container-wide)] px-4 py-10 md:px-6 md:py-14">
           <Reveal>
             <SectionHeading
               titleId="pricing-heading"
@@ -734,72 +789,131 @@ export default function HomeTuitionsPage() {
               description="No hidden charges. Know the starting price upfront — confirm the exact fee for your class and locality before the demo."
             />
           </Reveal>
-          <div className="mt-8 grid gap-4 lg:grid-cols-2 lg:gap-6">
+          <div className="mx-auto mt-10 grid w-full max-w-[1020px] gap-6 md:grid-cols-2 lg:gap-8">
             <Reveal className="h-full">
-              <article className="flex h-full flex-col rounded-md border-2 border-accent bg-surface p-6 sm:p-8">
-                <h3 className="text-xl font-bold text-text-primary">
-                  Personal Home Tutor
-                </h3>
-                <p className="mt-1 text-sm leading-snug text-text-secondary">
+              <article className="flex h-full flex-col rounded-md border border-border bg-surface p-6 sm:p-7">
+                <div className="flex items-center gap-3.5">
+                  <span aria-hidden="true" className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-[#FDEBC8] text-brand-navy">
+                    <House size={22} strokeWidth={2} aria-hidden="true" />
+                  </span>
+                  <h3 className="text-[22px] leading-tight font-bold text-text-primary">
+                    Personal Home Tutor
+                  </h3>
+                </div>
+                <p className="mt-3 text-[15px] leading-[1.65] text-text-secondary">
                   One-to-one teaching at your home in Delhi with individual
                   attention and parent updates.
                 </p>
-                <p className="mt-4 text-2xl font-extrabold tracking-tight text-text-primary">
-                  Starting at ₹4,999{" "}
-                  <span className="text-sm font-medium text-text-muted">
-                    per month
-                  </span>
-                </p>
-                <div className="mt-4">
-                  <CheckList
-                    items={[
-                      "One-to-one attention at your home.",
-                      "Plan based on school syllabus and exam dates.",
-                      "Regular practice, tests and progress updates.",
-                    ]}
-                  />
+                <div className="mt-5 border-t border-dashed border-border pt-4">
+                  <p className="text-[11px] font-bold tracking-[0.12em] text-text-muted uppercase">
+                    Starting from
+                  </p>
+                  <div className="mt-2 flex flex-wrap items-baseline gap-x-6 gap-y-1">
+                    <p className="text-text-primary">
+                      <span className="text-[26px] leading-none font-extrabold tracking-tight">₹350</span>
+                      <span className="ml-1 text-sm font-medium text-text-secondary">/hour</span>
+                    </p>
+                    <p className="text-text-primary">
+                      <span className="text-[26px] leading-none font-extrabold tracking-tight">₹5,000</span>
+                      <span className="ml-1 text-sm font-medium text-text-secondary">/month</span>
+                    </p>
+                  </div>
                 </div>
-                <Link
-                  href="/hire-a-tutor"
-                  className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-md bg-accent px-6 text-sm font-bold text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-pressed"
-                >
-                  Request a callback
-                </Link>
+                <ul className="mt-5 flex flex-col gap-3">
+                  {[
+                    "One-to-one attention at your home.",
+                    "Plan based on school syllabus and exam dates.",
+                    "Regular practice, tests and progress updates.",
+                  ].map((b) => (
+                    <li key={b} className="flex items-start gap-3">
+                      <span aria-hidden="true" className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-100">
+                        <Check size={12} strokeWidth={3} className="text-amber-700" />
+                      </span>
+                      <span className="text-sm leading-[1.6] text-text-secondary">{b}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-5 inline-flex items-center gap-2 self-start rounded-md border border-amber-200 bg-[#FFF3D6] px-3 py-1.5 text-[13px] leading-snug font-bold text-text-primary">
+                  <Gift size={15} aria-hidden="true" className="shrink-0 text-amber-600" />
+                  FREE Hustle Learning subscription worth ₹199/month
+                </p>
+                <div className="mt-6 flex justify-center">
+                  <Link
+                    href="/hire-a-tutor"
+                    aria-label="Request a callback about personal home tutoring"
+                    className="hl-directional inline-flex h-12 w-full max-w-[320px] items-center justify-center gap-2 rounded-md bg-brand-navy px-7 text-sm font-bold text-brand-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#24365c] hover:shadow-[0_12px_28px_rgba(20,33,61,0.28)] active:scale-[0.98] active:bg-[#0e1828]"
+                  >
+                    Request a callback
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </div>
               </article>
             </Reveal>
             <Reveal delay={100} className="h-full">
-              <article className="flex h-full flex-col rounded-md border border-border bg-surface p-6 sm:p-8">
-                <h3 className="text-xl font-bold text-text-primary">
-                  What decides the final fee?
-                </h3>
-                <p className="mt-1 text-sm leading-snug text-text-secondary">
-                  Every family&apos;s requirement is different. Your counsellor
-                  confirms the exact monthly fee on WhatsApp.
-                </p>
-                <div className="mt-4">
-                  <CheckList
-                    items={[
-                      "Class and number of subjects (e.g. Maths + Science).",
-                      "Sessions per week and session duration.",
-                      "Locality in Delhi and tutor travel distance.",
-                      "Board vs competitive focus (JEE / NEET).",
-                    ]}
-                  />
+              <article className="flex h-full flex-col rounded-md border border-border bg-surface p-6 sm:p-7">
+                <div className="flex items-center gap-3.5">
+                  <span aria-hidden="true" className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-[#E3EDFA] text-brand-navy">
+                    <MonitorSmartphone size={22} strokeWidth={2} aria-hidden="true" />
+                  </span>
+                  <h3 className="text-[22px] leading-tight font-bold text-text-primary">
+                    Personal Online Tutor
+                  </h3>
                 </div>
-                <p className="mt-4 rounded-md bg-surface-muted p-4 text-[13px] leading-snug text-text-secondary">
-                  Need a lower-cost start? Personal online tuitions begin at
-                  ₹499 per hour. Compare every plan on our{" "}
-                  <Link href="/pricing" className="font-semibold text-text-primary underline underline-offset-2">
-                    pricing page
-                  </Link>
-                  .
+                <p className="mt-3 text-[15px] leading-[1.65] text-text-secondary">
+                  Learn from anywhere with dedicated one-to-one online
+                  tutoring sessions.
                 </p>
+                <div className="mt-5 border-t border-dashed border-border pt-4">
+                  <p className="text-[11px] font-bold tracking-[0.12em] text-text-muted uppercase">
+                    Starting from
+                  </p>
+                  <div className="mt-2 flex flex-wrap items-baseline gap-x-6 gap-y-1">
+                    <p className="text-text-primary">
+                      <span className="text-[26px] leading-none font-extrabold tracking-tight">₹500</span>
+                      <span className="ml-1 text-sm font-medium text-text-secondary">/hour</span>
+                    </p>
+                  </div>
+                </div>
+                <ul className="mt-5 flex flex-col gap-3">
+                  {[
+                    "Personalised one-to-one teaching.",
+                    "Flexible online learning, from anywhere.",
+                    "Individual attention and doubt-solving.",
+                    "Concept clarification and subject-focused guidance.",
+                    "Learning at your own pace.",
+                  ].map((b) => (
+                    <li key={b} className="flex items-start gap-3">
+                      <span aria-hidden="true" className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-100">
+                        <Check size={12} strokeWidth={3} className="text-amber-700" />
+                      </span>
+                      <span className="text-sm leading-[1.6] text-text-secondary">{b}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-5 inline-flex items-center gap-2 self-start rounded-md border border-amber-200 bg-[#FFF3D6] px-3 py-1.5 text-[13px] leading-snug font-bold text-text-primary">
+                  <Gift size={15} aria-hidden="true" className="shrink-0 text-amber-600" />
+                  FREE Hustle Learning subscription worth ₹199/month
+                </p>
+                <div className="mt-6 flex justify-center">
+                  <Link
+                    href="/#hero-enquiry"
+                    aria-label="Request a callback about personal online tutoring"
+                    className="hl-directional inline-flex h-12 w-full max-w-[320px] items-center justify-center gap-2 rounded-md bg-brand-navy px-7 text-sm font-bold text-brand-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#24365c] hover:shadow-[0_12px_28px_rgba(20,33,61,0.28)] active:scale-[0.98] active:bg-[#0e1828]"
+                  >
+                    Request a callback
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </div>
               </article>
             </Reveal>
           </div>
+          <p className="mx-auto mt-6 max-w-[760px] text-center text-sm leading-relaxed text-text-secondary">
+            The final fee depends on class and subjects, sessions per week and
+            duration, locality and travel, and board vs competitive focus —
+            your counsellor confirms the exact fee on WhatsApp before the demo.
+          </p>
+          </div>
         </section>
-
-        <hr aria-hidden="true" className="border-border" />
 
         {/* ---------- FAQs ---------- */}
         <section
@@ -850,121 +964,6 @@ export default function HomeTuitionsPage() {
             ))}
           </div>
         </section>
-
-        {/* ---------- Enquiry ---------- */}
-        <section
-          aria-labelledby="enquiry-heading"
-          id="enquiry"
-          className="border-t border-border bg-amber-100/60"
-        >
-          <div className="mx-auto w-full max-w-[var(--container-wide)] scroll-mt-24 px-4 py-10 md:px-6 md:py-14">
-            <Reveal variant="left">
-              <h2
-                id="enquiry-heading"
-                className="max-w-[22ch] text-3xl leading-[1.1] text-balance sm:text-4xl"
-              >
-                Book your free home tuition demo in Delhi
-              </h2>
-              <p className="mt-3 max-w-[68ch] text-base leading-[1.6] text-text-secondary">
-                Share your class, subjects and locality. Our counsellor will
-                call you back on WhatsApp, match a verified home tutor near you
-                and schedule a free demo at your home.
-              </p>
-            </Reveal>
-            <div className="mt-6 grid items-stretch gap-8 lg:grid-cols-2">
-              <Reveal variant="left">
-                <figure className="overflow-hidden rounded-md border border-border bg-surface">
-                  <span className="relative block aspect-[16/9] w-full">
-                    <Image
-                      src={onlineTutorImg}
-                      alt="Parent enquiring for a home tutor in Delhi on a laptop"
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 620px"
-                      loading="lazy"
-                      className="object-cover object-center"
-                    />
-                  </span>
-                </figure>
-              </Reveal>
-              <Reveal variant="right" className="h-full">
-                <div className="flex h-full flex-col items-start justify-center rounded-md border border-border bg-surface p-6 sm:p-8">
-                  <h3 className="text-xl font-bold text-text-primary">
-                    Ready to find the right home tutor for your child?
-                  </h3>
-                  <p className="mt-2 max-w-[48ch] text-sm leading-[1.65] text-text-secondary">
-                    Tell us your child&apos;s class, subjects and location
-                    through a quick enquiry form. Our team will connect with
-                    you on WhatsApp to understand your requirements and help
-                    arrange a suitable home tutor.
-                  </p>
-                  <Link
-                    href="/hire-a-tutor"
-                    className="mt-6 inline-flex h-12 items-center justify-center gap-2 rounded-md bg-accent px-7 text-sm font-bold text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-pressed"
-                  >
-                    Find a Home Tutor
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
-                  <p className="mt-3 text-[12.5px] leading-snug text-text-muted">
-                    Get started without any advance payment. Discuss your
-                    requirements and tutor options before making a decision.
-                  </p>
-                </div>
-              </Reveal>
-            </div>
-            <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-text-secondary">
-              <a
-                href={CONTACT.telHref}
-                className="inline-flex items-center gap-1.5 font-semibold text-text-primary underline underline-offset-2"
-              >
-                <Phone size={15} aria-hidden="true" />
-                Call: {CONTACT.phoneDisplay}
-              </a>
-              <a
-                href={CONTACT.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-text-primary underline underline-offset-2"
-              >
-                Chat on WhatsApp
-              </a>
-            </p>
-          </div>
-        </section>
-
-        {/* ---------- Related links (SEO interlinking) ---------- */}
-        <nav
-          aria-label="Related learning pages"
-          className="mx-auto w-full max-w-[var(--container-wide)] px-4 py-8 md:px-6"
-        >
-          <p className="text-sm font-bold text-text-primary">Keep exploring:</p>
-          <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            <li>
-              <Link href="/pricing" className="text-text-secondary underline underline-offset-2 hover:text-text-primary">
-                Pricing & services
-              </Link>
-            </li>
-            <li>
-              <Link href="/courses" className="text-text-secondary underline underline-offset-2 hover:text-text-primary">
-                All courses
-              </Link>
-            </li>
-            <li>
-              <Link href="/class-10" className="text-text-secondary underline underline-offset-2 hover:text-text-primary">
-                Class 10
-              </Link>
-            </li>
-            <li>
-              <Link href="/jee" className="text-text-secondary underline underline-offset-2 hover:text-text-primary">
-                JEE preparation
-              </Link>
-            </li>
-            <li>
-              <Link href="/neet" className="text-text-secondary underline underline-offset-2 hover:text-text-primary">
-                NEET preparation
-              </Link>
-            </li>
-          </ul>
-        </nav>
 
         <CtaBand />
       </main>

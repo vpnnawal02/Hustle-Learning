@@ -79,7 +79,7 @@ export default function HeroCarousel() {
               type="button"
               onClick={openEnquiry}
               aria-haspopup="dialog"
-              className="w-full rounded-md bg-accent px-7 py-3 text-base font-bold text-on-accent shadow-[0_4px_16px_-6px_rgb(255_182_39/0.7)] transition-all duration-200 hover:bg-accent-hover sm:w-auto"
+              className="hl-directional w-full rounded-md border border-amber-400 bg-[#FFE6B3]/60 px-7 py-3 text-base font-bold text-on-accent shadow-[0_4px_16px_-6px_rgba(255,205,69,0.55)] transition-all duration-200 hover:border-amber-500 hover:bg-[#FFE6B3]/85 hover:shadow-[0_10px_24px_rgba(255,205,69,0.45)] active:scale-[0.98] sm:w-auto"
             >
               {LEAD_SLIDE.ctaLabel}
             </button>

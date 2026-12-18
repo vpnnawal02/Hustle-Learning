@@ -155,6 +155,20 @@ function getRedirectTarget(): string | null {
   );
 }
 
+/**
+ * Demo login flag read by the mobile navbar person icon
+ * (Navbar.tsx AUTH_DEMO_STORAGE_KEY). No credentials are stored —
+ * this only records that a login/register submission succeeded in
+ * this frontend-only build. Replace with the real Supabase session.
+ */
+function markDemoLoggedIn() {
+  try {
+    window.localStorage.setItem("hl-auth-demo", "1");
+  } catch {
+    // ignore — navbar falls back to the login route
+  }
+}
+
 export default function LoginPage() {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>("login");
@@ -243,6 +257,7 @@ export default function LoginPage() {
     // success for now. Swap this gate for a real session check when
     // Supabase Auth lands.
     if (res.ok) {
+      markDemoLoggedIn();
       router.push(getRedirectTarget() ?? USER_PROFILE_PATH);
       return;
     }
@@ -310,6 +325,7 @@ export default function LoginPage() {
       // the URL: subscribe Step 02 origin (?redirect=…step=review)
       // returns to Review (04); normal registration goes to the user
       // account overview (/account).
+      markDemoLoggedIn();
       router.push(getRedirectTarget() ?? USER_PROFILE_PATH);
       return;
     } catch {

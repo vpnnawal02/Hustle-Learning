@@ -3,6 +3,30 @@ import Link from "next/link";
 import logoMarkDark from "../../assets/logo/logo-mark-dark.png";
 import logoMarkLight from "../../assets/logo/logo-without-bg.png";
 
+
+/**
+ * Mark-only logo (`logo-mark-dark.png`, dark artwork) with no backing
+ * circle — used in the mobile navbar/drawer.
+ */
+export function LogoMark({ className = "h-12" }: { className?: string }) {
+  return (
+    <Link
+      href="/"
+      aria-label="Hustle Learning — home"
+      className="flex shrink-0 items-center rounded"
+    >
+      <Image
+        src={logoMarkDark}
+        alt=""
+        aria-hidden="true"
+        height={44}
+        priority
+        className={`w-auto ${className}`}
+      />
+    </Link>
+  );
+}
+
 export default function Logo() {
   return (
     <Link

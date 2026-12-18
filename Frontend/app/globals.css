@@ -3,7 +3,7 @@
 :root,
 :root[data-theme="light"] {
   color-scheme: light;
-  --background: #ffffff;
+  --background: #fbfbfb;
   --surface: #ffffff;
   --surface-muted: #f5f6f8;
   --surface-subtle: #e5e5e5;
@@ -265,16 +265,18 @@ button:disabled {
   cursor: not-allowed;
 }
 
-/* Dropdown panels: fade + 4px rise (panels are -translate-x-1/2 centered,
-   so the keyframe preserves the horizontal centering). */
+/* Dropdown panels: fade + 4px rise. Horizontal centering comes from
+   Tailwind's `-translate-x-1/2` (the CSS `translate` property in v4),
+   which composes with `transform` — animating translateX here would
+   double-apply the -50% and make the panel jump in from the left. */
 @keyframes hl-menu-in {
   from {
     opacity: 0;
-    transform: translate(-50%, 4px);
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
-    transform: translate(-50%, 0);
+    transform: translateY(0);
   }
 }
 .hl-dropdown-panel {
@@ -294,6 +296,52 @@ button:disabled {
 }
 .hl-modal-panel {
   animation: hl-modal-in var(--motion-card) ease-out;
+}
+
+/* Left drawer (mobile menu): slides in from the left edge. */
+@keyframes hl-drawer-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.hl-drawer-panel {
+  animation: hl-drawer-in var(--motion-card) ease-out;
+}
+@keyframes hl-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.hl-backdrop-in {
+  animation: hl-fade-in var(--motion-normal) ease-out;
+}
+@keyframes hl-drawer-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+.hl-drawer-panel-out {
+  animation: hl-drawer-out var(--motion-card) ease-out forwards;
+}
+@keyframes hl-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.hl-backdrop-out {
+  animation: hl-fade-out var(--motion-normal) ease-out forwards;
 }
 
 /* Directional links: trailing arrow nudges 3px right on hover. */

@@ -71,8 +71,9 @@ export default function HomeTuitionsRoute() {
     offers: {
       "@type": "Offer",
       priceCurrency: "INR",
-      price: "4999",
-      description: "Personal home tuitions in Delhi starting at ₹4,999 per month.",
+      price: "350",
+      description:
+        "Personal home tuitions in Delhi starting at ₹350 per hour or ₹5,000 per month.",
       url: absoluteUrl("/home-tuitions#pricing"),
     },
     url: absoluteUrl("/home-tuitions"),

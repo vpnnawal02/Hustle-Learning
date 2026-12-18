@@ -151,7 +151,7 @@ export default function WhoWeAre() {
       id="who-we-are"
       className="scroll-mt-24 border-b border-border bg-background"
     >
-      <div className="mx-auto w-full max-w-[var(--container-wide)] px-4 py-12 md:px-6 md:py-16">
+      <div className="mx-auto w-full max-w-[var(--container-wide)] px-4 py-10 md:px-6 md:py-14">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-x-8 lg:gap-y-0">
           <div className="min-w-0">
             <Reveal>

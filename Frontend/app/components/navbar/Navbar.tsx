@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
-import Logo from "./Logo";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { CircleUserRound } from "lucide-react";
+import Logo, { LogoMark } from "./Logo";
 import MobileMenu from "./MobileMenu";
 import StudyMaterialMenu from "./StudyMaterialMenu";
 import MoreMenu from "./MoreMenu";
@@ -12,6 +13,30 @@ import { CONTACT, LOGIN_HREF, MORE_MENU, SIGNUP_HREF } from "./navbar-data";
 import { ActiveBar, useIsActivePath } from "./useActivePath";
 
 type OpenMenu = "study" | "more" | null;
+
+/**
+ * Demo login flag (no real session yet): set by LoginPage on successful
+ * login/register, cleared on logout. The shared key lives here and in
+ * LoginPage / account logout handlers — keep them in sync.
+ */
+export const AUTH_DEMO_STORAGE_KEY = "hl-auth-demo";
+
+function subscribeAuthDemo(onStoreChange: () => void) {
+  window.addEventListener("storage", onStoreChange);
+  return () => window.removeEventListener("storage", onStoreChange);
+}
+
+function getAuthDemoSnapshot() {
+  try {
+    return window.localStorage.getItem(AUTH_DEMO_STORAGE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function getAuthDemoServerSnapshot() {
+  return false;
+}
 
 export default function Navbar() {
   const [openMenu, setOpenMenu] = useState<OpenMenu>(null);
@@ -39,6 +64,18 @@ export default function Navbar() {
   // a menu is open or near the top of the page.
   const isActivePath = useIsActivePath();
   const pathname = usePathname() ?? "/";
+  // Re-read the demo login flag on navigation + cross-tab storage changes.
+  const subscribeAuth = useCallback(
+    (onStoreChange: () => void) => subscribeAuthDemo(onStoreChange),
+    // pathname is an intentional resubscribe trigger (re-reads the flag on navigation)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [pathname],
+  );
+  const isLoggedIn = useSyncExternalStore(
+    subscribeAuth,
+    getAuthDemoSnapshot,
+    getAuthDemoServerSnapshot,
+  );
   const isCourses = isActivePath("/courses");
   const isHomeTuitions = isActivePath("/home-tuitions");
   const isPricing = isActivePath("/pricing");
@@ -115,7 +152,10 @@ export default function Navbar() {
           }`}
       >
         <div className="mx-auto flex h-16 w-full max-w-[var(--container-wide)] items-center justify-between gap-3 px-4 sm:gap-6 sm:px-5 md:px-6 min-[1200px]:h-20 min-[1280px]:gap-10">
-          <Logo />
+          {/* Desktop brand (wordmark). Mobile bar below shows mark only. */}
+          <div className="hidden min-[1200px]:block">
+            <Logo />
+          </div>
 
           {/* Desktop nav — single row, no wrap */}
           <nav
@@ -204,24 +244,27 @@ export default function Navbar() {
             </span>
           </div>
 
-          {/* Mobile / tablet hamburger */}
-        <div className="flex shrink-0 items-center gap-2 min-[1200px]:hidden">
-          <Link
-            href={SIGNUP_HREF}
-            className="hidden h-9 items-center justify-center whitespace-nowrap rounded bg-accent px-4 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover min-[420px]:inline-flex min-[1200px]:hidden"
-            >
-              Sign Up
-            </Link>
+          {/* Mobile / tablet bar: menu (left) · logo mark only (centre) ·
+              person (right → login/signup, or profile when "logged in") */}
+          <div className="flex w-full items-center justify-between min-[1200px]:hidden">
             <button
               type="button"
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               onClick={() => setMobileOpen((v) => !v)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded border border-border bg-surface text-text-primary transition-colors hover:bg-surface-muted"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md text-text-primary transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-accent"
             >
-              {mobileOpen ? <CloseIcon /> : <MenuIcon />}
+              {mobileOpen ? <CloseIcon className="h-7 w-7" /> : <MenuIcon className="h-7 w-7" />}
             </button>
+            <LogoMark className="h-12" />
+            <Link
+              href={isLoggedIn ? "/account" : LOGIN_HREF}
+              aria-label={isLoggedIn ? "Your account" : "Log in or sign up"}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md text-text-primary transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-accent"
+            >
+              <CircleUserRound size={26} strokeWidth={1.4} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </header>

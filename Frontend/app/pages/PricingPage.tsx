@@ -206,12 +206,23 @@ export default function PricingPage() {
               <div className="mt-4">
                 <CheckList items={HOME_TUTOR_FEATURES} />
               </div>
-              <p className="mt-auto pt-5 text-2xl font-extrabold tracking-tight text-text-primary">
-                Starting at ₹4,999
+              <p className="mt-auto pt-5 text-text-primary">
+                <span className="text-sm font-medium text-text-muted">
+                  Starting from{" "}
+                </span>
+                <span className="text-2xl font-extrabold tracking-tight">
+                  ₹350/hour
+                </span>
+              </p>
+              <p className="mt-1 text-2xl font-extrabold tracking-tight text-text-primary">
+                ₹5,000/month
               </p>
               <p className="mt-1 text-[13px] leading-snug text-text-secondary">
                 Final pricing depends on the student&apos;s class, subjects,
                 location and tuition requirements.
+              </p>
+              <p className="mt-3 text-sm font-bold text-text-primary">
+                FREE Hustle Learning subscription worth ₹199/month
               </p>
               <Link
                 href="/#hero-enquiry"
@@ -236,11 +247,16 @@ export default function PricingPage() {
               <div className="mt-4">
                 <CheckList items={ONLINE_TUTOR_FEATURES} />
               </div>
-              <p className="mt-auto pt-5 text-2xl font-extrabold tracking-tight text-text-primary">
-                Starting at ₹499{" "}
+              <p className="mt-auto pt-5 text-text-primary">
                 <span className="text-sm font-medium text-text-muted">
-                  per hour
+                  Starting from{" "}
                 </span>
+                <span className="text-2xl font-extrabold tracking-tight">
+                  ₹500/hour
+                </span>
+              </p>
+              <p className="mt-3 text-sm font-bold text-text-primary">
+                FREE Hustle Learning subscription worth ₹199/month
               </p>
               <Link
                 href="/#hero-enquiry"

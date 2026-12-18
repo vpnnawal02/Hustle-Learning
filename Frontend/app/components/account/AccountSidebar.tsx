@@ -155,6 +155,11 @@ export default function AccountSidebar() {
         onCancel={() => setLogoutOpen(false)}
         onConfirm={() => {
           setLogoutOpen(false);
+          try {
+            window.localStorage.removeItem("hl-auth-demo");
+          } catch {
+            // ignore
+          }
           router.push("/login");
         }}
       />

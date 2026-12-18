@@ -29,6 +29,7 @@ const EXPLORE_LINKS = [
   { href: "/news", label: "News & Updates" },
   { href: "/search", label: "Search Resources" },
   { href: "/enroll", label: "Enroll Now" },
+  { href: "/contact", label: "Contact Us" },
   { href: "/subscription", label: "Subscription Plans" },
   { href: "/subscription", label: "Subscribe" },
   { href: "/login", label: "Student Login" },

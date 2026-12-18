@@ -61,7 +61,7 @@ export default async function StudyDiscovery() {
   return (
     <section
       aria-labelledby="study-discovery-heading"
-      className="scope-discovery border-b border-rule bg-canvas"
+      className="scope-discovery border-b border-rule"
     >
       <div className="mx-auto w-full max-w-[var(--container-page)] px-4 py-10 md:px-6 md:py-14">
         <SectionHeading

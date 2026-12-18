@@ -58,20 +58,18 @@ export function PhoneIcon({ className = "h-4 w-4" }: IconProps) {
   );
 }
 
+/** Bold three-bar menu icon with a shorter middle bar (reference mark). */
 export function MenuIcon({ className = "h-6 w-6" }: IconProps) {
   return (
     <svg
       viewBox="0 0 24 24"
-      fill="none"
+      fill="currentColor"
       aria-hidden="true"
       className={className}
     >
-      <path
-        d="M4 7h16M4 12h16M4 17h16"
-        stroke="currentColor"
-        strokeWidth={1.75}
-        strokeLinecap="round"
-      />
+      <rect x="3" y="5" width="18" height="2" rx="1" />
+      <rect x="3" y="11" width="11" height="2" rx="1" />
+      <rect x="3" y="17" width="18" height="2" rx="1" />
     </svg>
   );
 }

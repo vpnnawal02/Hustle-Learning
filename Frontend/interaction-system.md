@@ -46,11 +46,15 @@ their existing disabled styling/opacity.
   active route** (primary links + Study Material/More triggers when their
   route is active).
 - **Dropdowns** (Study Material mega-menu, More menu): shared
-  `hl-dropdown-panel` entrance — fade + 4px rise, 200ms (keyframes preserve
-  the panels’ `-translate-x-1/2` centering). Chevron rotates 180° when open
+  `hl-dropdown-panel` entrance — fade + 4px rise, 200ms. Keyframes animate
+  only `translateY`: horizontal centering is Tailwind v4’s `-translate-x-1/2`
+  (`translate` property), which composes with `transform` — including
+  `-50%` in the keyframe double-applies it and makes panels jump in from
+  the left. Chevron rotates 180° when open
   (existing). Hover-open with close-delay bridge and click/keyboard support
   are unchanged — menus never vanish while traversing trigger→panel.
-- **Mobile menu:** existing drop animation, unchanged.
+- **Mobile menu:** full-screen panel sliding in from the left edge (`hl-drawer-panel`, 250ms) over a fading backdrop, and sliding back out to the left on close (`hl-drawer-panel-out`, kept mounted until the exit finishes); content/items keep their existing stagger.
+- **Mobile bar (<1200px):** custom bold three-bar menu icon (short middle bar, left), logo mark only centred (no wordmark on mobile — desktop keeps the full wordmark), and a person icon on the right routing to `/login` when signed out or `/account` when the demo login flag (`hl-auth-demo` in `localStorage`, set by LoginPage on success) is present.
 
 ## 4. Button interaction rules
 
@@ -216,3 +220,4 @@ on submit buttons). No new icon libraries — Lucide via `lucide-react` only.
 |---|---|
 | 2026-12-17 | Initial website-wide interaction system: motion tokens + base colour transitions, `hl-dropdown-panel`/`hl-modal-panel` entrances, `hl-directional` arrow nudge, `hl-table` row tint; `.lift`/`.ww-card` hover gated by `:not(:has(a,button,[role=button]))` to −2px/1.02 and removed from button-bearing cards (PlanCard, ToolkitCard, Drill Mode cards); remaining standalone lifts normalised to −2px; navbar/dropdown/CTA/modal/account applications. Brand amber `#FFCD45`, CTA sections pastel `#ffe6b3`, footer navy (prior changes) retained. |
 | 2026-12-17 | Nav hover underline removed per design decision: `.hl-nav-link` utility deleted from `globals.css` and navbar usages; amber underline (`ActiveBar`) now appears only on the active route. |
+| 2026-12-18 | Mobile navbar rebuilt: bold three-bar menu icon (short middle bar) at left, logo mark only (no wordmark) centred, person icon at right → `/login` signed-out / `/account` signed-in (demo `hl-auth-demo` flag; desktop navbar unchanged). |

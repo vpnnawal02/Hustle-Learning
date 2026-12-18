@@ -45,6 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   push("/courses", undefined, 0.6);
   push("/pricing", undefined, 0.7);
   push("/subscription", undefined, 0.9);
+  push("/contact", undefined, 0.6);
   push("/subscription/classes-6-10", undefined, 0.8);
   push("/subscription/classes-11-12", undefined, 0.8);
   push("/subscription/jee-neet", undefined, 0.8);

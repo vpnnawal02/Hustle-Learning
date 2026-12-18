@@ -179,6 +179,11 @@ export default function SecurityPage() {
         onCancel={() => setLogoutAllOpen(false)}
         onConfirm={() => {
           setLogoutAllOpen(false);
+          try {
+            window.localStorage.removeItem("hl-auth-demo");
+          } catch {
+            // ignore
+          }
           setNotice("All-device logout requested. (Demo only — no session was revoked.)");
         }}
       />

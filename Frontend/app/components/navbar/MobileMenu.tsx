@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LOGIN_HREF, MEGA_MENU, MORE_MENU, SIGNUP_HREF } from "./navbar-data";
 import { useIsActivePath } from "./useActivePath";
 import { ChevronDown, CloseIcon } from "./icons";
-import Logo from "./Logo";
+import { LogoMark } from "./Logo";
 
 interface Props {
   open: boolean;
@@ -13,12 +13,12 @@ interface Props {
 }
 
 /**
- * Full-screen mobile/tablet menu (minimal list style).
+ * Full-screen mobile/tablet menu (slides in from the left edge;
+ * tap backdrop or Close to dismiss).
  *
- * Plain large primary links (expandables carry a chevron), a divider,
- * then a small two-column grid of secondary links, and a pinned footer
- * with the primary action button over a text login link. Content sits
- * in a centered column (max 640px) so it never stretches on tablets.
+ * The four main links (Study Material, Courses, Home Tuitions, Pricing)
+ * sit at the top; secondary links are pinned to the bottom above a
+ * footer with amber Sign Up and navy Login buttons.
  */
 function PrimaryRow({
   href,
@@ -39,7 +39,7 @@ function PrimaryRow({
         href={href}
         onClick={onNavigate}
         aria-current={active ? "page" : undefined}
-        className={`flex min-h-[52px] w-full items-center px-1 py-3 text-[17px] text-text-primary transition-colors hover:text-accent-700 ${
+        className={`flex min-h-[52px] w-full items-center rounded-md bg-surface-muted px-3.5 py-3 text-[17px] text-text-primary transition-all duration-200 hover:text-accent-700 ${
           active ? "font-semibold" : "font-medium"
         }`}
       >
@@ -72,7 +72,7 @@ function ExpandableRow({
         aria-expanded={expanded}
         aria-controls={id}
         onClick={onToggle}
-        className="flex min-h-[52px] w-full items-center justify-between px-1 py-3 text-left"
+        className="flex min-h-[52px] w-full items-center justify-between rounded-md bg-surface-muted px-3.5 py-3 text-left transition-colors duration-200"
       >
         <span className="text-[17px] font-medium text-text-primary">
           {title}
@@ -82,7 +82,7 @@ function ExpandableRow({
         />
       </button>
       {expanded && (
-        <div id={id} className="pt-1 pr-1 pb-4 pl-3">
+        <div id={id} className="flex flex-col gap-1 pt-1 pr-1 pb-4 pl-3">
           {children}
         </div>
       )}
@@ -92,7 +92,7 @@ function ExpandableRow({
 
 function SubHeading({ children }: { children: React.ReactNode }) {
   return (
-    <p className="px-2 pt-4 pb-1 text-[11px] font-bold tracking-[0.14em] text-text-muted uppercase">
+    <p className="mt-5 mb-1.5 rounded-md bg-surface-muted px-2.5 py-2 text-[12px] font-bold tracking-[0.12em] text-brand-navy uppercase">
       {children}
     </p>
   );
@@ -114,10 +114,10 @@ function SubLink({
       href={href}
       onClick={onNavigate}
       aria-current={active ? "page" : undefined}
-      className={`block px-2 py-2.5 text-[15px] transition-colors hover:text-text-primary ${
+      className={`block rounded-md px-3 py-2.5 text-[15px] transition-all duration-200 hover:text-text-primary ${
         active
-          ? "font-semibold text-text-primary"
-          : "font-medium text-text-secondary"
+          ? "bg-surface-muted font-semibold text-text-primary"
+          : "bg-surface-muted font-medium text-text-secondary"
       }`}
     >
       {children}
@@ -129,7 +129,27 @@ export default function MobileMenu({ open, onNavigate }: Props) {
   const [expanded, setExpanded] = useState<string | null>(null);
   const { school, resources, exams } = MEGA_MENU;
 
-  if (!open) return null;
+  // Keep the drawer mounted through its slide-out animation, then unmount.
+  const [rendered, setRendered] = useState(open);
+  const [closing, setClosing] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- sync drawer visibility with the open prop
+      setRendered(true);
+      setClosing(false);
+      return;
+    }
+    if (!rendered) return;
+    setClosing(true);
+    const t = window.setTimeout(() => {
+      setRendered(false);
+      setClosing(false);
+    }, 250);
+    return () => window.clearTimeout(t);
+  }, [open, rendered]);
+
+  if (!rendered) return null;
 
   const toggle = (key: string) =>
     setExpanded((prev) => (prev === key ? null : key));
@@ -149,33 +169,47 @@ export default function MobileMenu({ open, onNavigate }: Props) {
   const secondaryLinks = [...tutoringLinks, ...plansLinks, ...exploreLinks];
 
   return (
-    <div
-      id="mobile-menu"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Menu"
-      className="mobile-menu-drop fixed inset-0 z-[60] flex min-h-dvh flex-col bg-surface min-[1200px]:hidden"
-      style={{
-        boxShadow: "0 24px 48px rgba(20,33,61,0.16)",
-        paddingTop: "env(safe-area-inset-top)",
-      }}
-    >
-      {/* Top bar — logo left, plain close right, aligned with the column */}
-      <div className="mx-auto flex h-16 w-full max-w-[640px] shrink-0 items-center justify-between px-5">
-        <Logo />
+    <div id="mobile-menu" className="fixed inset-0 z-[60] min-[1200px]:hidden">
+      <div
+        aria-hidden="true"
+        onClick={onNavigate}
+        className={`absolute inset-0 bg-brand-navy/40 ${closing ? "hl-backdrop-out" : "hl-backdrop-in"}`}
+      />
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        aria-hidden={closing || undefined}
+        className={`${closing ? "hl-drawer-panel-out pointer-events-none" : "hl-drawer-panel"} absolute inset-0 flex flex-col bg-surface`}
+        style={{
+          paddingTop: "env(safe-area-inset-top)",
+        }}
+      >
+      {/* Top bar — logo left, plain close right */}
+      <div className="mx-auto flex h-16 w-full max-w-[640px] shrink-0 items-center justify-between border-b border-border px-5">
+        <span className="flex items-center gap-2.5">
+          <LogoMark className="h-12" />
+          <span
+            aria-hidden="true"
+            className="text-xl leading-none font-bold tracking-tight whitespace-nowrap"
+          >
+            <span className="text-text-primary">Hustle</span>{" "}
+            <span className="text-brand-amber">Learning</span>
+          </span>
+        </span>
         <button
           type="button"
           onClick={onNavigate}
           aria-label="Close menu"
-          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-text-primary transition-colors hover:bg-surface-muted"
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-text-primary transition-colors hover:bg-surface-muted"
         >
           <CloseIcon />
         </button>
       </div>
 
-      {/* Scrollable nav — centered column */}
-      <nav aria-label="Mobile" className="flex-1 overflow-y-auto">
-        <div className="mx-auto w-full max-w-[640px] px-5 py-4">
+      {/* Scrollable nav — main links at top, secondary links pinned to the bottom */}
+      <nav aria-label="Mobile" className="flex flex-1 flex-col overflow-y-auto">
+        <div className="mx-auto flex w-full max-w-[640px] flex-col gap-2 px-5 py-4">
           <ExpandableRow
             id="mobile-study"
             title="Study Material"
@@ -183,11 +217,8 @@ export default function MobileMenu({ open, onNavigate }: Props) {
             onToggle={() => toggle("study")}
             delay={40}
           >
-            <SubLink href={school.hubHref} onNavigate={onNavigate}>
-              All Study Material
-            </SubLink>
-            <div className="grid gap-x-4 sm:grid-cols-2">
-              <div>
+            <div className="grid gap-2 sm:grid-cols-2">
+              <div className="flex flex-col gap-1">
                 <SubHeading>{school.heading} · Classes 6–10</SubHeading>
                 {school.classes.map((c) => (
                   <SubLink key={c.slug} href={c.href} onNavigate={onNavigate}>
@@ -195,7 +226,7 @@ export default function MobileMenu({ open, onNavigate }: Props) {
                   </SubLink>
                 ))}
               </div>
-              <div>
+              <div className="flex flex-col gap-1">
                 <SubHeading>{resources.heading}</SubHeading>
                 {resources.links.map((link) => (
                   <SubLink key={link.slug} href={link.href} onNavigate={onNavigate}>
@@ -203,7 +234,7 @@ export default function MobileMenu({ open, onNavigate }: Props) {
                   </SubLink>
                 ))}
               </div>
-              <div>
+              <div className="flex flex-col gap-1">
                 <SubHeading>{exams.heading}</SubHeading>
                 {exams.cards.map((exam) => (
                   <SubLink key={exam.slug} href={exam.href} onNavigate={onNavigate}>
@@ -224,7 +255,7 @@ export default function MobileMenu({ open, onNavigate }: Props) {
             <SubLink href="/courses" onNavigate={onNavigate}>
               All Courses
             </SubLink>
-            <div className="grid gap-x-4 sm:grid-cols-2">
+            <div className="grid gap-2 sm:grid-cols-2">
               {coursesLinks.map((link) => (
                 <SubLink
                   key={link.href}
@@ -250,22 +281,22 @@ export default function MobileMenu({ open, onNavigate }: Props) {
             delay={160}
           />
 
-          <div
-            className="menu-item-in mt-4 border-t border-border pt-4"
-            style={{ animationDelay: "200ms" }}
-          >
-            <div className="grid grid-cols-2 gap-x-6">
-              {secondaryLinks.map((link) => (
-                <Link
-                  key={link.href + link.label}
-                  href={link.href}
-                  onClick={onNavigate}
-                  className="block py-2 text-sm font-medium text-text-secondary transition-colors hover:text-text-primary"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
+        </div>
+        <div
+          className="menu-item-in mt-auto border-t border-border px-5 py-3"
+          style={{ animationDelay: "200ms" }}
+        >
+          <div className="mx-auto grid w-full max-w-[640px] grid-cols-2 gap-x-6 gap-y-0.5">
+            {secondaryLinks.map((link) => (
+              <Link
+                key={link.href + link.label}
+                href={link.href}
+                onClick={onNavigate}
+                className="block py-1 text-sm font-medium text-text-secondary transition-colors hover:text-text-primary"
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
         </div>
       </nav>
@@ -282,18 +313,19 @@ export default function MobileMenu({ open, onNavigate }: Props) {
           <Link
             href={SIGNUP_HREF}
             onClick={onNavigate}
-            className="inline-flex h-12 w-full items-center justify-center rounded-xl bg-accent px-4 text-base font-semibold text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-pressed"
+            className="inline-flex h-12 w-full items-center justify-center rounded-md bg-accent px-4 text-base font-semibold text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-pressed"
           >
             Sign Up
           </Link>
           <Link
             href={LOGIN_HREF}
             onClick={onNavigate}
-            className="block py-2.5 text-center text-[15px] font-medium text-text-primary transition-colors hover:text-accent-700"
+            className="mt-3 inline-flex h-12 w-full items-center justify-center rounded-md bg-brand-navy px-4 text-base font-semibold text-brand-white transition-all duration-200 hover:bg-[#24365c] active:scale-[0.98] active:bg-[#0e1828]"
           >
             Login
           </Link>
         </div>
+      </div>
       </div>
     </div>
   );

@@ -110,6 +110,7 @@ export const MORE_MENU: MoreMenuGroup[] = [
     links: [
       { label: "News & Updates", href: "/news" },
       { label: "Search", href: "/search" },
+      { label: "Contact", href: "/contact" },
       { label: "Terms of Use", href: "/terms" },
       { label: "Privacy Policy", href: "/privacy" },
     ],

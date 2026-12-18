@@ -34,7 +34,7 @@ export default function PopularCourses() {
       aria-labelledby="popular-courses-heading"
       className="border-b border-border"
     >
-      <div className="relative mx-auto w-full max-w-[var(--container-wide)] px-4 pt-16 pb-12 md:px-6 md:pt-10 md:pb-16">
+      <div className="relative mx-auto w-full max-w-[var(--container-wide)] px-4 py-10 md:px-6 md:py-14">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <Reveal variant="left">
             <SectionHeading

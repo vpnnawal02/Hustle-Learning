@@ -411,7 +411,7 @@ export default function TermsPage() {
           <P>
             Hustle Learning offers individual online tutoring services at
             prices starting from{" "}
-            <strong className="text-text-primary">₹499 per hour</strong>.
+            <strong className="text-text-primary">₹500 per hour</strong>.
           </P>
           <P>The final price may vary depending on:</P>
           <UL
@@ -453,7 +453,8 @@ export default function TermsPage() {
           <H2 id="home-tutoring">7. Personal Home Tutoring</H2>
           <P>
             Hustle Learning offers personal home tutoring services at prices
-            starting from <strong className="text-text-primary">₹4,999</strong>.
+            starting from <strong className="text-text-primary">₹350 per hour</strong>{" "}
+            or <strong className="text-text-primary">₹5,000 per month</strong>.
           </P>
           <P>The final fee depends on factors such as:</P>
           <UL

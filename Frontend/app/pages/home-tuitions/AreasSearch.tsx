@@ -91,7 +91,7 @@ export default function AreasSearch({ regions }: { regions: TuitionRegion[] }) {
                 {r.localities.map((locality) => (
                   <li
                     key={locality}
-                    className="rounded-full border border-border bg-surface-muted px-2.5 py-1 text-[12.5px] font-medium text-text-secondary"
+                    className="rounded-md border border-border bg-surface-muted px-2.5 py-1 text-[12.5px] font-medium text-text-secondary"
                   >
                     {locality}
                   </li>
@@ -149,7 +149,7 @@ export default function AreasSearch({ regions }: { regions: TuitionRegion[] }) {
                         {r.localities.map((locality) => (
                           <li
                             key={locality}
-                            className="rounded-full border border-border bg-surface-muted px-2.5 py-1 text-[12.5px] font-medium text-text-secondary"
+                            className="rounded-md border border-border bg-surface-muted px-2.5 py-1 text-[12.5px] font-medium text-text-secondary"
                           >
                             {locality}
                           </li>
